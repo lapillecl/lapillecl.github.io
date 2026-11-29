@@ -27,6 +27,7 @@
   function buscarProducto(nd) {
     var pp = nd && nd.props && nd.props.pageProps;
     if (!pp) return null;
+    if (pp.initialData && pp.initialData.product) return pp.initialData.product;
     if (pp.product) return pp.product;
     for (var k in pp) { if (pp[k] && typeof pp[k] === "object" && (pp[k].dprices || pp[k].prices)) return pp[k]; }
     return null;
@@ -40,6 +41,17 @@
       if (Array.isArray(x)) return num(x[1] != null ? x[1] : x[0]);
       return num(primero(x, ["price", "p", "value", "v", "precio", "y", "min"]));
     }).filter(function (x) { return x != null; }).slice(-90);
+  }
+
+  // Knasta entrega su propio link de redirección con parámetros de seguimiento: nos quedamos con la URL de la tienda, sin parámetros.
+  function linkLimpio(u) {
+    try {
+      var x = new URL(u, "https://knasta.cl");
+      var real = x.searchParams.get("partner_url");
+      if (real) x = new URL(real);
+      if (/knasta\.cl$/.test(x.hostname)) return "";
+      return x.origin + x.pathname;
+    } catch (e) { return ""; }
   }
 
   function clasificar(r) {
@@ -56,15 +68,18 @@
     var p = buscarProducto(nd);
     if (!p) return { url: url, error: "sin datos de producto" };
     var s = serie(p);
-    var hoy = num(primero(p, ["price", "current_price", "currentPrice", "precio", "last_price"])) || s[s.length - 1] || null;
+    var hoy = num(primero(p, ["current_price", "price", "currentPrice", "precio", "last_price"])) || s[s.length - 1] || null;
     var m = url.match(/\/detail\/([^/]+)\/([^/?#]+)/) || [];
     var r = {
       url: url, tienda: (m[1] || "").toLowerCase(), knastaId: m[2] || "",
       nombre: primero(p, ["title", "name", "nombre"]) || "",
       marca: primero(p, ["brand", "marca"]) || "",
-      categoria: primero(p, ["category", "category_name", "categoria"]) || "",
+      categoria: primero(p, ["category_name", "category", "categoria"]) || "",
       foto: primero(p, ["image", "img", "image_url", "picture"]) || ((p.images || [])[0] || ""),
-      linkTienda: primero(p, ["url", "link", "product_url", "retail_url"]) || "",
+      linkTienda: linkLimpio(primero(p, ["url", "link", "product_url", "retail_url"]) || ""),
+      estadoKnasta: (p.price_state && p.price_state.state) || "",
+      calidadKnasta: (p.price_state && p.price_state.quality) || "",
+      rating: p.rating_average || null, opiniones: p.rating_total || null,
       dias: s.length, hoy: hoy
     };
     if (typeof r.foto === "object" && r.foto) r.foto = primero(r.foto, ["url", "src"]) || "";
@@ -100,7 +115,10 @@
       var vistos = {};
       return Array.prototype.slice.call(document.querySelectorAll('a[href*="/detail/"]')).map(function (a) {
         return a.href.split("?")[0].split("#")[0];
-      }).filter(function (u) { if (vistos[u]) return false; vistos[u] = 1; return true; });
+      }).filter(function (u) {
+        if (!/\/detail\/(mercadolibre|falabella)\//.test(u) || vistos[u]) return false;  // solo tiendas con afiliado
+        vistos[u] = 1; return true;
+      });
     },
     analizar: async function (urls) {
       urls = (urls || []).slice(0, MAX);
@@ -122,7 +140,7 @@
         conteo: c,
         errores: LP.resultados.filter(function (r) { return r.error; }).length,
         finalistas: LP.resultados.filter(function (r) { return r.veredicto !== "descartar"; }).map(function (r) {
-          return { veredicto: r.veredicto, nombre: r.nombre, tienda: r.tienda, hoy: r.hoy, minimoPrevio: r.minimoPrevio, habitual: r.habitual, ahorroPct: r.ahorroPct, dias: r.dias, categoria: r.categoria, url: r.url, linkTienda: r.linkTienda, foto: r.foto };
+          return { veredicto: r.veredicto, nombre: r.nombre, tienda: r.tienda, rating: r.rating, opiniones: r.opiniones, estadoKnasta: r.estadoKnasta, hoy: r.hoy, minimoPrevio: r.minimoPrevio, habitual: r.habitual, ahorroPct: r.ahorroPct, dias: r.dias, categoria: r.categoria, url: r.url, linkTienda: r.linkTienda, foto: r.foto };
         })
       };
     },
