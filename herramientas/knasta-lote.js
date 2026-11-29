@@ -1,5 +1,7 @@
 /* La Pillé · análisis de precios en lote desde Knasta.
  *
+ * Cargar sin caché (en una pestaña de knasta.cl):
+ *   (0, eval)(await (await fetch("https://api.github.com/repos/lapillecl/lapillecl.github.io/contents/herramientas/knasta-lote.js", {headers: {Accept: "application/vnd.github.raw"}})).text())
  * Uso (pegar este archivo completo en la consola, o con javascript_tool, estando en una pestaña de knasta.cl):
  *   LP.recolectar()                  -> URLs de productos /detail/ de la página abierta (listado, búsqueda, categoría)
  *   await LP.analizar(urls)          -> lee el historial de cada producto (pausa de 1,2 s entre consultas) y calcula
@@ -66,7 +68,7 @@
 
   function analizarDatos(url, nd) {
     var p = buscarProducto(nd);
-    if (!p) return { url: url, error: "sin datos de producto" };
+    if (!p) return { url: url, veredicto: "descartar", error: "sin datos de producto" };
     var s = serie(p);
     var hoy = num(primero(p, ["current_price", "price", "currentPrice", "precio", "last_price"])) || s[s.length - 1] || null;
     var m = url.match(/\/detail\/([^/]+)\/([^/?#]+)/) || [];
