@@ -1,0 +1,74 @@
+{
+ "multistyler-gold": {
+  "nombre": "Cepillo secador modelador Multistyler Gold (2 accesorios)",
+  "precio": 18990,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 3,
+  "foto": true
+ },
+ "ratchet-clank-ps5": {
+  "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
+  "precio": 19726,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 4,
+  "foto": true
+ },
+ "creatina-1kg": {
+  "nombre": "Creatina 100% monohidratada 1 kg",
+  "precio": 17990,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 5,
+  "foto": true
+ },
+ "razer-kishi-v2": {
+  "nombre": "Control Razer Kishi V2 para celular",
+  "precio": 64590,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 6,
+  "foto": true
+ },
+ "vulcano-iron-stone": {
+  "nombre": "Zapatilla de trekking impermeable Vulcano Iron Stone B-Dry (hombre)",
+  "precio": 39990,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 7,
+  "foto": true
+ },
+ "silla-nido-bouncer": {
+  "nombre": "Silla nido bouncer para bebé Babyswing Smart",
+  "precio": 54990,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 8,
+  "foto": true
+ },
+ "samba-og-mujer": {
+  "nombre": "Zapatillas Samba OG mujer",
+  "precio": 59990,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 9,
+  "foto": true
+ },
+ "marshall-stanmore-iii": {
+  "nombre": "Parlante Marshall Stanmore III con Bluetooth",
+  "precio": 259990,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 10,
+  "foto": true
+ },
+ "auto-f1-12v": {
+  "nombre": "Auto a batería F1 Mercedes-Benz 12V para niños",
+  "precio": 149990,
+  "vence": "2026-12-01T02:59:00Z",
+  "estado": "activa",
+  "message_id": 11,
+  "foto": true
+ }
+}

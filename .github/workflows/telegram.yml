@@ -4,25 +4,44 @@ on:
   push:
     branches: [main]
     paths: [ofertas.json]
+  schedule:
+    - cron: "7 * * * *"   # cada hora: da de baja las ofertas vencidas
   workflow_dispatch:
     inputs:
       modo:
-        description: "nuevas = solo las agregadas en el último cambio; todas = todas las vigentes"
+        description: "publicar = Pillé nuevas + bajas; vencer = solo bajas; todas = volver a publicar todo (duplica)"
         required: true
-        default: nuevas
+        default: publicar
         type: choice
-        options: [nuevas, todas]
+        options: [publicar, vencer, todas]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
 
 jobs:
-  publicar:
+  canal:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
-      - name: Publicar ofertas
+          ref: main
+      - name: Actualizar el canal
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: "@lapillecl"
           SITIO: "https://lapillecl.github.io"
-        run: python3 scripts/telegram.py "${{ inputs.modo || 'nuevas' }}"
+        run: python3 scripts/telegram.py "${{ github.event_name == 'schedule' && 'vencer' || inputs.modo || 'publicar' }}"
+      - name: Guardar el registro de publicaciones
+        if: always()
+        run: |
+          git config user.name "La Pillé"
+          git config user.email "holalapille@gmail.com"
+          git add publicadas.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Registro del canal de Telegram"
+            git pull --rebase -q && git push -q
+          fi

@@ -8,7 +8,7 @@
     { id: "p3", label: "$50 – 100 mil", min: 50001, max: 100000 },
     { id: "p4", label: "Más de $100 mil", min: 100001, max: Infinity }
   ];
-  var state = { cat: "", precio: "", orden: "recomendadas", q: "", coleccion: "" };
+  var state = { cat: "", precio: "", orden: "recomendadas", q: "", coleccion: "", solo: false };
   var deals = [], traps = [];
   var $ = function (id) { return document.getElementById(id); };
 
@@ -43,16 +43,20 @@
       var o = {
         id: String(r.id || i + 1).replace(/[^\w-]/g, ""),
         nombre: r.nombre, categoria: r.categoria, precio: +r.precio, minimo: +r.minimo, habitual: +r.habitual,
-        fechaMinimo: r.fechaMinimo, veredicto: r.veredicto === "espera" ? "espera" : "compra",
+        fechaMinimo: r.fechaMinimo, veredicto: r.veredicto === "espera" ? "espera" : (/^(buen|ok)/.test(String(r.veredicto || "")) ? "buen" : "compra"),
         porque: r.porque || "", link: safeUrl(r.link), foto: safeUrl(r.foto), verificado: r.verificado,
         vence: r.vence, pedidos: +r.pedidos || 0, tiendaDice: r.tiendaDice || "", colecciones: r.colecciones || []
       };
       o.ahorro = o.habitual - o.precio;
       o.horas = (now - (Date.parse(o.verificado) || now)) / 3600000;
       o.score = 0.5 * (1 - pos(o)) + 0.3 * Math.min(1, (o.ahorro / o.habitual) * 2) + 0.2 * Math.exp(-o.horas / 24);
-      if (o.precio < o.minimo) o.tag = ["Nuevo mínimo", "tag-new"];
+      if (o.veredicto === "buen") { o.score -= 0.5; o.tag = ["Buen precio", "tag-ok"]; }
+      else if (o.precio < o.minimo) o.tag = ["Nuevo mínimo", "tag-new"];
       else if (o.precio <= o.minimo) o.tag = ["Mínimo 90 días", "tag-min"];
       else o.tag = ["Ahorro real", "tag-real"];
+      if (!o.porque && o.veredicto === "buen") {
+        o.porque = "Está " + fmt(Math.max(0, o.precio - o.minimo)) + " sobre su mínimo de 90 días. Si lo necesitas, es buen momento; si no te urge, puede bajar más.";
+      }
       if (!o.porque) {
         o.porque = o.precio <= o.minimo ? "El precio más bajo que hemos visto en 90 días."
           : "A " + fmt(o.precio - o.minimo) + " del mínimo de 90 días.";
@@ -67,6 +71,7 @@
   var ICON_CHECK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>';
   var ICON_CLOCK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   var ICON_OUT = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  var ICON_THUMB = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg>';
   var ICON_SHARE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg>';
 
   function thermo(o) {
@@ -93,11 +98,13 @@
       '<div class="card-body">' +
         '<div class="head"><div class="meta"><b>' + esc(o.categoria) + '</b><span>' + (o.verificado ? "Verificado " + hace(o.verificado) : "") + '</span></div>' +
         '<h3 class="name">' + esc(o.nombre) + '</h3>' +
-        '<div><div class="price">' + fmt(o.precio) + '</div><div class="save">Ahorras ' + fmt(o.ahorro) + ' vs. su precio habitual</div></div></div>' +
+        '<div><div class="price">' + fmt(o.precio) + '</div><div class="save">' + (o.ahorro > 0 ? "Ahorras " + fmt(o.ahorro) + " vs. su precio habitual" : "Está en su precio habitual") + '</div></div></div>' +
         thermo(o) +
-        '<div class="verdict v-buy">' + ICON_CHECK + '<span><strong>Compra.</strong> ' + esc(o.porque) + '</span></div>' +
+        (o.veredicto === "buen"
+          ? '<div class="verdict v-ok">' + ICON_THUMB + '<span><strong>Buen precio.</strong> ' + esc(o.porque) + '</span></div>'
+          : '<div class="verdict v-buy">' + ICON_CHECK + '<span><strong>Compra.</strong> ' + esc(o.porque) + '</span></div>') +
         (o.pedidos > 1 ? '<span class="pill">Lo pidieron ' + o.pedidos + ' personas</span>' : "") +
-        '<div class="actions"><a class="btn btn-accent" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener">Ver oferta ' + ICON_OUT + '</a>' +
+        '<div class="actions"><a class="btn ' + (o.veredicto === "buen" ? "btn-ink" : "btn-accent") + '" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener">Ver oferta ' + ICON_OUT + '</a>' +
         '<a class="icon-btn" href="' + esc(shareHref(o)) + '" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp">' + ICON_SHARE + '</a></div>' +
         why(o) +
       '</div></article>';
@@ -120,7 +127,7 @@
     Object.keys(custom).forEach(function (c) { list.push({ id: "c:" + c, name: c, n: custom[c], cls: "coll-dark", test: function (o) { return o.colecciones.indexOf(c) >= 0; } }); });
     var defs = [
       { id: "regalos", name: "Regalos bajo $20.000", cls: "coll-pink", test: function (o) { return o.precio < 20000; } },
-      { id: "minimos", name: "Mínimos de 90 días", cls: "coll-green", test: function (o) { return o.precio <= o.minimo; } },
+      { id: "minimos", name: "Mínimos de 90 días", cls: "coll-green", test: function (o) { return o.veredicto === "compra" && o.precio <= o.minimo; } },
       { id: "pedidos", name: "Lo pidió la comunidad", cls: "coll-blue", test: function (o) { return o.pedidos > 1; } }
     ];
     defs.forEach(function (d) { d.n = deals.filter(d.test).length; if (d.n > 0) list.push(d); });
@@ -133,7 +140,9 @@
     $("cats").innerHTML = [""].concat(present).map(function (c) {
       return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (state.cat === c) + '">' + (c ? esc(c) : "Todo") + "</button>";
     }).join("");
-    $("precios").innerHTML = PRECIOS.map(function (p) {
+    var mixto = deals.some(function (o) { return o.veredicto === "buen"; }) && deals.some(function (o) { return o.veredicto === "compra"; });
+    $("precios").innerHTML = (mixto ? '<button type="button" class="chip chip-sq chip-pille" data-solo="1" aria-pressed="' + state.solo + '">🔥 Solo Pillé</button>' : "") +
+      PRECIOS.map(function (p) {
       return '<button type="button" class="chip chip-sq" data-precio="' + p.id + '" aria-pressed="' + (state.precio === p.id) + '">' + p.label + "</button>";
     }).join("");
     COLLS = collections();
@@ -148,6 +157,7 @@
     var pr = PRECIOS.filter(function (p) { return p.id === state.precio; })[0];
     var coll = COLLS.filter(function (c) { return c.id === state.coleccion; })[0];
     var list = deals.filter(function (o) {
+      if (state.solo && o.veredicto !== "compra") return false;
       if (state.cat && o.categoria !== state.cat) return false;
       if (pr && (o.precio < pr.min || o.precio > pr.max)) return false;
       if (coll && !coll.test(o)) return false;
@@ -187,9 +197,10 @@
 
   function bind() {
     document.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-cat],[data-precio],[data-coll],#limpiar");
+      var b = e.target.closest("[data-cat],[data-precio],[data-coll],[data-solo],#limpiar");
       if (!b) return;
-      if (b.id === "limpiar") { state.cat = state.precio = state.coleccion = state.q = ""; $("q").value = ""; }
+      if (b.id === "limpiar") { state.cat = state.precio = state.coleccion = state.q = ""; state.solo = false; $("q").value = ""; }
+      else if (b.hasAttribute("data-solo")) state.solo = !state.solo;
       else if (b.hasAttribute("data-cat")) state.cat = b.getAttribute("data-cat");
       else if (b.hasAttribute("data-precio")) state.precio = state.precio === b.getAttribute("data-precio") ? "" : b.getAttribute("data-precio");
       else if (b.hasAttribute("data-coll")) { state.coleccion = state.coleccion === b.getAttribute("data-coll") ? "" : b.getAttribute("data-coll"); if (state.coleccion) $("ofertas").scrollIntoView(); }
@@ -219,7 +230,7 @@
 
   function start(raw) {
     var all = prep(Array.isArray(raw) ? raw : []);
-    deals = all.filter(function (o) { return o.veredicto === "compra"; });
+    deals = all.filter(function (o) { return o.veredicto !== "espera"; });
     traps = all.filter(function (o) { return o.veredicto === "espera"; });
     renderControls(); renderGrid(); renderTraps();
     if (location.hash.indexOf("#o-") === 0) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }

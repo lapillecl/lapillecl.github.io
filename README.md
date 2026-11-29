@@ -25,5 +25,16 @@ Sitio estático. Las ofertas salen de `ofertas.json`; los links de Telegram y de
 ```
 
 - `categoria`: Tecnología, Hogar y cocina, Electrohogar, Zapatillas y deporte, Juguetes y niños, Gamer o Belleza.
-- `veredicto`: `compra` (va a Ofertas de hoy) o `espera` (va a No caigas; acepta `tiendaDice`, por ejemplo "−59%").
+- `veredicto`:
+  - `compra` = **Pillé**: va a Ofertas de hoy y al canal de Telegram.
+  - `buen-precio` = **Buen precio**: va a Ofertas de hoy (después de las Pillé). No va al canal.
+  - `espera` = **Espérate**: va a No caigas (acepta `tiendaDice`, por ejemplo "−59%"). No va al canal. Solo Mercado Libre (Creators F prohíbe comentarios negativos).
+- `vence`: cuando pasa, la oferta desaparece sola de la web y, dentro de la hora, su mensaje en Telegram se edita como vencido (tachado, sin link a la tienda).
+- Para extender una oferta que se volvió a verificar, basta cambiar su `vence`.
+- Para retirar una oferta antes (subió de precio, se agotó), basta sacarla de `ofertas.json`: el mensaje del canal queda como "Ya no está a este precio".
+- Si una oferta vuelve con otro precio, usar un `id` nuevo para que se publique de nuevo.
 - Una oferta vencida, sin link o sin precios no se muestra.
+
+## Telegram
+
+`scripts/telegram.py` + `.github/workflows/telegram.yml`. Se ejecuta cuando cambia `ofertas.json` (publica Pillé nuevas y da de baja) y cada hora (solo bajas). `publicadas.json` es el registro de mensajes publicados; lo escribe el bot, no editarlo a mano. Antes de subir cambios: `git pull --rebase`.

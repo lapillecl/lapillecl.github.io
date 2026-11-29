@@ -1,12 +1,17 @@
-"""Publica en el canal de Telegram las ofertas nuevas de ofertas.json.
+"""Mantiene el canal de Telegram al día con ofertas.json.
 
 Uso:
-  python scripts/telegram.py nuevas   -> solo las que no estaban en el commit anterior
-  python scripts/telegram.py todas    -> todas las vigentes
+  python scripts/telegram.py publicar -> publica las "Pillé" (veredicto compra) vigentes que aún no salieron,
+                                         y luego da de baja las vencidas o retiradas
+  python scripts/telegram.py vencer   -> solo da de baja las vencidas o retiradas
+  python scripts/telegram.py todas    -> vuelve a publicar todas las Pillé vigentes (ojo: duplica)
+
+Registro: publicadas.json guarda el mensaje de cada oferta publicada, para poder editarlo cuando vence.
+Dar de baja = editar el mensaje: se tacha, se quita el link de la tienda y queda un botón a la web.
 Variables: TELEGRAM_BOT_TOKEN (secreto), TELEGRAM_CHAT (ej. @lapillecl), SITIO, DRY_RUN=1 para probar.
 """
-import json, os, subprocess, sys, time, urllib.parse, urllib.request
-from datetime import datetime, timezone
+import json, os, sys, time, urllib.error, urllib.request
+from datetime import datetime, timedelta, timezone
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT = os.environ.get("TELEGRAM_CHAT", "@lapillecl")
@@ -14,6 +19,7 @@ SITIO = os.environ.get("SITIO", "https://lapillecl.github.io")
 DRY = os.environ.get("DRY_RUN") == "1"
 MAX_POR_ENVIO = 10
 HASHTAGS_FALABELLA = "#Publicidad #CreatorsF #EnlaceReferido #OpiniónPersonal"
+REGISTRO = "publicadas.json"
 
 
 def pesos(n):
@@ -24,59 +30,54 @@ def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def vigente(o):
-    v = o.get("vence")
-    if not v:
-        return True
+def fecha(v):
     try:
-        return datetime.fromisoformat(v.replace("Z", "+00:00")) > datetime.now(timezone.utc)
+        return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
     except ValueError:
-        return True
+        return None
+
+
+def vigente(o):
+    d = fecha(o.get("vence")) if o.get("vence") else None
+    return d is None or d > datetime.now(timezone.utc)
+
+
+def es_pille(o):
+    return (o.get("veredicto") or "compra") == "compra"
 
 
 def vence_texto(o):
-    v = o.get("vence")
-    if not v:
+    d = fecha(o.get("vence")) if o.get("vence") else None
+    if not d:
         return ""
-    try:
-        d = datetime.fromisoformat(v.replace("Z", "+00:00")).astimezone(timezone.utc)
-    except ValueError:
-        return ""
-    # Hora de Chile continental en verano (UTC-3)
-    from datetime import timedelta
-    d = d - timedelta(hours=3)
+    d = d.astimezone(timezone.utc) - timedelta(hours=3)  # Chile continental, horario de verano
     dias = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
     return f"⏳ Vence: {dias[d.weekday()]} {d.day}, {d:%H:%M}"
 
 
-def leer_actual():
-    with open("ofertas.json", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def leer_anterior():
+def leer(ruta, defecto):
     try:
-        raw = subprocess.run(["git", "show", "HEAD~1:ofertas.json"], capture_output=True, text=True, check=True).stdout
-        return json.loads(raw)
-    except Exception:
-        return []
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return defecto
+
+
+def guardar_registro(reg):
+    with open(REGISTRO, "w", encoding="utf-8") as f:
+        json.dump(reg, f, ensure_ascii=False, indent=1)
+        f.write("\n")
 
 
 def texto(o):
     precio, habitual = o["precio"], o["habitual"]
     ahorro = habitual - precio
-    if o.get("veredicto") == "espera":
-        cabeza = "⚠️ <b>No caigas</b>"
-        veredicto = f"⏳ <b>Espérate.</b> {esc(o.get('porque', ''))}"
-    else:
-        cabeza = "🔥 <b>Pillé</b>"
-        veredicto = f"✅ <b>Compra.</b> {esc(o.get('porque', ''))}"
     lineas = [
-        cabeza,
+        "🔥 <b>Pillé</b>",
         f"<b>{esc(o['nombre'])}</b>",
         "",
         f"💰 <b>{pesos(precio)}</b>" + (f" · Ahorras {pesos(ahorro)} vs. su precio habitual ({pesos(habitual)})" if ahorro > 0 else ""),
-        veredicto,
+        f"✅ <b>Compra.</b> {esc(o.get('porque', ''))}",
     ]
     vt = vence_texto(o)
     if vt:
@@ -86,10 +87,20 @@ def texto(o):
     return "\n".join(lineas)
 
 
+def texto_baja(r, motivo):
+    cabeza = "⌛ <b>Esta oferta ya venció</b>" if motivo == "vencio" else "❌ <b>Ya no está a este precio</b>"
+    return "\n".join([
+        cabeza,
+        f"<s>{esc(r.get('nombre', ''))} a {pesos(r.get('precio', 0))}</s>",
+        "",
+        "Las ofertas vigentes están en la web 👇",
+    ])
+
+
 def api(metodo, datos):
     if DRY:
-        print(f"[prueba] {metodo}: {json.dumps(datos, ensure_ascii=False)[:400]}")
-        return {"ok": True}
+        print(f"[prueba] {metodo}: {json.dumps(datos, ensure_ascii=False)[:300]}")
+        return {"ok": True, "result": {"message_id": 0}}
     url = f"https://api.telegram.org/bot{TOKEN}/{metodo}"
     req = urllib.request.Request(url, data=json.dumps(datos).encode(), headers={"Content-Type": "application/json"})
     try:
@@ -100,6 +111,7 @@ def api(metodo, datos):
 
 
 def publicar(o):
+    """Devuelve el registro del mensaje publicado, o None si falló."""
     botones = {"inline_keyboard": [[
         {"text": "Ver oferta", "url": o["link"]},
         {"text": "Más ofertas", "url": f"{SITIO}/#o-{o['id']}"},
@@ -108,32 +120,82 @@ def publicar(o):
     foto = o.get("foto", "")
     if "mlstatic.com" in foto and foto.endswith(".webp"):
         foto = foto[:-5] + ".jpg"  # Telegram no acepta webp como foto
+    base = {"nombre": o["nombre"], "precio": o["precio"], "vence": o.get("vence", ""), "estado": "activa"}
     if foto:
         r = api("sendPhoto", {"chat_id": CHAT, "photo": foto, "caption": cuerpo, "parse_mode": "HTML", "reply_markup": botones})
         if r.get("ok"):
-            return True
+            return dict(base, message_id=r["result"]["message_id"], foto=True)
         print("sendPhoto falló, envío sin foto:", r.get("error") or r)
     r = api("sendMessage", {"chat_id": CHAT, "text": cuerpo, "parse_mode": "HTML", "reply_markup": botones, "disable_web_page_preview": True})
-    if not r.get("ok"):
-        print("sendMessage falló:", r.get("error") or r)
-    return bool(r.get("ok"))
+    if r.get("ok"):
+        return dict(base, message_id=r["result"]["message_id"], foto=False)
+    print("sendMessage falló:", r.get("error") or r)
+    return None
+
+
+def dar_de_baja(reg, ofertas):
+    """Edita los mensajes de ofertas vencidas o retiradas de ofertas.json."""
+    vigentes = {o.get("id"): o for o in ofertas if vigente(o) and es_pille(o) and o.get("link")}
+    todas = {o.get("id"): o for o in ofertas}
+    ahora = datetime.now(timezone.utc)
+    cambios = 0
+    for oid, r in reg.items():
+        if r.get("estado") != "activa" or not r.get("message_id"):
+            continue
+        o = vigentes.get(oid)
+        if o and o.get("precio") == r.get("precio"):
+            if o.get("vence") and o.get("vence") != r.get("vence"):
+                r["vence"] = o["vence"]  # se volvió a verificar y se extendió
+            continue
+        actual = todas.get(oid) or r
+        d = fecha(actual.get("vence")) if actual.get("vence") else None
+        motivo = "vencio" if d and d <= ahora else "retirada"
+        botones = {"inline_keyboard": [[{"text": "Ver ofertas vigentes", "url": SITIO}]]}
+        datos = {"chat_id": CHAT, "message_id": r["message_id"], "parse_mode": "HTML", "reply_markup": botones}
+        if r.get("foto", True):
+            res = api("editMessageCaption", dict(datos, caption=texto_baja(r, motivo)))
+        else:
+            res = api("editMessageText", dict(datos, text=texto_baja(r, motivo), disable_web_page_preview=True))
+        err = str(res.get("error", ""))
+        if res.get("ok") or "not modified" in err or "not found" in err or "can't be edited" in err:
+            r["estado"] = "vencida" if motivo == "vencio" else "retirada"
+            r["baja"] = ahora.strftime("%Y-%m-%dT%H:%M:%SZ")
+            cambios += 1
+            print(f"Baja: {oid} ({r['estado']})")
+        else:
+            print(f"No se pudo dar de baja {oid}:", err or res)
+        time.sleep(1)
+    return cambios
 
 
 def main():
-    modo = sys.argv[1] if len(sys.argv) > 1 else "nuevas"
+    modo = sys.argv[1] if len(sys.argv) > 1 else "publicar"
+    if modo == "nuevas":
+        modo = "publicar"
     if not TOKEN and not DRY:
         sys.exit("Falta el secreto TELEGRAM_BOT_TOKEN.")
-    actuales = [o for o in leer_actual() if vigente(o) and o.get("link")]
-    if modo == "nuevas":
-        antes = {o.get("id") for o in leer_anterior()}
-        actuales = [o for o in actuales if o.get("id") not in antes]
-    actuales = actuales[:MAX_POR_ENVIO]
-    print(f"Ofertas a publicar: {len(actuales)}")
+    ofertas = leer("ofertas.json", [])
+    reg = leer(REGISTRO, {})
     fallas = 0
-    for o in actuales:
-        if not publicar(o):
-            fallas += 1
-        time.sleep(3)
+
+    if modo in ("publicar", "todas"):
+        pilles = [o for o in ofertas if vigente(o) and es_pille(o) and o.get("link")]
+        if modo == "publicar":
+            pilles = [o for o in pilles if o.get("id") not in reg]
+        pilles = pilles[:MAX_POR_ENVIO]
+        print(f"Ofertas a publicar: {len(pilles)}")
+        for o in pilles:
+            r = publicar(o)
+            if r:
+                reg[o["id"]] = r
+                guardar_registro(reg)
+            else:
+                fallas += 1
+            time.sleep(3)
+
+    bajas = dar_de_baja(reg, ofertas)
+    print(f"Ofertas dadas de baja: {bajas}")
+    guardar_registro(reg)
     if fallas:
         sys.exit(f"{fallas} publicaciones fallaron.")
 

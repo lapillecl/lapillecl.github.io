@@ -1,7 +1,7 @@
 :root{
   --ink:#141B2D; --ink-2:#3A4354; --muted:#5B6475; --line:#E6E8EC; --line-2:#CDD2DA;
   --bg:#FFFFFF; --soft:#F7F8FA; --hero:#EEF5F0; --accent:#0F7A3E; --accent-h:#0A5A2D;
-  --good-bg:#E4F4EA; --good:#0B5A2E; --wait-bg:#FFF0DD; --wait:#7A3D00; --trap-bg:#FFF7EC; --trap-line:#F1D9B5;
+  --good-bg:#E4F4EA; --good:#0B5A2E; --ok-bg:#E8EEFA; --ok:#1E3A78; --wait-bg:#FFF0DD; --wait:#7A3D00; --trap-bg:#FFF7EC; --trap-line:#F1D9B5;
   --head:'Bricolage Grotesque', Inter, system-ui, sans-serif;
 }
 *{box-sizing:border-box}
@@ -89,6 +89,7 @@ img{max-width:100%;display:block}
 .tag-new{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tag-min{background:var(--ink);color:#fff}
 .tag-real{background:#fff;color:var(--ink)}
+.tag-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
 .card-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .head{display:flex;flex-direction:column;gap:8px}
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
@@ -100,6 +101,8 @@ img{max-width:100%;display:block}
 .verdict svg{flex:none;margin-top:1px}
 .v-buy{background:var(--good-bg);color:var(--good)}
 .v-wait{background:var(--wait-bg);color:var(--wait)}
+.v-ok{background:var(--ok-bg);color:var(--ok)}
+.chip-pille{font-weight:700}
 .pill{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:#E8EEFF;color:#1D3A8A}
 .actions{margin-top:auto;display:flex;gap:8px}
 .actions .btn{flex:1;height:44px;font-size:14px;border-radius:10px}
