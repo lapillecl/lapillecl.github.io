@@ -1,0 +1,28 @@
+name: Publicar en Telegram
+
+on:
+  push:
+    branches: [main]
+    paths: [ofertas.json]
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "nuevas = solo las agregadas en el último cambio; todas = todas las vigentes"
+        required: true
+        default: nuevas
+        type: choice
+        options: [nuevas, todas]
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Publicar ofertas
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: "@lapillecl"
+          SITIO: "https://lapillecl.github.io"
+        run: python3 scripts/telegram.py "${{ inputs.modo || 'nuevas' }}"
