@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pillé · Descuentos reales, sin inflar</title>
+<meta name="description" content="Ofertas revisadas a mano con su historial de precios de 90 días. Si el descuento está inflado, no sale.">
+<meta property="og:title" content="La Pillé · Descuentos reales, sin inflar">
+<meta property="og:description" content="Ofertas revisadas a mano con su historial de precios de 90 días.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141B2D'/%3E%3Cpath d='M14 40h36' stroke='%239FD6B3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='40' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a href="./" class="brand"><span class="brand-name">La Pillé</span><span class="brand-tag">Descuentos reales, sin inflar</span></a>
+    <label class="search">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" aria-label="Buscar ofertas" placeholder="Busca un producto, marca o categoría" autocomplete="off">
+    </label>
+    <a href="#canal" class="btn btn-ink btn-canal" data-needs="telegram">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/></svg>
+      <span>Únete al canal</span>
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-row">
+    <div class="hero-copy">
+      <h1>Descuentos reales, sin inflar.</h1>
+      <p>Revisamos el historial de precios de cada oferta antes de publicarla. Si el «precio de antes» está inflado, no sale.</p>
+      <a href="#ofertas" class="btn btn-accent">Ver ofertas de hoy</a>
+    </div>
+    <div class="explainer">
+      <h2>Cómo leer el termómetro</h2>
+      <div class="thermo thermo-lg" role="img" aria-label="Ejemplo: precio de hoy cerca del mínimo de 90 días">
+        <div class="thermo-bar"><span class="thermo-dot" style="left:6%"></span></div>
+        <div class="thermo-labels"><span>Mínimo 90 días</span><span>Precio habitual</span></div>
+      </div>
+      <ul class="legend">
+        <li><span class="dot dot-good" aria-hidden="true"></span><span><strong>Cerca del mínimo:</strong> buen momento para comprar. Estas son las que publicamos.</span></li>
+        <li><span class="dot dot-mid" aria-hidden="true"></span><span><strong>Al medio:</strong> es su precio normal. No es oferta, así que no sale.</span></li>
+        <li><span class="dot dot-bad" aria-hidden="true"></span><span><strong>Cerca del habitual:</strong> el descuento está inflado. Va a <a href="#nocaigas">No caigas</a>.</span></li>
+      </ul>
+      <a class="small-link" href="como-verificamos.html">Cómo verificamos cada oferta</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="colecciones-wrap" hidden>
+  <h2 class="h2">Colecciones</h2>
+  <div class="collections" id="colecciones"></div>
+</section>
+
+<section class="wrap block" id="ofertas">
+  <div class="block-head">
+    <h2 class="h2 h2-lg">Ofertas de hoy</h2>
+    <span class="muted" id="conteo"></span>
+  </div>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Categoría" id="cats"></div>
+    <div class="filters-row">
+      <div class="chips" role="group" aria-label="Precio" id="precios"></div>
+      <label class="select">
+        <span>Ordenar</span>
+        <select id="orden" aria-label="Ordenar ofertas">
+          <option value="recomendadas">Recomendadas</option>
+          <option value="nuevas">Más nuevas</option>
+          <option value="ahorro">Mayor ahorro real</option>
+          <option value="precio">Menor precio</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="vacio" hidden></div>
+</section>
+
+<section class="traps" id="nocaigas" hidden>
+  <div class="wrap block">
+    <h2 class="h2 h2-lg">No caigas</h2>
+    <p class="traps-sub">Ofertas que andan circulando con un descuento que no es lo que parece. Si no te urge, espérate.</p>
+    <div class="grid grid-traps" id="trampas"></div>
+  </div>
+</section>
+
+<section class="wrap block duo">
+  <form class="card-form" id="pedidos" data-needs="form" hidden>
+    <h2 class="h2">¿Buscas algo o viste una oferta?</h2>
+    <p>Escribe qué quieres comprar o pega el link de una oferta. Si encontramos algo que valga la pena, lo publicamos en el canal.</p>
+    <label class="field">Producto o link<input id="pedido" type="text" required maxlength="300" placeholder="Ej.: freidora de aire de 5 litros"></label>
+    <button type="submit" class="btn btn-ink">Enviar</button>
+    <p class="form-ok" id="pedido-ok" hidden>¡Gracias! Lo revisamos.</p>
+  </form>
+  <div class="canal" id="canal" data-needs="telegram" hidden>
+    <h2>Las ofertas nuevas llegan primero al canal</h2>
+    <p>Gratis y sin spam: solo ofertas verificadas, máximo 10 al día.</p>
+    <a class="btn btn-accent" id="tg-link" href="#" target="_blank" rel="noopener">Unirme en Telegram</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <span class="brand-name brand-sm">La Pillé</span>
+      <p>La Pillé es un sitio independiente y no representa a ninguna tienda. Los precios pueden cambiar en la tienda en cualquier momento.</p>
+    </div>
+    <nav aria-label="Pie de página" class="foot-nav">
+      <a href="como-verificamos.html">Cómo verificamos</a>
+      <a href="terminos.html">Términos</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

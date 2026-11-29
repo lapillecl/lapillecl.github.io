@@ -1,0 +1,233 @@
+(function () {
+  "use strict";
+  var CFG = window.LAPILLE || {};
+  var CATS = ["Tecnología", "Hogar y cocina", "Electrohogar", "Zapatillas y deporte", "Juguetes y niños", "Gamer", "Belleza"];
+  var PRECIOS = [
+    { id: "p1", label: "Bajo $20 mil", min: 0, max: 19999 },
+    { id: "p2", label: "$20 – 50 mil", min: 20000, max: 50000 },
+    { id: "p3", label: "$50 – 100 mil", min: 50001, max: 100000 },
+    { id: "p4", label: "Más de $100 mil", min: 100001, max: Infinity }
+  ];
+  var state = { cat: "", precio: "", orden: "recomendadas", q: "", coleccion: "" };
+  var deals = [], traps = [];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeUrl(u) { return /^https:\/\//i.test(String(u || "")) ? String(u) : ""; }
+  function fmt(n) { return "$" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function hace(iso) {
+    var t = Date.parse(iso); if (isNaN(t)) return "";
+    var m = Math.max(1, Math.round((Date.now() - t) / 60000));
+    if (m < 60) return "hace " + m + " min";
+    var h = Math.round(m / 60); if (h < 24) return "hace " + h + " h";
+    var d = Math.round(h / 24); return "hace " + d + (d === 1 ? " día" : " días");
+  }
+  function fecha(iso) {
+    var t = Date.parse(iso); if (isNaN(t)) return "";
+    return new Date(t).toLocaleDateString("es-CL", { day: "numeric", month: "short" }).replace(".", "");
+  }
+  function pos(o) {
+    var p = o.habitual > o.minimo ? (o.precio - o.minimo) / (o.habitual - o.minimo) : 1;
+    return Math.max(0, Math.min(1, p));
+  }
+  function dotLeft(o) { return Math.max(4, Math.min(96, Math.round(pos(o) * 100))) + "%"; }
+
+  function prep(raw) {
+    var now = Date.now();
+    return raw.map(function (r, i) {
+      var o = {
+        id: String(r.id || i + 1).replace(/[^\w-]/g, ""),
+        nombre: r.nombre, categoria: r.categoria, precio: +r.precio, minimo: +r.minimo, habitual: +r.habitual,
+        fechaMinimo: r.fechaMinimo, veredicto: r.veredicto === "espera" ? "espera" : "compra",
+        porque: r.porque || "", link: safeUrl(r.link), foto: safeUrl(r.foto), verificado: r.verificado,
+        vence: r.vence, pedidos: +r.pedidos || 0, tiendaDice: r.tiendaDice || "", colecciones: r.colecciones || []
+      };
+      o.ahorro = o.habitual - o.precio;
+      o.horas = (now - (Date.parse(o.verificado) || now)) / 3600000;
+      o.score = 0.5 * (1 - pos(o)) + 0.3 * Math.min(1, (o.ahorro / o.habitual) * 2) + 0.2 * Math.exp(-o.horas / 24);
+      if (o.precio < o.minimo) o.tag = ["Nuevo mínimo", "tag-new"];
+      else if (o.precio <= o.minimo) o.tag = ["Mínimo 90 días", "tag-min"];
+      else o.tag = ["Ahorro real", "tag-real"];
+      if (!o.porque) {
+        o.porque = o.precio <= o.minimo ? "El precio más bajo que hemos visto en 90 días."
+          : "A " + fmt(o.precio - o.minimo) + " del mínimo de 90 días.";
+      }
+      return o;
+    }).filter(function (o) {
+      var v = Date.parse(o.vence);
+      return o.nombre && o.link && o.precio > 0 && o.habitual > 0 && o.minimo > 0 && (isNaN(v) || v > now);
+    });
+  }
+
+  var ICON_CHECK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>';
+  var ICON_CLOCK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var ICON_OUT = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  var ICON_SHARE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg>';
+
+  function thermo(o) {
+    var label = "Precio de hoy " + fmt(o.precio) + ". Mínimo de 90 días " + fmt(o.minimo) + ". Precio habitual " + fmt(o.habitual) + ".";
+    return '<div class="thermo" role="img" aria-label="' + esc(label) + '"><div class="thermo-bar"><span class="thermo-dot" style="left:' + dotLeft(o) + '"></span></div>' +
+      '<div class="thermo-labels"><span>Mín. 90 días ' + fmt(o.minimo) + '</span><span>Habitual ' + fmt(o.habitual) + '</span></div></div>';
+  }
+  function img(o, cls) {
+    return o.foto ? '<img src="' + esc(o.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="' + esc(o.categoria || "Producto") + '">' : '<span class="ph">' + esc(o.categoria || "Producto") + '</span>';
+  }
+  function shareHref(o) {
+    var url = location.origin + location.pathname + "#o-" + o.id;
+    return "https://wa.me/?text=" + encodeURIComponent("Mira esta pillá: " + o.nombre + " a " + fmt(o.precio) + " " + url);
+  }
+  function why(o) {
+    return '<details><summary>¿Por qué este veredicto?</summary><div>Mínimo de 90 días: ' + fmt(o.minimo) +
+      (o.fechaMinimo ? " (" + esc(fecha(o.fechaMinimo) || o.fechaMinimo) + ")" : "") + ". Precio habitual: " + fmt(o.habitual) +
+      ". Revisado a mano en el historial público de precios. <a href=\"#pedidos\">¿Ya no está a este precio? Avísanos</a></div></details>";
+  }
+
+  function card(o) {
+    return '<article class="card" id="o-' + o.id + '">' +
+      '<div class="card-img">' + img(o) + '<span class="tag ' + o.tag[1] + '">' + esc(o.tag[0]) + '</span></div>' +
+      '<div class="card-body">' +
+        '<div class="head"><div class="meta"><b>' + esc(o.categoria) + '</b><span>' + (o.verificado ? "Verificado " + hace(o.verificado) : "") + '</span></div>' +
+        '<h3 class="name">' + esc(o.nombre) + '</h3>' +
+        '<div><div class="price">' + fmt(o.precio) + '</div><div class="save">Ahorras ' + fmt(o.ahorro) + ' vs. su precio habitual</div></div></div>' +
+        thermo(o) +
+        '<div class="verdict v-buy">' + ICON_CHECK + '<span><strong>Compra.</strong> ' + esc(o.porque) + '</span></div>' +
+        (o.pedidos > 1 ? '<span class="pill">Lo pidieron ' + o.pedidos + ' personas</span>' : "") +
+        '<div class="actions"><a class="btn btn-accent" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener">Ver oferta ' + ICON_OUT + '</a>' +
+        '<a class="icon-btn" href="' + esc(shareHref(o)) + '" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp">' + ICON_SHARE + '</a></div>' +
+        why(o) +
+      '</div></article>';
+  }
+  function trap(o) {
+    var real = o.ahorro > 0 ? "Ahorro real: " + fmt(o.ahorro) : "Ahorro real: $0";
+    return '<article class="trap" id="o-' + o.id + '">' +
+      '<div class="trap-top"><div class="trap-img">' + img(o) + '</div><div class="trap-info">' +
+      '<h3 class="name">' + esc(o.nombre) + '</h3><div class="row-wrap"><span class="price">' + fmt(o.precio) + '</span>' +
+      (o.tiendaDice ? '<span class="store-says">La tienda dice ' + esc(o.tiendaDice) + '</span>' : "") + '</div>' +
+      '<span class="real">' + real + '</span></div></div>' + thermo(o) +
+      '<div class="verdict v-wait">' + ICON_CLOCK + '<span><strong>Espérate.</strong> ' + esc(o.porque) + '</span></div>' +
+      '<a class="btn btn-line" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener">Ver oferta ' + ICON_OUT + '</a></article>';
+  }
+
+  function collections() {
+    var list = [];
+    var custom = {};
+    deals.forEach(function (o) { o.colecciones.forEach(function (c) { custom[c] = (custom[c] || 0) + 1; }); });
+    Object.keys(custom).forEach(function (c) { list.push({ id: "c:" + c, name: c, n: custom[c], cls: "coll-dark", test: function (o) { return o.colecciones.indexOf(c) >= 0; } }); });
+    var defs = [
+      { id: "regalos", name: "Regalos bajo $20.000", cls: "coll-pink", test: function (o) { return o.precio < 20000; } },
+      { id: "minimos", name: "Mínimos de 90 días", cls: "coll-green", test: function (o) { return o.precio <= o.minimo; } },
+      { id: "pedidos", name: "Lo pidió la comunidad", cls: "coll-blue", test: function (o) { return o.pedidos > 1; } }
+    ];
+    defs.forEach(function (d) { d.n = deals.filter(d.test).length; if (d.n > 0) list.push(d); });
+    return list;
+  }
+  var COLLS = [];
+
+  function renderControls() {
+    var present = CATS.filter(function (c) { return deals.some(function (o) { return o.categoria === c; }); });
+    $("cats").innerHTML = [""].concat(present).map(function (c) {
+      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (state.cat === c) + '">' + (c ? esc(c) : "Todo") + "</button>";
+    }).join("");
+    $("precios").innerHTML = PRECIOS.map(function (p) {
+      return '<button type="button" class="chip chip-sq" data-precio="' + p.id + '" aria-pressed="' + (state.precio === p.id) + '">' + p.label + "</button>";
+    }).join("");
+    COLLS = collections();
+    $("colecciones-wrap").hidden = COLLS.length === 0;
+    $("colecciones").innerHTML = COLLS.map(function (c) {
+      return '<button type="button" class="coll ' + c.cls + '" data-coll="' + esc(c.id) + '" aria-pressed="' + (state.coleccion === c.id) + '"><span class="coll-name">' + esc(c.name) + '</span><span class="coll-count">' + c.n + (c.n === 1 ? " oferta" : " ofertas") + "</span></button>";
+    }).join("");
+  }
+
+  function visible() {
+    var q = norm(state.q).trim();
+    var pr = PRECIOS.filter(function (p) { return p.id === state.precio; })[0];
+    var coll = COLLS.filter(function (c) { return c.id === state.coleccion; })[0];
+    var list = deals.filter(function (o) {
+      if (state.cat && o.categoria !== state.cat) return false;
+      if (pr && (o.precio < pr.min || o.precio > pr.max)) return false;
+      if (coll && !coll.test(o)) return false;
+      if (q && norm(o.nombre + " " + o.categoria).indexOf(q) < 0) return false;
+      return true;
+    });
+    var by = {
+      recomendadas: function (a, b) { return b.score - a.score; },
+      nuevas: function (a, b) { return a.horas - b.horas; },
+      ahorro: function (a, b) { return b.ahorro - a.ahorro; },
+      precio: function (a, b) { return a.precio - b.precio; }
+    }[state.orden];
+    return list.sort(by);
+  }
+
+  function renderGrid() {
+    var list = visible();
+    $("grid").innerHTML = list.map(card).join("");
+    $("conteo").textContent = deals.length ? (list.length === deals.length ? deals.length + " ofertas vigentes" : list.length + " de " + deals.length + " ofertas") : "";
+    var vacio = $("vacio");
+    if (!deals.length) {
+      vacio.innerHTML = "<strong>Estamos revisando las ofertas de hoy.</strong>Vuelve en un rato" + (CFG.telegram ? ' o <a href="' + esc(CFG.telegram) + '" target="_blank" rel="noopener">únete al canal</a> para recibirlas apenas salgan.' : ".");
+      vacio.hidden = false;
+    } else if (!list.length) {
+      vacio.innerHTML = '<strong>No hay ofertas con estos filtros.</strong><button type="button" class="btn btn-line" id="limpiar" style="margin-top:10px">Ver todas</button>';
+      vacio.hidden = false;
+    } else vacio.hidden = true;
+    document.querySelectorAll("#grid img, #trampas img").forEach(function (im) {
+      im.addEventListener("error", function () { var s = document.createElement("span"); s.className = "ph"; s.textContent = im.getAttribute("data-ph"); im.replaceWith(s); }, { once: true });
+    });
+  }
+
+  function renderTraps() {
+    $("nocaigas").hidden = traps.length === 0;
+    $("trampas").innerHTML = traps.map(trap).join("");
+  }
+
+  function bind() {
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cat],[data-precio],[data-coll],#limpiar");
+      if (!b) return;
+      if (b.id === "limpiar") { state.cat = state.precio = state.coleccion = state.q = ""; $("q").value = ""; }
+      else if (b.hasAttribute("data-cat")) state.cat = b.getAttribute("data-cat");
+      else if (b.hasAttribute("data-precio")) state.precio = state.precio === b.getAttribute("data-precio") ? "" : b.getAttribute("data-precio");
+      else if (b.hasAttribute("data-coll")) { state.coleccion = state.coleccion === b.getAttribute("data-coll") ? "" : b.getAttribute("data-coll"); if (state.coleccion) $("ofertas").scrollIntoView(); }
+      renderControls(); renderGrid();
+    });
+    $("orden").addEventListener("change", function (e) { state.orden = e.target.value; renderGrid(); });
+    var t; $("q").addEventListener("input", function (e) { clearTimeout(t); t = setTimeout(function () { state.q = e.target.value; renderGrid(); if (state.q) $("ofertas").scrollIntoView({ block: "start" }); }, 200); });
+    var form = $("pedidos");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = $("pedido").value.trim(); if (!v || !CFG.formulario) return;
+      window.open(CFG.formulario.replace("{texto}", encodeURIComponent(v)), "_blank", "noopener");
+      $("pedido").value = ""; $("pedido-ok").hidden = false;
+    });
+  }
+
+  function applyConfig() {
+    if (CFG.telegram && safeUrl(CFG.telegram)) {
+      document.querySelectorAll('[data-needs="telegram"]').forEach(function (el) { el.hidden = false; });
+      $("tg-link").href = CFG.telegram;
+      var top = document.querySelector(".btn-canal"); top.href = CFG.telegram; top.target = "_blank"; top.rel = "noopener";
+    } else {
+      document.querySelectorAll('[data-needs="telegram"]').forEach(function (el) { el.hidden = true; });
+    }
+    $("pedidos").hidden = !(CFG.formulario && safeUrl(CFG.formulario));
+  }
+
+  function start(raw) {
+    var all = prep(Array.isArray(raw) ? raw : []);
+    deals = all.filter(function (o) { return o.veredicto === "compra"; });
+    traps = all.filter(function (o) { return o.veredicto === "espera"; });
+    renderControls(); renderGrid(); renderTraps();
+    if (location.hash.indexOf("#o-") === 0) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  }
+
+  applyConfig(); bind();
+  fetch((CFG.ofertas || "ofertas.json") + "?v=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(start)
+    .catch(function () { start([]); });
+})();
