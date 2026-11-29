@@ -52,6 +52,7 @@
       var real = x.searchParams.get("partner_url");
       if (real) x = new URL(real);
       if (/knasta\.cl$/.test(x.hostname)) return "";
+      if (/creators\.falabella\.com$/.test(x.hostname)) return "";  // es el link de afiliado de Knasta: nunca usarlo
       return x.origin + x.pathname;
     } catch (e) { return ""; }
   }
@@ -78,7 +79,8 @@
       marca: primero(p, ["brand", "marca"]) || "",
       categoria: primero(p, ["category_name", "category", "categoria"]) || "",
       foto: primero(p, ["image", "img", "image_url", "picture"]) || ((p.images || [])[0] || ""),
-      linkTienda: linkLimpio(primero(p, ["url", "link", "product_url", "retail_url"]) || ""),
+      linkTienda: linkLimpio(primero(p, ["url", "link", "product_url", "retail_url"]) || "") ||
+        ((m[1] || "").toLowerCase() === "falabella" && m[2] ? "https://www.falabella.com/falabella-cl/product/" + m[2] : ""),
       estadoKnasta: (p.price_state && p.price_state.state) || "",
       calidadKnasta: (p.price_state && p.price_state.quality) || "",
       rating: p.rating_average || null, opiniones: p.rating_total || null,
