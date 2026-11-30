@@ -176,7 +176,7 @@ def paginas():
             with open(f"o/{oid}.html", "w", encoding="utf-8") as f:
                 f.write(pagina_oferta(o))
     hoy = AHORA.strftime("%Y-%m-%d")
-    urls = [(f"{SITIO}/", "daily", "1.0"), (f"{SITIO}/como-verificamos.html", "monthly", "0.5"), (f"{SITIO}/terminos.html", "yearly", "0.2")]
+    urls = [(f"{SITIO}/", "daily", "1.0"), (f"{SITIO}/como-saber-si-un-descuento-es-real.html", "monthly", "0.8"), (f"{SITIO}/como-verificamos.html", "monthly", "0.5"), (f"{SITIO}/terminos.html", "yearly", "0.2")]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for loc, freq, prio in urls:

@@ -134,7 +134,7 @@ def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra=""):
 <p style="margin-top:8px"><a class="btn btn-line" href="{SITIO}/">Ver todas las ofertas</a></p>
 </section>
 </main>
-<footer class="foot"><div class="wrap foot-row"><div><span class="brand-name brand-sm">La Pillé</span><p>La Pillé es un sitio independiente y no representa a ninguna tienda. Los precios pueden cambiar en la tienda en cualquier momento.</p></div><nav class="foot-nav" aria-label="Pie de página"><a href="{SITIO}/guias.html">Guías</a><a href="{SITIO}/como-verificamos.html">Cómo verificamos</a><a href="{SITIO}/terminos.html">Términos</a></nav></div></footer>
+<footer class="foot"><div class="wrap foot-row"><div><span class="brand-name brand-sm">La Pillé</span><p>La Pillé es un sitio independiente y no representa a ninguna tienda. Los precios pueden cambiar en la tienda en cualquier momento.</p></div><nav class="foot-nav" aria-label="Pie de página"><a href="{SITIO}/guias.html">Guías</a><a href="{SITIO}/como-saber-si-un-descuento-es-real.html">¿Descuento real?</a><a href="{SITIO}/como-verificamos.html">Cómo verificamos</a><a href="{SITIO}/terminos.html">Términos</a></nav></div></footer>
 <script>document.addEventListener("click",function(ev){{var a=ev.target.closest("a[data-clic]");if(a&&window.goatcounter&&window.goatcounter.count){{window.goatcounter.count({{path:"clic/"+a.getAttribute("data-clic"),title:a.closest("article").querySelector(".name").textContent,event:true}});}}}});</script>
 </body>
 </html>
