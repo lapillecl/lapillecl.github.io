@@ -94,7 +94,7 @@
       '<div class="thermo-labels"><span>Mín. 90 días ' + fmt(o.minimo) + '</span><span>Habitual ' + fmt(o.habitual) + '</span></div></div>';
   }
   function img(o, cls) {
-    return o.foto ? '<img src="' + esc(o.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="' + esc(o.categoria || "Producto") + '">' : '<span class="ph">' + esc(o.categoria || "Producto") + '</span>';
+    return o.foto ? '<img src="' + esc(o.foto) + '" alt="' + esc(o.nombre) + '" loading="lazy" referrerpolicy="no-referrer" data-ph="' + esc(o.categoria || "Producto") + '">' : '<span class="ph">' + esc(o.categoria || "Producto") + '</span>';
   }
   function shareHref(o) {
     var url = location.origin + "/o/" + o.id + ".html";  // página con vista previa (foto y precio) al compartir
