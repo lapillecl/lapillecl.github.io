@@ -24,7 +24,7 @@ Sitio estático. Las ofertas salen de `ofertas.json`; los links de Telegram y de
 }
 ```
 
-- `categoria`: Tecnología, Hogar y cocina, Electrohogar, Zapatillas y deporte, Juguetes y niños, Gamer o Belleza.
+- `categoria`: Moda y accesorios, Zapatillas y deporte, Belleza, Juguetes y niños, Hogar y cocina, Electrohogar, Tecnología o Gamer.
 - `veredicto`:
   - `compra` = **Pillé**: va a Ofertas de hoy y al canal de Telegram.
   - `buen-precio` = **Buen precio**: va a Ofertas de hoy (después de las Pillé). No va al canal.
@@ -38,3 +38,12 @@ Sitio estático. Las ofertas salen de `ofertas.json`; los links de Telegram y de
 ## Telegram
 
 `scripts/telegram.py` + `.github/workflows/telegram.yml`. Se ejecuta cuando cambia `ofertas.json` (publica Pillé nuevas y da de baja) y cada hora (solo bajas). `publicadas.json` es el registro de mensajes publicados; lo escribe el bot, no editarlo a mano. Antes de subir cambios: `git pull --rebase`.
+
+## Herramientas
+
+- `herramientas/knasta-lote.js`: análisis de precios en lote desde una pestaña de Knasta (instrucciones dentro del archivo).
+- `herramientas/demanda.json`: mapa de demanda del mes: qué buscar en Knasta según temporada, demanda y comisión. Decide dónde buscar, nunca el veredicto.
+
+## Medición
+
+Con `analitica` en `config.js` (código de GoatCounter), la web cuenta sin cookies: visitas, `clic/<categoría>/<veredicto>/<id>`, `busqueda/<término>` y `busqueda-sin-resultado/<término>`.

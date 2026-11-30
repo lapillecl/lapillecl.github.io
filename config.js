@@ -4,6 +4,8 @@ window.LAPILLE = {
   telegram: "https://t.me/lapillecl",
   // Dirección donde llegan los pedidos (formulario de Google o Tally). Vacío: se oculta el formulario.
   formulario: "",
+  // Código de GoatCounter para medir visitas, clics y búsquedas, sin cookies (por ejemplo "lapille"). Vacío: no se mide.
+  analitica: "",
   // De dónde salen las ofertas
   ofertas: "ofertas.json"
 };

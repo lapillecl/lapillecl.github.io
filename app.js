@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var CFG = window.LAPILLE || {};
-  var CATS = ["Tecnología", "Hogar y cocina", "Electrohogar", "Zapatillas y deporte", "Juguetes y niños", "Gamer", "Belleza"];
+  var CATS = ["Moda y accesorios", "Zapatillas y deporte", "Belleza", "Juguetes y niños", "Hogar y cocina", "Electrohogar", "Tecnología", "Gamer"];
   var PRECIOS = [
     { id: "p1", label: "Bajo $20 mil", min: 0, max: 19999 },
     { id: "p2", label: "$20 – 50 mil", min: 20000, max: 50000 },
@@ -36,6 +36,22 @@
     return Math.max(0, Math.min(1, p));
   }
   function dotLeft(o) { return Math.max(4, Math.min(96, Math.round(pos(o) * 100))) + "%"; }
+
+  // Medición sin cookies (GoatCounter). Solo se activa si config.js trae el código.
+  var medir = function () {};
+  function iniciarMedicion() {
+    var code = String(CFG.analitica || "").replace(/[^a-z0-9-]/gi, "");
+    if (!code) return;
+    window.goatcounter = { no_onload: false };
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+    document.head.appendChild(s);
+    medir = function (path, title) {
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path.slice(0, 200), title: String(title || path).slice(0, 200), event: true }); } catch (e) {}
+    };
+  }
+  function slug(s) { return norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60); }
 
   function prep(raw) {
     var now = Date.now();
@@ -197,6 +213,13 @@
 
   function bind() {
     document.addEventListener("click", function (e) {
+      var out = e.target.closest('a[rel~="sponsored"]');
+      if (out) {
+        var art = out.closest("[id^='o-']"), id = art ? art.id.slice(2) : "";
+        var o = deals.concat(traps).filter(function (x) { return x.id === id; })[0];
+        if (o) medir("clic/" + slug(o.categoria) + "/" + o.veredicto + "/" + o.id, o.nombre);
+        return;
+      }
       var b = e.target.closest("[data-cat],[data-precio],[data-coll],[data-solo],#limpiar");
       if (!b) return;
       if (b.id === "limpiar") { state.cat = state.precio = state.coleccion = state.q = ""; state.solo = false; $("q").value = ""; }
@@ -207,7 +230,14 @@
       renderControls(); renderGrid();
     });
     $("orden").addEventListener("change", function (e) { state.orden = e.target.value; renderGrid(); });
-    var t; $("q").addEventListener("input", function (e) { clearTimeout(t); t = setTimeout(function () { state.q = e.target.value; renderGrid(); if (state.q) $("ofertas").scrollIntoView({ block: "start" }); }, 200); });
+    var t, tm; $("q").addEventListener("input", function (e) {
+      clearTimeout(t); clearTimeout(tm);
+      t = setTimeout(function () { state.q = e.target.value; renderGrid(); if (state.q) $("ofertas").scrollIntoView({ block: "start" }); }, 200);
+      tm = setTimeout(function () {
+        var q = slug(e.target.value); if (q.length < 3) return;
+        medir((visible().length ? "busqueda/" : "busqueda-sin-resultado/") + q, e.target.value);
+      }, 2000);
+    });
     var form = $("pedidos");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -236,7 +266,7 @@
     if (location.hash.indexOf("#o-") === 0) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   }
 
-  applyConfig(); bind();
+  applyConfig(); iniciarMedicion(); bind();
   fetch((CFG.ofertas || "ofertas.json") + "?v=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(start)
