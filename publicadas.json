@@ -11,17 +11,19 @@
   "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
   "precio": 19726,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 4,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "creatina-1kg": {
   "nombre": "Creatina 100% monohidratada 1 kg",
   "precio": 17990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 5,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "razer-kishi-v2": {
   "nombre": "Control Razer Kishi V2 para celular",
@@ -35,9 +37,10 @@
   "nombre": "Zapatilla de trekking impermeable Vulcano Iron Stone B-Dry (hombre)",
   "precio": 39990,
   "vence": "2026-12-01T02:59:00Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 7,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "silla-nido-bouncer": {
   "nombre": "Silla nido bouncer para bebé Babyswing Smart",
@@ -77,33 +80,37 @@
   "nombre": "Zapatilla running Puma Voltaic Evo hombre",
   "precio": 34990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 12,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "adidas-runfalcon-5-24990": {
   "nombre": "Zapatilla running Adidas Runfalcon 5 hombre",
   "precio": 24990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 13,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "perfume-fame-80ml-74990": {
   "nombre": "Perfume mujer Rabanne Fame EDP 80 ml",
   "precio": 74990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 14,
-  "foto": false
+  "foto": false,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "echo-dot-5-kids-64790": {
   "nombre": "Echo Dot 5ª generación Kids (búho) con Alexa",
   "precio": 64790,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 15,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "airpods-pro-3-229990": {
   "nombre": "Audífonos Apple AirPods Pro 3",
@@ -117,9 +124,10 @@
   "nombre": "Juego Minecraft para Nintendo Switch",
   "precio": 26990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 17,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "freidora-5-5l-29990": {
   "nombre": "Freidora de aire 5,5 litros",
@@ -141,16 +149,18 @@
   "nombre": "Zapatillas Adidas Campus unisex",
   "precio": 32990,
   "vence": "2026-12-02T02:09:52Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 20,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  },
  "skechers-urbana-mujer-24990": {
   "nombre": "Zapatilla urbana Skechers mujer negra",
   "precio": 24990,
   "vence": "2026-12-02T02:09:52Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 21,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T23:53:42Z"
  }
 }
