@@ -60,7 +60,7 @@ def abrir(url, leer_cuerpo=False):
 
 def vigilar():
     ofertas = leer("ofertas.json", [])
-    problemas, caidas, ok = [], [], 0
+    problemas, caidas, ok, no_verif = [], [], 0, 0
     for o in ofertas:
         if not vigente(o):
             continue
@@ -70,6 +70,8 @@ def vigilar():
             estado = "caida"
         elif cod == 200 and any(s in cuerpo for s in SENALES_CAIDA):
             estado = "caida"
+        elif cod in (403, 429) and "falabella" in o.get("link", ""):
+            estado = "no-verificable"  # Falabella bloquea las revisiones automáticas; la pasada diaria lo revisa en el navegador
         elif cod != 200:
             estado = f"revisar (respuesta {cod or 'sin conexión'})"  # 403/429 suelen ser bloqueos a robots, no caídas
         foto_estado = "ok"
@@ -79,7 +81,11 @@ def vigilar():
                 foto_estado = f"rota ({fc})"
         if estado == "caida":
             caidas.append(o["id"])
-        if estado != "ok" or foto_estado != "ok":
+        if estado == "no-verificable":
+            no_verif += 1
+            if foto_estado == "ok":
+                continue
+        if estado not in ("ok", "no-verificable") or foto_estado != "ok":
             problemas.append({"id": o["id"], "nombre": o.get("nombre", ""), "link": estado, "foto": foto_estado})
         else:
             ok += 1
@@ -102,6 +108,7 @@ def vigilar():
         "revisado": AHORA.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "vigentes": vigentes,
         "linksOk": ok,
+        "noVerificablesDesdeGitHub": no_verif,
         "retiradasPorLinkCaido": caidas,
         "problemas": problemas,
         "ultimaVerificacion": ultima.strftime("%Y-%m-%dT%H:%M:%SZ") if ultima else None,
