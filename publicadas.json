@@ -2,7 +2,7 @@
  "multistyler-gold": {
   "nombre": "Cepillo secador modelador Multistyler Gold (2 accesorios)",
   "precio": 18990,
-  "vence": "2026-12-01T02:59:00Z",
+  "vence": "2026-12-02T01:37:22Z",
   "estado": "activa",
   "message_id": 3,
   "foto": true
@@ -10,7 +10,7 @@
  "ratchet-clank-ps5": {
   "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
   "precio": 19726,
-  "vence": "2026-12-01T02:59:00Z",
+  "vence": "2026-12-02T01:37:22Z",
   "estado": "activa",
   "message_id": 4,
   "foto": true
@@ -18,7 +18,7 @@
  "creatina-1kg": {
   "nombre": "Creatina 100% monohidratada 1 kg",
   "precio": 17990,
-  "vence": "2026-12-01T02:59:00Z",
+  "vence": "2026-12-02T01:37:22Z",
   "estado": "activa",
   "message_id": 5,
   "foto": true
@@ -26,7 +26,7 @@
  "razer-kishi-v2": {
   "nombre": "Control Razer Kishi V2 para celular",
   "precio": 64590,
-  "vence": "2026-12-01T02:59:00Z",
+  "vence": "2026-12-02T01:37:22Z",
   "estado": "activa",
   "message_id": 6,
   "foto": true
@@ -42,7 +42,7 @@
  "silla-nido-bouncer": {
   "nombre": "Silla nido bouncer para bebé Babyswing Smart",
   "precio": 54990,
-  "vence": "2026-12-01T02:59:00Z",
+  "vence": "2026-12-02T01:37:22Z",
   "estado": "activa",
   "message_id": 8,
   "foto": true
@@ -51,14 +51,15 @@
   "nombre": "Zapatillas Samba OG mujer",
   "precio": 59990,
   "vence": "2026-12-01T02:59:00Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 9,
-  "foto": true
+  "foto": true,
+  "baja": "2026-11-30T01:39:17Z"
  },
  "marshall-stanmore-iii": {
   "nombre": "Parlante Marshall Stanmore III con Bluetooth",
   "precio": 259990,
-  "vence": "2026-12-01T02:59:00Z",
+  "vence": "2026-12-02T01:37:22Z",
   "estado": "activa",
   "message_id": 10,
   "foto": true
@@ -67,8 +68,73 @@
   "nombre": "Auto a batería F1 Mercedes-Benz 12V para niños",
   "precio": 149990,
   "vence": "2026-12-01T02:59:00Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 11,
+  "foto": true,
+  "baja": "2026-11-30T01:39:17Z"
+ },
+ "puma-voltaic-evo-34990": {
+  "nombre": "Zapatilla running Puma Voltaic Evo hombre",
+  "precio": 34990,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 12,
+  "foto": true
+ },
+ "adidas-runfalcon-5-24990": {
+  "nombre": "Zapatilla running Adidas Runfalcon 5 hombre",
+  "precio": 24990,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 13,
+  "foto": true
+ },
+ "perfume-fame-80ml-74990": {
+  "nombre": "Perfume mujer Rabanne Fame EDP 80 ml",
+  "precio": 74990,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 14,
+  "foto": false
+ },
+ "echo-dot-5-kids-64790": {
+  "nombre": "Echo Dot 5ª generación Kids (búho) con Alexa",
+  "precio": 64790,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 15,
+  "foto": true
+ },
+ "airpods-pro-3-229990": {
+  "nombre": "Audífonos Apple AirPods Pro 3",
+  "precio": 229990,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 16,
+  "foto": true
+ },
+ "minecraft-switch-26990": {
+  "nombre": "Juego Minecraft para Nintendo Switch",
+  "precio": 26990,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 17,
+  "foto": true
+ },
+ "freidora-5-5l-29990": {
+  "nombre": "Freidora de aire 5,5 litros",
+  "precio": 29990,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 18,
+  "foto": true
+ },
+ "hervidor-acero-19990": {
+  "nombre": "Hervidor eléctrico de acero inoxidable",
+  "precio": 19990,
+  "vence": "2026-12-02T01:37:22Z",
+  "estado": "activa",
+  "message_id": 19,
   "foto": true
  }
 }
