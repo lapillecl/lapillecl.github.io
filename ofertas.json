@@ -1,164 +1,416 @@
 [
- {
-  "id": "multistyler-gold",
-  "nombre": "Cepillo secador modelador Multistyler Gold (2 accesorios)",
-  "categoria": "Belleza",
-  "precio": 18990,
-  "minimo": 24990,
-  "fechaMinimo": "2026-11-12",
-  "habitual": 44990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $24.990.",
-  "link": "https://creators.falabella.com/-6e7H",
-  "foto": "https://media.falabella.com/falabellaCL/153701747_01/w=400,h=400,fit=pad",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "ratchet-clank-ps5",
-  "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
-  "categoria": "Gamer",
-  "precio": 19726,
-  "minimo": 20302,
-  "fechaMinimo": "2026-11-26",
-  "habitual": 39711,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $20.302.",
-  "link": "https://meli.la/2GAsU6M",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_608033-MLA99553115000_122025-O.webp",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "creatina-1kg",
-  "nombre": "Creatina 100% monohidratada 1 kg",
-  "categoria": "Zapatillas y deporte",
-  "precio": 17990,
-  "minimo": 19990,
-  "fechaMinimo": "2026-10-05",
-  "habitual": 24990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $19.990.",
-  "link": "https://creators.falabella.com/-6e7I",
-  "foto": "https://media.falabella.com/falabellaCL/17135606_1/w=400,h=400,fit=pad",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "razer-kishi-v2",
-  "nombre": "Control Razer Kishi V2 para celular",
-  "categoria": "Gamer",
-  "precio": 64590,
-  "minimo": 67990,
-  "fechaMinimo": "2026-11-26",
-  "habitual": 139990,
-  "veredicto": "compra",
-  "porque": "Menos de la mitad de su precio habitual, y el más bajo que hemos visto.",
-  "link": "https://meli.la/2jnH6CU",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_699424-MLA99953999817_112025-O.webp",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "vulcano-iron-stone",
-  "nombre": "Zapatilla de trekking impermeable Vulcano Iron Stone B-Dry (hombre)",
-  "categoria": "Zapatillas y deporte",
-  "precio": 39990,
-  "minimo": 47990,
-  "fechaMinimo": "2026-09-30",
-  "habitual": 55990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $47.990.",
-  "link": "https://creators.falabella.com/-6e7J",
-  "foto": "https://media.falabella.com/falabellaCL/15501320_1/w=400,h=400,fit=pad",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "silla-nido-bouncer",
-  "nombre": "Silla nido bouncer para bebé Babyswing Smart",
-  "categoria": "Juguetes y niños",
-  "precio": 54990,
-  "minimo": 56990,
-  "fechaMinimo": "2026-11-26",
-  "habitual": 69990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $56.990.",
-  "link": "https://creators.falabella.com/-6e7K",
-  "foto": "https://media.falabella.com/falabellaCL/156650829_01/w=400,h=400,fit=pad",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "samba-og-mujer",
-  "nombre": "Zapatillas Samba OG mujer",
-  "categoria": "Zapatillas y deporte",
-  "precio": 59990,
-  "minimo": 64990,
-  "fechaMinimo": "2026-11-26",
-  "habitual": 79990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $64.990.",
-  "link": "https://creators.falabella.com/-6e7L",
-  "foto": "https://media.falabella.com/falabellaCL/143081062_01/w=400,h=400,fit=pad",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "marshall-stanmore-iii",
-  "nombre": "Parlante Marshall Stanmore III con Bluetooth",
-  "categoria": "Tecnología",
-  "precio": 259990,
-  "minimo": 269990,
-  "fechaMinimo": "2026-10-05",
-  "habitual": 503990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $269.990.",
-  "link": "https://meli.la/1FpVmFz",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_969503-MLU74537900659_022024-O.webp",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- },
- {
-  "id": "auto-f1-12v",
-  "nombre": "Auto a batería F1 Mercedes-Benz 12V para niños",
-  "categoria": "Juguetes y niños",
-  "precio": 149990,
-  "minimo": 179990,
-  "fechaMinimo": "2026-10-20",
-  "habitual": 189990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $179.990.",
-  "link": "https://creators.falabella.com/-6e7M",
-  "foto": "https://media.falabella.com/falabellaCL/883845085_1/w=400,h=400,fit=pad",
-  "verificado": "2026-11-29T21:45:00Z",
-  "vence": "2026-12-01T02:59:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ]
- }
+  {
+    "id": "multistyler-gold",
+    "nombre": "Cepillo secador modelador Multistyler Gold (2 accesorios)",
+    "categoria": "Belleza",
+    "precio": 18990,
+    "minimo": 24990,
+    "fechaMinimo": "2026-11-12",
+    "habitual": 44990,
+    "veredicto": "compra",
+    "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $24.990.",
+    "link": "https://creators.falabella.com/-6e7H",
+    "foto": "https://media.falabella.com/falabellaCL/153701747_01/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "colecciones": [
+      "Black Friday verificado"
+    ]
+  },
+  {
+    "id": "ratchet-clank-ps5",
+    "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
+    "categoria": "Gamer",
+    "precio": 19726,
+    "minimo": 20302,
+    "fechaMinimo": "2026-11-26",
+    "habitual": 39711,
+    "veredicto": "compra",
+    "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $20.302.",
+    "link": "https://meli.la/2GAsU6M",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_608033-MLA99553115000_122025-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "colecciones": [
+      "Black Friday verificado"
+    ]
+  },
+  {
+    "id": "creatina-1kg",
+    "nombre": "Creatina 100% monohidratada 1 kg",
+    "categoria": "Zapatillas y deporte",
+    "precio": 17990,
+    "minimo": 19990,
+    "fechaMinimo": "2026-10-05",
+    "habitual": 24990,
+    "veredicto": "compra",
+    "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $19.990.",
+    "link": "https://creators.falabella.com/-6e7I",
+    "foto": "https://media.falabella.com/falabellaCL/17135606_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "colecciones": [
+      "Black Friday verificado"
+    ]
+  },
+  {
+    "id": "razer-kishi-v2",
+    "nombre": "Control Razer Kishi V2 para celular",
+    "categoria": "Gamer",
+    "precio": 64590,
+    "minimo": 67990,
+    "fechaMinimo": "2026-11-26",
+    "habitual": 139990,
+    "veredicto": "compra",
+    "porque": "Menos de la mitad de su precio habitual, y el más bajo que hemos visto.",
+    "link": "https://meli.la/2jnH6CU",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_699424-MLA99953999817_112025-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "colecciones": [
+      "Black Friday verificado"
+    ]
+  },
+  {
+    "id": "vulcano-iron-stone",
+    "nombre": "Zapatilla de trekking impermeable Vulcano Iron Stone B-Dry (hombre)",
+    "categoria": "Zapatillas y deporte",
+    "precio": 39990,
+    "minimo": 47990,
+    "fechaMinimo": "2026-09-30",
+    "habitual": 55990,
+    "veredicto": "compra",
+    "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $47.990.",
+    "link": "https://creators.falabella.com/-6e7J",
+    "foto": "https://media.falabella.com/falabellaCL/15501320_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-29T21:45:00Z",
+    "vence": "2026-12-01T02:59:00Z",
+    "colecciones": [
+      "Black Friday verificado"
+    ]
+  },
+  {
+    "id": "silla-nido-bouncer",
+    "nombre": "Silla nido bouncer para bebé Babyswing Smart",
+    "categoria": "Juguetes y niños",
+    "precio": 54990,
+    "minimo": 56990,
+    "fechaMinimo": "2026-11-26",
+    "habitual": 69990,
+    "veredicto": "compra",
+    "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $56.990.",
+    "link": "https://creators.falabella.com/-6e7K",
+    "foto": "https://media.falabella.com/falabellaCL/156650829_01/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "colecciones": [
+      "Black Friday verificado"
+    ]
+  },
+  {
+    "id": "marshall-stanmore-iii",
+    "nombre": "Parlante Marshall Stanmore III con Bluetooth",
+    "categoria": "Tecnología",
+    "precio": 259990,
+    "minimo": 269990,
+    "fechaMinimo": "2026-10-05",
+    "habitual": 503990,
+    "veredicto": "compra",
+    "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $269.990.",
+    "link": "https://meli.la/1FpVmFz",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_969503-MLU74537900659_022024-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "colecciones": [
+      "Black Friday verificado"
+    ]
+  },
+  {
+    "id": "puma-voltaic-evo-34990",
+    "nombre": "Zapatilla running Puma Voltaic Evo hombre",
+    "categoria": "Zapatillas y deporte",
+    "precio": 34990,
+    "minimo": 48990,
+    "habitual": 69990,
+    "veredicto": "compra",
+    "porque": "El precio más bajo que hemos visto en 90 días: la mitad de su precio habitual.",
+    "link": "https://creators.falabella.com/-6ef8",
+    "foto": "https://media.falabella.com/falabellaCL/80539538_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para él"
+    ]
+  },
+  {
+    "id": "adidas-runfalcon-5-24990",
+    "nombre": "Zapatilla running Adidas Runfalcon 5 hombre",
+    "categoria": "Zapatillas y deporte",
+    "precio": 24990,
+    "minimo": 24990,
+    "habitual": 41990,
+    "veredicto": "compra",
+    "porque": "Igual a su mínimo de 90 días y 40% bajo su precio habitual.",
+    "link": "https://creators.falabella.com/-6ef9",
+    "foto": "https://media.falabella.com/falabellaCL/80397810_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para él"
+    ]
+  },
+  {
+    "id": "perfume-fame-80ml-74990",
+    "nombre": "Perfume mujer Rabanne Fame EDP 80 ml",
+    "categoria": "Belleza",
+    "precio": 74990,
+    "minimo": 74990,
+    "habitual": 139990,
+    "veredicto": "compra",
+    "porque": "En su mínimo de 90 días y 46% bajo su precio habitual.",
+    "link": "https://creators.falabella.com/-6efa",
+    "foto": "https://media.falabella.com/falabellaCL/50044721_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para ella"
+    ]
+  },
+  {
+    "id": "echo-dot-5-kids-64790",
+    "nombre": "Echo Dot 5ª generación Kids (búho) con Alexa",
+    "categoria": "Tecnología",
+    "precio": 64790,
+    "minimo": 69898,
+    "habitual": 98421,
+    "veredicto": "compra",
+    "porque": "El precio más bajo en 90 días y 34% bajo su precio habitual.",
+    "link": "https://meli.la/2bkAJTE",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_841647-MLA95406131504_102025-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para niños"
+    ]
+  },
+  {
+    "id": "airpods-pro-3-229990",
+    "nombre": "Audífonos Apple AirPods Pro 3",
+    "categoria": "Tecnología",
+    "precio": 229990,
+    "minimo": 229990,
+    "habitual": 283277,
+    "veredicto": "compra",
+    "porque": "Igual a su mínimo de 90 días y 19% bajo su precio habitual.",
+    "link": "https://meli.la/2ZKN3Bc",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_818725-MLA95844985309_102025-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para ella"
+    ]
+  },
+  {
+    "id": "minecraft-switch-26990",
+    "nombre": "Juego Minecraft para Nintendo Switch",
+    "categoria": "Gamer",
+    "precio": 26990,
+    "minimo": 29990,
+    "habitual": 39990,
+    "veredicto": "compra",
+    "porque": "Más barato que su mínimo de 90 días y 32% bajo su precio habitual.",
+    "link": "https://creators.falabella.com/-6efb",
+    "foto": "https://media.falabella.com/falabellaCL/142775223_01/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para niños"
+    ]
+  },
+  {
+    "id": "freidora-5-5l-29990",
+    "nombre": "Freidora de aire 5,5 litros",
+    "categoria": "Electrohogar",
+    "precio": 29990,
+    "minimo": 29990,
+    "habitual": 39990,
+    "veredicto": "compra",
+    "porque": "Igual a su mínimo de 90 días y 25% bajo su precio habitual.",
+    "link": "https://creators.falabella.com/-6efc",
+    "foto": "https://media.falabella.com/falabellaCL/883403528_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0
+  },
+  {
+    "id": "hervidor-acero-19990",
+    "nombre": "Hervidor eléctrico de acero inoxidable",
+    "categoria": "Electrohogar",
+    "precio": 19990,
+    "minimo": 19990,
+    "habitual": 24990,
+    "veredicto": "compra",
+    "porque": "Igual a su mínimo de 90 días y 20% bajo su precio habitual.",
+    "link": "https://creators.falabella.com/-6efd",
+    "foto": "https://media.falabella.com/falabellaCL/883158638_005/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-02T01:37:22Z",
+    "pedidos": 0
+  },
+  {
+    "id": "pista-hot-wheels-racing-23990",
+    "nombre": "Pista de juguete Hot Wheels Racing",
+    "categoria": "Juguetes y niños",
+    "precio": 23990,
+    "minimo": 19990,
+    "habitual": 47990,
+    "veredicto": "buen-precio",
+    "porque": "La mitad de su precio habitual de 90 días.",
+    "link": "https://creators.falabella.com/-6efe",
+    "foto": "https://media.falabella.com/falabellaCL/17413358_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para niños"
+    ]
+  },
+  {
+    "id": "jbl-grip-47490",
+    "nombre": "Parlante bluetooth JBL Grip",
+    "categoria": "Tecnología",
+    "precio": 47490,
+    "minimo": 45990,
+    "habitual": 64990,
+    "veredicto": "buen-precio",
+    "porque": "27% bajo su precio habitual y cerca de su mínimo de 90 días.",
+    "link": "https://meli.la/2rFB2HR",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_964983-MLC107116981155_022026-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para él"
+    ]
+  },
+  {
+    "id": "alisador-siegen-sg4800-69990",
+    "nombre": "Alisador de pelo Siegen SG-4800",
+    "categoria": "Belleza",
+    "precio": 69990,
+    "minimo": 59990,
+    "habitual": 89990,
+    "veredicto": "buen-precio",
+    "porque": "22% bajo su precio habitual de 90 días.",
+    "link": "https://creators.falabella.com/-6eff",
+    "foto": "https://media.falabella.com/falabellaCL/2565136_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para ella"
+    ]
+  },
+  {
+    "id": "olla-arrocera-rrc10-16990",
+    "nombre": "Olla arrocera RRC-10",
+    "categoria": "Electrohogar",
+    "precio": 16990,
+    "minimo": 14990,
+    "habitual": 19990,
+    "veredicto": "buen-precio",
+    "porque": "15% bajo su precio habitual de 90 días.",
+    "link": "https://creators.falabella.com/-6efg",
+    "foto": "https://media.falabella.com/falabellaCL/883495160_005/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0
+  },
+  {
+    "id": "nespresso-essenza-mini-64990",
+    "nombre": "Cafetera Nespresso Essenza Mini",
+    "categoria": "Electrohogar",
+    "precio": 64990,
+    "minimo": 74990,
+    "habitual": 74990,
+    "veredicto": "buen-precio",
+    "porque": "Más barata que en los últimos 90 días: 13% bajo su precio habitual.",
+    "link": "https://creators.falabella.com/-6efh",
+    "foto": "https://media.falabella.com/falabellaCL/6061479_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0
+  },
+  {
+    "id": "bose-nc-209990",
+    "nombre": "Audífonos Bose bluetooth con cancelación de ruido",
+    "categoria": "Tecnología",
+    "precio": 209990,
+    "minimo": 199990,
+    "habitual": 317990,
+    "veredicto": "buen-precio",
+    "porque": "34% bajo su precio habitual de 90 días.",
+    "link": "https://creators.falabella.com/-6efi",
+    "foto": "https://media.falabella.com/falabellaCL/80600395_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para él"
+    ]
+  },
+  {
+    "id": "bici-spiderman-aro16-79990",
+    "nombre": "Bicicleta infantil Spiderman aro 16",
+    "categoria": "Juguetes y niños",
+    "precio": 79990,
+    "minimo": 69990,
+    "habitual": 89990,
+    "veredicto": "buen-precio",
+    "porque": "11% bajo su precio habitual de 90 días.",
+    "link": "https://creators.falabella.com/-6efj",
+    "foto": "https://media.falabella.com/falabellaCL/883542910_1/w=400,h=400,fit=pad",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0,
+    "colecciones": [
+      "Regalos para niños"
+    ]
+  },
+  {
+    "id": "mario-party-jamboree-64990",
+    "nombre": "Juego Super Mario Party Jamboree para Switch",
+    "categoria": "Gamer",
+    "precio": 64990,
+    "minimo": 49990,
+    "habitual": 64990,
+    "veredicto": "espera",
+    "porque": "Está en su precio habitual; hace poco estuvo a $49.990.",
+    "link": "https://meli.la/1Dn47nw",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_697055-MLA99961089539_112025-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0
+  },
+  {
+    "id": "tomodachi-life-62403",
+    "nombre": "Juego Tomodachi Life: Living the Dream para Switch",
+    "categoria": "Gamer",
+    "precio": 62403,
+    "minimo": 55016,
+    "habitual": 64126,
+    "veredicto": "espera",
+    "porque": "Casi sin rebaja sobre su habitual; hace poco estuvo a $55.016.",
+    "link": "https://meli.la/1QD74Qd",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_952657-MLA107903556454_032026-O.webp",
+    "verificado": "2026-11-30T01:37:22Z",
+    "vence": "2026-12-03T01:37:22Z",
+    "pedidos": 0
+  }
 ]
