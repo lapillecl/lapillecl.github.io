@@ -136,5 +136,21 @@
   "estado": "activa",
   "message_id": 19,
   "foto": true
+ },
+ "adidas-campus-32990": {
+  "nombre": "Zapatillas Adidas Campus unisex",
+  "precio": 32990,
+  "vence": "2026-12-02T02:09:52Z",
+  "estado": "activa",
+  "message_id": 20,
+  "foto": true
+ },
+ "skechers-urbana-mujer-24990": {
+  "nombre": "Zapatilla urbana Skechers mujer negra",
+  "precio": 24990,
+  "vence": "2026-12-02T02:09:52Z",
+  "estado": "activa",
+  "message_id": 21,
+  "foto": true
  }
 }
