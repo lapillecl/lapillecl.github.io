@@ -26,13 +26,23 @@ def main():
     ini = fin - timedelta(days=7)
     rango = {"start": ini.strftime("%Y-%m-%dT%H:%M:%SZ"), "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ")}
 
+    try:
+        yo = get("/me")
+        print("Conectado a GoatCounter como:", (yo.get("user") or {}).get("email", "?"))
+    except urllib.error.HTTPError as e:
+        sys.exit(f"La clave no funciona (GoatCounter respondió {e.code}): {e.read().decode()[:200]}")
+
     rutas = []
     params = dict(rango, limit=100)
     for _ in range(10):  # paginar
         try:
             r = get("/stats/hits", **params)
         except urllib.error.HTTPError as e:
-            sys.exit(f"GoatCounter respondió {e.code}: {e.read().decode()[:300]}")
+            cuerpo = e.read().decode()[:200]
+            if e.code == 404:  # sin datos todavía en el rango
+                print("Sin páginas registradas en el rango:", cuerpo)
+                break
+            sys.exit(f"GoatCounter respondió {e.code}: {cuerpo}")
         for h in r.get("hits", []):
             rutas.append({"ruta": h.get("path", ""), "titulo": h.get("title", ""), "evento": bool(h.get("event")), "conteo": int(h.get("count") or 0)})
         if not r.get("more") or not r.get("hits"):
