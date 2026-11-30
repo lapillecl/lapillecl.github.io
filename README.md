@@ -47,3 +47,15 @@ Sitio estático. Las ofertas salen de `ofertas.json`; los links de Telegram y de
 ## Medición
 
 Con `analitica` en `config.js` (código de GoatCounter), la web cuenta sin cookies: visitas, `clic/<categoría>/<veredicto>/<id>`, `busqueda/<término>` y `busqueda-sin-resultado/<término>`.
+
+## Automatizaciones en GitHub (Actions)
+
+| Flujo | Cuándo | Qué hace |
+|---|---|---|
+| Publicar en Telegram (`telegram.yml`) | al cambiar `ofertas.json` y cada hora | Publica las Pillé nuevas y da de baja las vencidas |
+| Mantención del sitio (`mantencion.yml`) | al cambiar `ofertas.json` y cada día ~8:23 | Vigilante de links y fotos (`scripts/sitio.py vigilar`): saca ofertas con link caído y abre un aviso en GitHub (Issues) si algo falla o la pasada diaria no corrió. Genera `o/<id>.html` (vista previa al compartir), `sitemap.xml` y `robots.txt` |
+| Pilladas de la semana (`semanal.yml`) | viernes ~12:07 | Publica en Telegram las 5 mejores Pillé y una "Mejor esperar" |
+| Informe semanal de la web (`medicion.yml`) | lunes ~7:17 | Lee GoatCounter y deja `herramientas/medicion-semanal.json` |
+| API de Mercado Libre (`ml-api.yml`) | cada día ~6:41 | Mantiene vivo el acceso (cifrado); inactivo hasta que Mercado Libre apruebe la aplicación |
+
+Falabella bloquea las revisiones automáticas desde GitHub: el vigilante solo puede comprobar los links de Mercado Libre; los de Falabella se revisan en la pasada diaria con el navegador.
