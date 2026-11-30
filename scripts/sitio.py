@@ -16,6 +16,7 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 SENALES_CAIDA = [
     "publicación finalizada", "publicacion finalizada", "publicación pausada", "publicacion pausada",
     "esta publicación ya no está disponible", "producto no disponible", "este producto no está disponible",
+    "sin stock", "no hay stock", "producto agotado", "agotado temporalmente",
 ]
 VEREDICTO = {"compra": "🔥 Pillé · Compra", "buen-precio": "👍 Buen precio", "espera": "⏳ Mejor esperar"}
 

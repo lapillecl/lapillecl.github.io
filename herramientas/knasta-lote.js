@@ -89,6 +89,13 @@
     };
     if (typeof r.foto === "object" && r.foto) r.foto = primero(r.foto, ["url", "src"]) || "";
     if (typeof r.categoria === "object" && r.categoria) r.categoria = primero(r.categoria, ["name", "title"]) || "";
+    // Sin stock: Knasta deja el precio de hoy vacío (null) cuando el producto no está disponible.
+    var crudo = p.dprices || p.prices || [];
+    var ultimoCrudo = Array.isArray(crudo) && crudo.length ? crudo[crudo.length - 1] : null;
+    var ultimoPrecio = ultimoCrudo && typeof ultimoCrudo === "object" ? ultimoCrudo.price : ultimoCrudo;
+    if (p.current_price === null || (ultimoCrudo !== null && (ultimoPrecio === null || ultimoPrecio === undefined))) {
+      return Object.assign(r, { veredicto: "descartar", sinStock: true, error: "sin stock" });
+    }
     if (!s.length || !hoy) return Object.assign(r, { veredicto: "descartar", error: "sin historial" });
     // inicio del precio actual: días finales con el mismo precio de hoy (±0,5%)
     var i = s.length;
@@ -152,8 +159,8 @@
     // Historial propio: líneas JSON (una por producto analizado) para agregar a herramientas/historial/knasta-AAAA-MM.jsonl
     exportar: function () {
       var hoy = new Date().toISOString().slice(0, 10);
-      return LP.resultados.filter(function (r) { return r.hoy; }).map(function (r) {
-        return JSON.stringify({ fecha: hoy, tienda: r.tienda, knastaId: r.knastaId, nombre: r.nombre, categoria: r.categoria, hoy: r.hoy,
+      return LP.resultados.filter(function (r) { return r.hoy || r.sinStock; }).map(function (r) {
+        return JSON.stringify({ fecha: hoy, tienda: r.tienda, knastaId: r.knastaId, sinStock: !!r.sinStock, nombre: r.nombre, categoria: r.categoria, hoy: r.hoy,
           habitual: r.habitual, minimoPrevio: r.minimoPrevio, minimo90: r.minimo90, ahorroPct: r.ahorroPct, dias: r.dias, veredicto: r.veredicto, estadoKnasta: r.estadoKnasta });
       }).join("\n");
     },

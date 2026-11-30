@@ -29,6 +29,7 @@ Sitio estático. Las ofertas salen de `ofertas.json`; los links de Telegram y de
   - `compra` = **Pillé**: va a Ofertas de hoy y al canal de Telegram.
   - `buen-precio` = **Buen precio**: va a Ofertas de hoy (después de las Pillé). No va al canal.
   - `espera` = **Espérate**: va a No caigas (acepta `tiendaDice`, por ejemplo "−59%"). No va al canal. Solo Mercado Libre (Creators F prohíbe comentarios negativos).
+- `knasta`: URL de la ficha del producto en Knasta (knasta.cl/detail/<tienda>/<id>). La pasada diaria la usa para revisar cada día stock y precio de todas las vigentes.
 - `vence`: cuando pasa, la oferta desaparece sola de la web y, dentro de la hora, su mensaje en Telegram se edita como vencido (tachado, sin link a la tienda).
 - Para extender una oferta que se volvió a verificar, basta cambiar su `vence`.
 - Para retirar una oferta antes (subió de precio, se agotó), basta sacarla de `ofertas.json`: el mensaje del canal queda como "Ya no está a este precio".
