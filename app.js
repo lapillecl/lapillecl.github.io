@@ -195,6 +195,17 @@
     if (!deals.length) {
       vacio.innerHTML = "<strong>Estamos revisando las ofertas de hoy.</strong>Vuelve en un rato" + (CFG.telegram ? ' o <a href="' + esc(CFG.telegram) + '" target="_blank" rel="noopener">únete al canal</a> para recibirlas apenas salgan.' : ".");
       vacio.hidden = false;
+    } else if (!list.length && state.q.trim()) {
+      // Búsqueda sin resultado: lo decimos claro y lo dejamos anotado (la medición lo registra y la pasada diaria lo revisa).
+      var qn = norm(state.q).trim();
+      var enEspera = traps.filter(function (o) { return norm(o.nombre + " " + o.categoria).indexOf(qn) >= 0; }).length;
+      vacio.innerHTML = '<strong>Hoy no tenemos ofertas de «' + esc(state.q.trim()) + '».</strong>' +
+        'Lo anotamos y lo revisamos en la próxima pasada: si aparece a buen precio, va a estar aquí' + (CFG.telegram ? ' y en el canal' : '') + '.' +
+        (enEspera ? ' Algo de esto revisamos y por ahora <a href="#nocaigas">conviene esperar</a>.' : '') +
+        '<span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px"><button type="button" class="btn btn-line" id="limpiar">Ver todas las ofertas</button>' +
+        '<a class="btn btn-line" href="tendencias.html">Lo más buscado esta semana</a>' +
+        (CFG.telegram ? '<a class="btn btn-ink" href="' + esc(CFG.telegram) + '" target="_blank" rel="noopener">Recibir ofertas en Telegram</a>' : '') + '</span>';
+      vacio.hidden = false;
     } else if (!list.length) {
       vacio.innerHTML = '<strong>No hay ofertas con estos filtros.</strong><button type="button" class="btn btn-line" id="limpiar" style="margin-top:10px">Ver todas</button>';
       vacio.hidden = false;
