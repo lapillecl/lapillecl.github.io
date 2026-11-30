@@ -1,0 +1,63 @@
+{
+ "nota": "Guías permanentes: se llenan solas con las ofertas vigentes que cumplen el filtro (scripts/guias.py). El texto es fijo; las ofertas cambian cada día. Para agregar una guía, sumar un objeto a 'guias'.",
+ "guias": [
+  {
+   "slug": "regalos-navidad-bajo-20000",
+   "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado",
+   "h1": "Regalos de Navidad bajo $20.000",
+   "descripcion": "Regalos de Navidad baratos en Chile, bajo $20.000, con su historial de precios revisado: solo descuentos reales, sin precios inflados.",
+   "intro": "El regalo promedio en Chile ronda los $18.000, así que esta es la franja donde más se compra en diciembre. Aquí juntamos los regalos bajo $20.000 que revisamos con su historial de precios de los últimos 90 días: si el descuento es real, aparece; si el «precio de antes» está inflado, no.",
+   "filtro": {"precioMax": 19999}
+  },
+  {
+   "slug": "regalos-para-ninos",
+   "titulo": "Regalos para niños en oferta real: juguetes revisados",
+   "h1": "Regalos para niños",
+   "descripcion": "Juguetes y regalos para niños en oferta, con su historial de precios revisado. Te decimos si es buen momento para comprar o conviene esperar.",
+   "intro": "Juguetes, juegos de mesa y regalos para niños que revisamos uno por uno con su historial de precios. En Navidad los juguetes suben de precio y muchos «descuentos» parten de un precio inflado: aquí solo aparecen los que de verdad están más baratos que de costumbre.",
+   "filtro": {"colecciones": ["Regalos para niños"], "categorias": ["Juguetes y niños"]}
+  },
+  {
+   "slug": "regalos-para-el",
+   "titulo": "Regalos para él en oferta real (Navidad y cumpleaños)",
+   "h1": "Regalos para él",
+   "descripcion": "Ideas de regalo para hombre con descuento real: zapatillas, tecnología, gamer y más, con su historial de precios revisado.",
+   "intro": "Ideas de regalo para papá, pareja, hermano o amigo, todas con el precio revisado contra lo que costaron los últimos 90 días. Zapatillas, tecnología, gamer y accesorios: si está a buen precio, te lo decimos; si conviene esperar, también.",
+   "filtro": {"colecciones": ["Regalos para él"]}
+  },
+  {
+   "slug": "regalos-para-ella",
+   "titulo": "Regalos para ella en oferta real (Navidad y cumpleaños)",
+   "h1": "Regalos para ella",
+   "descripcion": "Ideas de regalo para mujer con descuento real: belleza, zapatillas, moda y más, con su historial de precios revisado.",
+   "intro": "Ideas de regalo para mamá, pareja, hermana o amiga, con el precio revisado contra su historial de 90 días. Belleza, zapatillas, moda y hogar: solo descuentos que de verdad lo son.",
+   "filtro": {"colecciones": ["Regalos para ella"]}
+  },
+  {
+   "slug": "zapatillas-en-oferta",
+   "titulo": "Zapatillas en oferta real: descuentos verificados con su historial",
+   "h1": "Zapatillas en oferta real",
+   "descripcion": "Zapatillas Adidas, Nike, Puma, New Balance y más en oferta en Chile, con su historial de precios revisado. Sin descuentos inflados.",
+   "intro": "Zapatillas urbanas, de running y trekking que revisamos con su historial de precios. Las zapatillas son de lo más regalado y de lo que más «descuentos» inflados tiene: comparamos el precio de hoy con lo que costaron los últimos 90 días, no con el precio tachado de la tienda.",
+   "filtro": {"categorias": ["Zapatillas y deporte"], "palabras": ["zapatilla"]}
+  },
+  {
+   "slug": "para-el-calor",
+   "titulo": "Para el calor: piscinas, ventiladores y más en oferta real",
+   "h1": "Para el calor",
+   "descripcion": "Piscinas inflables, ventiladores, quitasoles y todo para el verano en oferta real, con su historial de precios revisado.",
+   "intro": "Piscinas inflables, ventiladores, quitasoles y trajes de baño: este año se buscan casi el doble que el anterior, y los precios suben apenas llega el calor. Aquí van los que revisamos y que están a buen precio hoy.",
+   "filtro": {"colecciones": ["Para el calor"], "palabras": ["piscina", "ventilador", "quitasol", "traje de baño", "cooler", "toldo", "climatizador"]}
+  }
+ ],
+ "categorias": {
+  "Moda y accesorios": "Ropa, relojes, mochilas y accesorios en oferta real, con su historial de precios revisado.",
+  "Zapatillas y deporte": "Zapatillas, ropa deportiva y artículos de deporte con descuento real, revisados con su historial de precios.",
+  "Belleza": "Perfumes, secadores, planchas y cuidado personal en oferta real, con su historial de precios revisado.",
+  "Juguetes y niños": "Juguetes y productos para niños y bebés con descuento real, revisados con su historial de precios.",
+  "Hogar y cocina": "Cocina, menaje, decoración y hogar en oferta real, con su historial de precios revisado.",
+  "Electrohogar": "Electrodomésticos y electrohogar con descuento real, revisados con su historial de precios.",
+  "Tecnología": "Audífonos, parlantes, relojes inteligentes y tecnología en oferta real, con su historial de precios revisado.",
+  "Gamer": "Juegos, consolas y accesorios gamer con descuento real, revisados con su historial de precios."
+ }
+}

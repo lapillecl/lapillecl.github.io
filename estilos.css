@@ -73,6 +73,8 @@ img{max-width:100%;display:block}
 .filters-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+a.chip{display:inline-flex;align-items:center;text-decoration:none}
+a.coll{text-decoration:none}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip-sq{border-radius:10px;height:36px}
 .select{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);font-size:14px}

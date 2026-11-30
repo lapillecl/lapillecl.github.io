@@ -59,3 +59,7 @@ Con `analitica` en `config.js` (código de GoatCounter), la web cuenta sin cooki
 | API de Mercado Libre (`ml-api.yml`) | cada día ~6:41 | Mantiene vivo el acceso (cifrado); inactivo hasta que Mercado Libre apruebe la aplicación |
 
 Falabella bloquea las revisiones automáticas desde GitHub: el vigilante solo puede comprobar los links de Mercado Libre; los de Falabella se revisan en la pasada diaria con el navegador.
+
+## Guías y categorías
+
+`scripts/guias.py` genera `guias/<slug>.html`, `categoria/<slug>.html` y `guias.html` a partir de `herramientas/guias.json` y las ofertas vigentes (con las ofertas escritas en el HTML, para que Google las lea). Corre en "Mantención del sitio". Para agregar una guía nueva basta sumar un objeto en `herramientas/guias.json` (slug, título, texto, filtro por precio, categorías, colecciones o palabras del nombre).
