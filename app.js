@@ -97,7 +97,7 @@
     return o.foto ? '<img src="' + esc(o.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="' + esc(o.categoria || "Producto") + '">' : '<span class="ph">' + esc(o.categoria || "Producto") + '</span>';
   }
   function shareHref(o) {
-    var url = location.origin + location.pathname + "#o-" + o.id;
+    var url = location.origin + "/o/" + o.id + ".html";  // página con vista previa (foto y precio) al compartir
     return "https://wa.me/?text=" + encodeURIComponent("Mira esta pillá: " + o.nombre + " a " + fmt(o.precio) + " " + url);
   }
   function why(o) {

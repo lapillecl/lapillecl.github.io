@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><title>La Pillé</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Si alguien abre el link de una oferta que ya no tiene página, lo llevamos a la web.
+  var m = location.pathname.match(/\/o\/([\w-]+)\.html$/);
+  location.replace("/" + (m ? "#o-" + m[1] : ""));
+</script>
+</head><body><p><a href="/">Ir a La Pillé</a></p></body></html>

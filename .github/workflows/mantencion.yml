@@ -1,0 +1,52 @@
+name: Mantención del sitio
+
+on:
+  push:
+    branches: [main]
+    paths: [ofertas.json]
+  schedule:
+    - cron: "23 11 * * *"   # todos los días ~8:23 Chile: vigilante de links y fotos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: mantencion
+  cancel-in-progress: false
+
+jobs:
+  sitio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Vigilante (links y fotos)
+        if: github.event_name != 'push'
+        run: python3 scripts/sitio.py vigilar
+      - name: Páginas para compartir, mapa del sitio y robots
+        run: python3 scripts/sitio.py paginas
+      - name: Guardar cambios
+        run: |
+          git config user.name "La Pillé"
+          git config user.email "holalapille@gmail.com"
+          git add -A o sitemap.xml robots.txt ofertas.json herramientas/vigilante.json herramientas/vigilante-aviso.md 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Mantención automática del sitio"
+            git pull --rebase -q && git push -q
+          fi
+      - name: Avisar a Lucas si hay algo que revisar
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Vigilante: hay algo que revisar"
+          abierto=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          if [ -s herramientas/vigilante-aviso.md ]; then
+            cuerpo="$(printf 'Revisión automática del %s\n\n' "$(TZ=America/Santiago date '+%d-%m-%Y %H:%M')"; cat herramientas/vigilante-aviso.md)"
+            if [ -n "$abierto" ]; then gh issue comment "$abierto" --body "$cuerpo"; else gh issue create --title "$titulo" --body "$cuerpo"; fi
+          elif [ -n "$abierto" ]; then
+            gh issue close "$abierto" --comment "Todo en orden en la revisión de hoy."
+          fi

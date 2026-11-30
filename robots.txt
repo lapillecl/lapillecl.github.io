@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /herramientas/
+Disallow: /scripts/
+
+Sitemap: https://lapillecl.github.io/sitemap.xml
