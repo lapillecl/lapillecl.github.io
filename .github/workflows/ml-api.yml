@@ -1,0 +1,45 @@
+name: API de Mercado Libre
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "autorizar = primera vez (usa el secreto ML_AUTH_CODE); probar = renovar acceso y consulta de prueba"
+        required: true
+        default: probar
+        type: choice
+        options: [probar, autorizar]
+  schedule:
+    - cron: "41 9 * * *"   # todos los días ~6:41 Chile: mantiene vivo el acceso
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ml-api
+  cancel-in-progress: false
+
+jobs:
+  ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Mercado Libre
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_AUTH_CODE: ${{ secrets.ML_AUTH_CODE }}
+          ML_REDIRECT: "https://lapillecl.github.io/"
+        run: python3 scripts/ml_api.py "${{ inputs.modo || 'probar' }}"
+      - name: Guardar el acceso renovado (cifrado)
+        if: always()
+        run: |
+          git config user.name "La Pillé"
+          git config user.email "holalapille@gmail.com"
+          git add herramientas/ml-token.enc 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Renovar acceso a Mercado Libre (cifrado)"
+            git pull --rebase -q && git push -q
+          fi
