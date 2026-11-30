@@ -67,9 +67,7 @@
       o.horas = (now - (Date.parse(o.verificado) || now)) / 3600000;
       o.score = 0.5 * (1 - pos(o)) + 0.3 * Math.min(1, (o.ahorro / o.habitual) * 2) + 0.2 * Math.exp(-o.horas / 24);
       if (o.veredicto === "buen") { o.score -= 0.5; o.tag = ["Buen precio", "tag-ok"]; }
-      else if (o.precio < o.minimo) o.tag = ["Nuevo mínimo", "tag-new"];
-      else if (o.precio <= o.minimo) o.tag = ["Mínimo 90 días", "tag-min"];
-      else o.tag = ["Ahorro real", "tag-real"];
+      else o.tag = ["🔥 Pillé", "tag-pille"];
       if (!o.porque && o.veredicto === "buen") {
         o.porque = "Está " + fmt(Math.max(0, o.precio - o.minimo)) + " sobre su mínimo de 90 días. Si lo necesitas, es buen momento; si no te urge, puede bajar más.";
       }
