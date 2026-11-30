@@ -1,0 +1,25 @@
+{
+ "semana": "2026-11-30",
+ "nota": "Lo más BUSCADO en Chile (no lo más comprado). Lo actualiza la pasada diaria los lunes con Google Trends (herramientas/tendencias-google.js) y tendencias.mercadolibre.cl. 'palabras' sirve para encontrar nuestras ofertas de ese producto.",
+ "terminos": [
+  {"termino": "Set de regalo", "fuente": "google", "indice": 512, "vsAnio": 1.22, "palabras": ["set de regalo", "set regalo", "estuche"]},
+  {"termino": "Piscina inflable", "fuente": "google", "indice": 438, "vsAnio": 1.69, "palabras": ["piscina"]},
+  {"termino": "Calendario de adviento", "fuente": "ml", "detalle": "la búsqueda que más creció esta semana", "palabras": ["adviento"]},
+  {"termino": "Traje de baño", "fuente": "google", "indice": 243, "vsAnio": 1.43, "palabras": ["traje de baño", "bikini"]},
+  {"termino": "Quitasol", "fuente": "google", "indice": 232, "vsAnio": 2.0, "palabras": ["quitasol", "parasol"]},
+  {"termino": "Ventilador", "fuente": "google", "indice": 208, "vsAnio": 2.0, "palabras": ["ventilador"]},
+  {"termino": "Smartwatch", "fuente": "google", "indice": 186, "vsAnio": 0.75, "palabras": ["smartwatch", "reloj inteligente", "smart band"]},
+  {"termino": "Lego", "fuente": "google", "indice": 175, "vsAnio": 1.04, "palabras": ["lego"]},
+  {"termino": "Nintendo Switch", "fuente": "google", "indice": 174, "vsAnio": 1.25, "palabras": ["switch", "nintendo"]},
+  {"termino": "Perfume", "fuente": "google", "indice": 164, "vsAnio": 1.11, "palabras": ["perfume", "eau de"]},
+  {"termino": "Bicicleta", "fuente": "google", "indice": 150, "vsAnio": 1.15, "palabras": ["bicicleta"]},
+  {"termino": "Mesa plegable", "fuente": "ml", "detalle": "entre las que más crecieron esta semana", "palabras": ["mesa plegable"]},
+  {"termino": "Harry Potter", "fuente": "ml", "detalle": "entre las que más crecieron esta semana", "palabras": ["harry potter"]},
+  {"termino": "Silla gamer", "fuente": "ml", "detalle": "entre las más populares", "palabras": ["silla gamer"]},
+  {"termino": "Kindle", "fuente": "ml", "detalle": "entre las más deseadas", "palabras": ["kindle"]},
+  {"termino": "Vestido", "fuente": "google", "indice": 140, "vsAnio": 1.15, "palabras": ["vestido"]},
+  {"termino": "Reloj", "fuente": "google", "indice": 136, "vsAnio": 1.11, "palabras": ["reloj"]},
+  {"termino": "Audífonos", "fuente": "google", "indice": 130, "vsAnio": 0.94, "palabras": ["audífono", "audifono"]},
+  {"termino": "Zapatillas", "fuente": "google", "indice": 120, "vsAnio": 1.43, "palabras": ["zapatilla"]}
+ ]
+}

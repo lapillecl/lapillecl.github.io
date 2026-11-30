@@ -8,6 +8,7 @@
  *   await LP.analizar(LP.recolectar())
  *   LP.prueba()                      -> muestra la estructura de datos del primer producto, para ajustar si Knasta cambia
  *   LP.resultados / LP.resumen()     -> lo último analizado
+ *   LP.exportar()                    -> líneas JSON para el historial propio (herramientas/historial/knasta-AAAA-MM.jsonl)
  *
  * Reglas (las mismas del doc del proyecto):
  *   habitual = mediana de los últimos 90 días; minimoPrevio = el más bajo antes de la baja actual.
@@ -147,6 +148,14 @@
           return { veredicto: r.veredicto, nombre: r.nombre, tienda: r.tienda, rating: r.rating, opiniones: r.opiniones, estadoKnasta: r.estadoKnasta, hoy: r.hoy, minimoPrevio: r.minimoPrevio, habitual: r.habitual, ahorroPct: r.ahorroPct, dias: r.dias, categoria: r.categoria, url: r.url, linkTienda: r.linkTienda, foto: r.foto };
         })
       };
+    },
+    // Historial propio: líneas JSON (una por producto analizado) para agregar a herramientas/historial/knasta-AAAA-MM.jsonl
+    exportar: function () {
+      var hoy = new Date().toISOString().slice(0, 10);
+      return LP.resultados.filter(function (r) { return r.hoy; }).map(function (r) {
+        return JSON.stringify({ fecha: hoy, tienda: r.tienda, knastaId: r.knastaId, nombre: r.nombre, categoria: r.categoria, hoy: r.hoy,
+          habitual: r.habitual, minimoPrevio: r.minimoPrevio, minimo90: r.minimo90, ahorroPct: r.ahorroPct, dias: r.dias, veredicto: r.veredicto, estadoKnasta: r.estadoKnasta });
+      }).join("\n");
     },
     prueba: async function (url) {
       url = url || LP.recolectar()[0] || location.href;

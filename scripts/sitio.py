@@ -93,6 +93,23 @@ def vigilar():
     if caidas:
         escribir_json("ofertas.json", [o for o in ofertas if o.get("id") not in caidas])
 
+    # Historial propio de precios (una línea por oferta vigente y día), para informes futuros
+    os.makedirs("herramientas/historial", exist_ok=True)
+    ruta_h = f"herramientas/historial/ofertas-{AHORA.strftime('%Y-%m')}.jsonl"
+    hoy = AHORA.strftime("%Y-%m-%d")
+    ya = set()
+    if os.path.exists(ruta_h):
+        for linea in open(ruta_h, encoding="utf-8"):
+            try:
+                r = json.loads(linea); ya.add((r.get("fecha"), r.get("id")))
+            except ValueError:
+                pass
+    with open(ruta_h, "a", encoding="utf-8") as f:
+        for o in ofertas:
+            if vigente(o) and o.get("id") not in caidas and (hoy, o.get("id")) not in ya:
+                f.write(json.dumps({"fecha": hoy, "id": o["id"], "nombre": o.get("nombre"), "tienda": "falabella" if "falabella" in o.get("link", "") else "mercadolibre",
+                                    "precio": o.get("precio"), "habitual": o.get("habitual"), "minimo": o.get("minimo"), "veredicto": o.get("veredicto") or "compra"}, ensure_ascii=False) + "\n")
+
     # ¿Corrió la pasada diaria? Se mira la oferta verificada más reciente.
     fechas = []
     for o in ofertas:
@@ -176,7 +193,7 @@ def paginas():
             with open(f"o/{oid}.html", "w", encoding="utf-8") as f:
                 f.write(pagina_oferta(o))
     hoy = AHORA.strftime("%Y-%m-%d")
-    urls = [(f"{SITIO}/", "daily", "1.0"), (f"{SITIO}/como-saber-si-un-descuento-es-real.html", "monthly", "0.8"), (f"{SITIO}/como-verificamos.html", "monthly", "0.5"), (f"{SITIO}/terminos.html", "yearly", "0.2")]
+    urls = [(f"{SITIO}/", "daily", "1.0"), (f"{SITIO}/tendencias.html", "weekly", "0.8"), (f"{SITIO}/como-saber-si-un-descuento-es-real.html", "monthly", "0.8"), (f"{SITIO}/como-verificamos.html", "monthly", "0.5"), (f"{SITIO}/terminos.html", "yearly", "0.2")]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for loc, freq, prio in urls:

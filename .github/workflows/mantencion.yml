@@ -31,11 +31,12 @@ jobs:
           python3 scripts/sitio.py paginas
           python3 scripts/guias.py
           python3 scripts/portada.py
+          python3 scripts/tendencias.py
       - name: Guardar cambios
         run: |
           git config user.name "La Pillé"
           git config user.email "holalapille@gmail.com"
-          git add -A o guias categoria guias.html index.html sitemap.xml robots.txt ofertas.json herramientas/vigilante.json herramientas/vigilante-aviso.md 2>/dev/null || true
+          git add -A o guias categoria guias.html index.html tendencias.html sitemap.xml robots.txt ofertas.json herramientas/vigilante.json herramientas/vigilante-aviso.md herramientas/historial 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Mantención automática del sitio"
             git pull --rebase -q && git push -q
