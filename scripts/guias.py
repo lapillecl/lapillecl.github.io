@@ -75,7 +75,7 @@ def tarjeta(o, origen):
     clase = {"compra": "v-buy", "buen-precio": "v-ok", "espera": "v-wait"}[v]
     ahorro = float(o.get("habitual", 0)) - float(o.get("precio", 0))
     foto = o.get("foto", "")
-    img = (f'<img src="{e(foto)}" alt="{e(o.get("nombre", ""))}" loading="lazy" referrerpolicy="no-referrer" width="400" height="300" onerror="this.style.visibility='hidden'">'
+    img = (f'<img src="{e(foto)}" alt="{e(o.get("nombre", ""))}" loading="lazy" referrerpolicy="no-referrer" width="400" height="300" onerror="this.remove()">'
            if foto.startswith("https://") else f'<span class="ph">{e(o.get("categoria", ""))}</span>')
     boton = "btn-accent" if v == "compra" else ("btn-ink" if v == "buen-precio" else "btn-line")
     return f"""<article class="card" id="o-{e(o['id'])}">
