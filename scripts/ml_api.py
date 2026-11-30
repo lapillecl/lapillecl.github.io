@@ -69,9 +69,13 @@ def get(ruta, token):
 
 
 def main():
-    if not CID or not SECRET:
-        sys.exit("Faltan los secretos ML_CLIENT_ID y/o ML_CLIENT_SECRET.")
     modo = sys.argv[1] if len(sys.argv) > 1 else "probar"
+    if not CID or not SECRET or (modo == "probar" and not os.path.exists(ARCHIVO)):
+        # Mientras Mercado Libre aprueba la aplicación y no hay acceso guardado, no fallar (evita correos de error).
+        print("API de Mercado Libre aún sin configurar (faltan secretos o autorización). Nada que hacer.")
+        if modo == "autorizar" and (not CID or not SECRET):
+            sys.exit("Faltan los secretos ML_CLIENT_ID y/o ML_CLIENT_SECRET.")
+        return
     if modo == "autorizar":
         code = os.environ.get("ML_AUTH_CODE", "").strip()
         if not code:
