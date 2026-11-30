@@ -1,20 +1,22 @@
 {
  "mes": "2026-12",
- "actualizado": "2026-11-29",
+ "actualizado": "2026-11-29 (con Google Trends)",
  "temporada": "Navidad (compras fuertes del 1 al 24) + inicio del verano. Después del 25: liquidaciones y vuelta a clases en febrero.",
  "datos": [
   "Encuesta de Navidad CNC 2025: vestuario 94%, belleza y cuidado personal 83%, juguetes 79%, accesorios 78%, calzado 72%, artículos deportivos 70%, librería 67%.",
   "CNC 2025: 7 regalos por persona y ~$17.746 por regalo en promedio: la franja bajo $20 mil es clave.",
   "Activa Research 2025: ropa (33,2%), juguetes (23,1%) y accesorios (22%) como regalos más comunes.",
   "Las categorías más regaladas coinciden con las de mayor comisión: Creators F 15% (vestuario, calzado, deporte, juguetes, accesorios) y Mercado Libre ~16% vestuario hoy.",
-  "Tendencias Mercado Libre (semana al 29 nov): crecen calendario de adviento, mesa plegable, Harry Potter, regalos mujer, Hello Kitty; más deseados iPhone, PS5, notebook gamer, Kindle; más populares Nintendo Switch, MacBook, silla gamer."
+  "Tendencias Mercado Libre (semana al 29 nov): crecen calendario de adviento, mesa plegable, Harry Potter, regalos mujer, Hello Kitty; más deseados iPhone, PS5, notebook gamer, Kindle; más populares Nintendo Switch, MacBook, silla gamer.",
+  "Google Trends Chile (5 años, índice 100 = mes promedio) en diciembre: set de regalo 512, piscina inflable 438, traje de baño 243, quitasol 232, ventilador 208, smartwatch 186, juguetes 185, lego 175, Nintendo Switch 174, perfume 164, bicicleta 150, vestido y camiseta 140, reloj 136, audífonos 130, zapatillas 120. Freidora de aire baja (79). Mochila y parrilla tienen su pico en febrero; quitasol en enero. Vs. año pasado: ventilador y quitasol ~2x, piscina 1,7x, traje de baño 1,4x."
  ],
  "reglas": [
   "Este mapa decide DÓNDE buscar, nunca el veredicto.",
   "Cada pasada: ~70% de las búsquedas desde prioridad A y B, ~30% exploración (tendencias de la semana, lo que la gente buscó en la web sin encontrar, prioridad C).",
   "Una vez por semana (lunes): revisar tendencias.mercadolibre.cl y agregar al final de 'busquedas' las que calcen con nuestras categorías, con prioridad B y origen 'tendencias ML'.",
   "Si la medición de la web muestra búsquedas sin resultado repetidas, agregarlas con prioridad A y origen 'web'.",
-  "Rotar: no repetir la misma búsqueda dos días seguidos si no dio finalistas."
+  "Rotar: no repetir la misma búsqueda dos días seguidos si no dio finalistas.",
+  "Primer lunes de cada mes: correr herramientas/tendencias-google.js con las búsquedas del mapa y ajustar prioridades (índice del mes ≥150 → A; 100–150 → B; <100 → C), siempre cruzado con la comisión."
  ],
  "busquedas": [
   {
@@ -22,7 +24,12 @@
    "categoria": "Zapatillas y deporte",
    "prioridad": "A",
    "comision": "15-16%",
-   "por_que": "calzado: alta demanda en Navidad y máxima comisión"
+   "por_que": "calzado: alta demanda en Navidad y máxima comisión; medido como 'zapatillas'; vs año pasado fuerte por Black Friday",
+   "google": {
+    "indiceDic": 120,
+    "pico": "dic",
+    "vsAnioPasado": 1.43
+   }
   },
   {
    "q": "zapatillas nike",
@@ -64,14 +71,24 @@
    "categoria": "Zapatillas y deporte",
    "prioridad": "B",
    "comision": "15%",
-   "por_que": "deporte"
+   "por_que": "deporte; medido como 'camiseta'",
+   "google": {
+    "indiceDic": 140,
+    "pico": "dic",
+    "vsAnioPasado": 1.25
+   }
   },
   {
    "q": "bicicleta",
    "categoria": "Zapatillas y deporte",
-   "prioridad": "B",
+   "prioridad": "A",
    "comision": "15%",
-   "por_que": "regalo deportivo, ticket alto"
+   "por_que": "regalo deportivo, ticket alto",
+   "google": {
+    "indiceDic": 150,
+    "pico": "dic",
+    "vsAnioPasado": 1.15
+   }
   },
   {
    "q": "mancuernas",
@@ -99,14 +116,24 @@
    "categoria": "Moda y accesorios",
    "prioridad": "A",
    "comision": "15-16%",
-   "por_que": "vestuario + verano"
+   "por_que": "vestuario + verano; medido como 'vestido'",
+   "google": {
+    "indiceDic": 140,
+    "pico": "nov",
+    "vsAnioPasado": 1.15
+   }
   },
   {
    "q": "traje de baño",
    "categoria": "Moda y accesorios",
-   "prioridad": "B",
+   "prioridad": "A",
    "comision": "15-16%",
-   "por_que": "verano"
+   "por_que": "verano; sigue alto en enero (238)",
+   "google": {
+    "indiceDic": 243,
+    "pico": "dic",
+    "vsAnioPasado": 1.43
+   }
   },
   {
    "q": "jeans",
@@ -118,16 +145,26 @@
   {
    "q": "mochila",
    "categoria": "Moda y accesorios",
-   "prioridad": "A",
+   "prioridad": "B",
    "comision": "15%",
-   "por_que": "accesorios; sigue en vuelta a clases"
+   "por_que": "accesorios; sigue en vuelta a clases; pico en febrero (204): subir a A desde enero",
+   "google": {
+    "indiceDic": 109,
+    "pico": "feb",
+    "vsAnioPasado": 1.37
+   }
   },
   {
    "q": "reloj hombre",
    "categoria": "Moda y accesorios",
    "prioridad": "A",
    "comision": "15%",
-   "por_que": "accesorio clásico de regalo"
+   "por_que": "accesorio clásico de regalo; medido como 'reloj'",
+   "google": {
+    "indiceDic": 136,
+    "pico": "dic",
+    "vsAnioPasado": 1.11
+   }
   },
   {
    "q": "lentes de sol",
@@ -148,21 +185,36 @@
    "categoria": "Belleza",
    "prioridad": "A",
    "comision": "10-11%",
-   "por_que": "perfumes entre lo más regalado"
+   "por_que": "perfumes entre lo más regalado; medido como 'perfume'",
+   "google": {
+    "indiceDic": 164,
+    "pico": "dic",
+    "vsAnioPasado": 1.11
+   }
   },
   {
    "q": "perfume hombre",
    "categoria": "Belleza",
    "prioridad": "A",
    "comision": "10-11%",
-   "por_que": "perfumes"
+   "por_que": "perfumes; medido como 'perfume'",
+   "google": {
+    "indiceDic": 164,
+    "pico": "dic",
+    "vsAnioPasado": 1.11
+   }
   },
   {
    "q": "set de regalo",
    "categoria": "Belleza",
    "prioridad": "A",
    "comision": "10-11%",
-   "por_que": "sets de belleza para Navidad"
+   "por_que": "sets de belleza para Navidad",
+   "google": {
+    "indiceDic": 512,
+    "pico": "dic",
+    "vsAnioPasado": 1.22
+   }
   },
   {
    "q": "secador de pelo",
@@ -190,7 +242,12 @@
    "categoria": "Juguetes y niños",
    "prioridad": "A",
    "comision": "15%",
-   "por_que": "juguetes: 3.ª categoría en Navidad"
+   "por_que": "juguetes: 3.ª categoría en Navidad",
+   "google": {
+    "indiceDic": 175,
+    "pico": "dic",
+    "vsAnioPasado": 1.04
+   }
   },
   {
    "q": "barbie",
@@ -239,14 +296,24 @@
    "categoria": "Hogar y cocina",
    "prioridad": "A",
    "comision": "10-11%",
-   "por_que": "verano: sube fuerte en diciembre"
+   "por_que": "verano: sube fuerte en diciembre; dura hasta enero (ene 297)",
+   "google": {
+    "indiceDic": 438,
+    "pico": "dic",
+    "vsAnioPasado": 1.69
+   }
   },
   {
    "q": "quitasol",
    "categoria": "Hogar y cocina",
-   "prioridad": "B",
+   "prioridad": "A",
    "comision": "10-11%",
-   "por_que": "verano"
+   "por_que": "verano; pico en enero",
+   "google": {
+    "indiceDic": 232,
+    "pico": "ene",
+    "vsAnioPasado": 2.0
+   }
   },
   {
    "q": "cooler",
@@ -258,9 +325,14 @@
   {
    "q": "parrilla",
    "categoria": "Hogar y cocina",
-   "prioridad": "B",
+   "prioridad": "C",
    "comision": "10-11%",
-   "por_que": "verano, fiestas"
+   "por_que": "verano, fiestas; pico en febrero (213)",
+   "google": {
+    "indiceDic": 104,
+    "pico": "feb",
+    "vsAnioPasado": 1.42
+   }
   },
   {
    "q": "set de ollas",
@@ -281,14 +353,24 @@
    "categoria": "Electrohogar",
    "prioridad": "A",
    "comision": "6-7%",
-   "por_que": "verano: demanda alta aunque comisión menor"
+   "por_que": "verano: demanda alta aunque comisión menor; este año se busca el doble que el año pasado",
+   "google": {
+    "indiceDic": 208,
+    "pico": "dic",
+    "vsAnioPasado": 2.0
+   }
   },
   {
    "q": "freidora de aire",
    "categoria": "Electrohogar",
-   "prioridad": "B",
+   "prioridad": "C",
    "comision": "6-7%",
-   "por_que": "muy buscada todo el año"
+   "por_que": "muy buscada todo el año; en diciembre se busca menos que un mes normal",
+   "google": {
+    "indiceDic": 79,
+    "pico": "abr",
+    "vsAnioPasado": 1.8
+   }
   },
   {
    "q": "cafetera",
@@ -300,16 +382,26 @@
   {
    "q": "smartwatch",
    "categoria": "Tecnología",
-   "prioridad": "B",
+   "prioridad": "A",
    "comision": "7%",
-   "por_que": "tecnología para regalar"
+   "por_que": "tecnología para regalar; fuerte en diciembre, aunque menos que el año pasado",
+   "google": {
+    "indiceDic": 186,
+    "pico": "dic",
+    "vsAnioPasado": 0.75
+   }
   },
   {
    "q": "audifonos bluetooth",
    "categoria": "Tecnología",
    "prioridad": "B",
    "comision": "7%",
-   "por_que": "regalo frecuente, varios precios"
+   "por_que": "regalo frecuente, varios precios; medido como 'audifonos'",
+   "google": {
+    "indiceDic": 130,
+    "pico": "dic",
+    "vsAnioPasado": 0.94
+   }
   },
   {
    "q": "parlante bluetooth",
@@ -328,9 +420,14 @@
   {
    "q": "juegos nintendo switch",
    "categoria": "Gamer",
-   "prioridad": "B",
+   "prioridad": "A",
    "comision": "7%",
-   "por_que": "consolas y juegos para adolescentes"
+   "por_que": "consolas y juegos para adolescentes; medido como 'nintendo switch'",
+   "google": {
+    "indiceDic": 174,
+    "pico": "dic",
+    "vsAnioPasado": 1.25
+   }
   },
   {
    "q": "juegos ps5",
@@ -359,8 +456,13 @@
    "categoria": "Juguetes y niños",
    "prioridad": "A",
    "comision": "10-15%",
-   "por_que": "n.º 1 en crecimiento esta semana; vence el 1 de diciembre, publicar ya",
-   "origen": "tendencias ML 29-nov"
+   "por_que": "n.º 1 en crecimiento esta semana; vence el 1 de diciembre, publicar ya; se desploma después del 1 de diciembre: publicar solo hasta el 5 y luego sacar del mapa",
+   "origen": "tendencias ML 29-nov",
+   "google": {
+    "indiceDic": 299,
+    "pico": "nov",
+    "vsAnioPasado": null
+   }
   },
   {
    "q": "harry potter",
@@ -397,10 +499,15 @@
   {
    "q": "consola nintendo switch",
    "categoria": "Gamer",
-   "prioridad": "B",
+   "prioridad": "A",
    "comision": "7%",
    "por_que": "tendencia más popular de la semana",
-   "origen": "tendencias ML 29-nov"
+   "origen": "tendencias ML 29-nov",
+   "google": {
+    "indiceDic": 174,
+    "pico": "dic",
+    "vsAnioPasado": 1.25
+   }
   },
   {
    "q": "silla gamer",
@@ -433,6 +540,19 @@
    "comision": "7%",
    "por_que": "el más deseado, pero baja comisión: solo nuevos, nunca reacondicionados",
    "origen": "tendencias ML 29-nov"
+  },
+  {
+   "q": "juguetes",
+   "categoria": "Juguetes y niños",
+   "prioridad": "A",
+   "comision": "15%",
+   "por_que": "búsqueda genérica de Navidad",
+   "google": {
+    "indiceDic": 185,
+    "pico": "dic",
+    "vsAnioPasado": 0.94
+   },
+   "origen": "Google Trends 29-nov"
   }
  ],
  "excluir": [
@@ -442,5 +562,6 @@
   "suplementos sin respaldo (shilajit)",
   "alimentos (Mercado Libre paga 0%)",
   "productos usados o reacondicionados"
- ]
+ ],
+ "proximo_mes": "Enero: subir mochila (vuelta a clases, pico en febrero), quitasol, piscina, traje de baño y ventilador siguen altos; parrilla sube hacia febrero; bajar juguetes, perfume, set de regalo y calendario de adviento."
 }
