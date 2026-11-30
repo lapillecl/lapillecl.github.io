@@ -1,0 +1,31 @@
+name: Informe semanal de la web
+
+on:
+  schedule:
+    - cron: "17 10 * * 1"   # lunes ~7:17 hora de Chile
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Leer GoatCounter
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          GOATCOUNTER_SITIO: lapille
+        run: python3 scripts/medicion.py
+      - name: Guardar el informe
+        run: |
+          git config user.name "La Pillé"
+          git config user.email "holalapille@gmail.com"
+          git add herramientas/medicion-semanal.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Informe semanal de la web"
+            git pull --rebase -q && git push -q
+          fi
