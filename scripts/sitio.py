@@ -144,8 +144,8 @@ def vigilar():
     rotas = [p for p in problemas if p["foto"] != "ok"]
     if rotas:
         lineas.append(f"- {len(rotas)} ofertas con la foto rota (la web muestra el nombre de la categoría): {', '.join(p['id'] for p in rotas)}.")
-    if vigentes < 55:
-        lineas.append(f"- Quedan solo {vigentes} ofertas vigentes (meta: 80).")
+    if vigentes < 90:
+        lineas.append(f"- Quedan solo {vigentes} ofertas vigentes (meta: 120).")
     with open("herramientas/vigilante-aviso.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lineas) + ("\n" if lineas else ""))
 
