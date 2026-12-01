@@ -242,5 +242,85 @@
   "estado": "activa",
   "message_id": 31,
   "foto": true
+ },
+ "perfume-one-million-edp-79990": {
+  "nombre": "Perfume hombre Rabanne One Million EDP 100 ml",
+  "precio": 79990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 32,
+  "foto": true
+ },
+ "set-sartenes-tramontina-13990": {
+  "nombre": "Set de 3 sartenes antiadherentes Tramontina 20/24/26 cm",
+  "precio": 13990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 33,
+  "foto": true
+ },
+ "cartera-bubba-cruzada-18990": {
+  "nombre": "Cartera cruzada Bubba mujer",
+  "precio": 18990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 34,
+  "foto": true
+ },
+ "vs-switch-adidas-nino-17990": {
+  "nombre": "Zapatillas urbanas Adidas VS Switch niño blancas",
+  "precio": 17990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 35,
+  "foto": true
+ },
+ "billetera-michael-kors-107990": {
+  "nombre": "Billetera Michael Kors mujer",
+  "precio": 107990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 36,
+  "foto": true
+ },
+ "almohada-emma-diamond-16990": {
+  "nombre": "Almohada Emma Diamond Foam",
+  "precio": 16990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 37,
+  "foto": true
+ },
+ "chaqueta-marmot-jena-94990": {
+  "nombre": "Chaqueta de pluma Marmot Jena mujer negra",
+  "precio": 94990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 38,
+  "foto": true
+ },
+ "cafetera-oster-espresso-69990": {
+  "nombre": "Cafetera espresso Oster 5502 inox",
+  "precio": 69990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 39,
+  "foto": true
+ },
+ "protector-solar-mixsoon-centella-18785": {
+  "nombre": "Protector solar de centella Mixsoon",
+  "precio": 18785,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 40,
+  "foto": true
+ },
+ "polera-diadora-deportiva-9990": {
+  "nombre": "Polera deportiva Diadora negra",
+  "precio": 9990,
+  "vence": "2026-12-03T00:51:25Z",
+  "estado": "activa",
+  "message_id": 41,
+  "foto": true
  }
 }
