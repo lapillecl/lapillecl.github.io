@@ -18,6 +18,7 @@ CHAT = os.environ.get("TELEGRAM_CHAT", "@lapillecl")
 SITIO = os.environ.get("SITIO", "https://lapillecl.github.io")
 DRY = os.environ.get("DRY_RUN") == "1"
 MAX_POR_ENVIO = 10
+MAX_POR_DIA = 10  # Pillé nuevas por día (hora de Chile); las que sobran salen al día siguiente
 HASHTAGS_FALABELLA = "#Publicidad #CreatorsF #EnlaceReferido #OpiniónPersonal"
 REGISTRO = "publicadas.json"
 
@@ -120,7 +121,7 @@ def publicar(o):
     foto = o.get("foto", "")
     if "mlstatic.com" in foto and foto.endswith(".webp"):
         foto = foto[:-5] + ".jpg"  # Telegram no acepta webp como foto
-    base = {"nombre": o["nombre"], "precio": o["precio"], "vence": o.get("vence", ""), "estado": "activa"}
+    base = {"nombre": o["nombre"], "precio": o["precio"], "vence": o.get("vence", ""), "estado": "activa", "publicada": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     if foto:
         r = api("sendPhoto", {"chat_id": CHAT, "photo": foto, "caption": cuerpo, "parse_mode": "HTML", "reply_markup": botones})
         if r.get("ok"):
@@ -182,7 +183,14 @@ def main():
         pilles = [o for o in ofertas if vigente(o) and es_pille(o) and o.get("link")]
         if modo == "publicar":
             pilles = [o for o in pilles if o.get("id") not in reg]
-        pilles = pilles[:MAX_POR_ENVIO]
+        hoy_cl = (datetime.now(timezone.utc) - timedelta(hours=3)).date()
+        def dia_cl(r):
+            try:
+                return (datetime.strptime(r.get("publicada", ""), "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=3)).date()
+            except ValueError:
+                return None
+        ya_hoy = sum(1 for r in reg.values() if dia_cl(r) == hoy_cl)
+        pilles = pilles[:max(0, min(MAX_POR_ENVIO, MAX_POR_DIA - ya_hoy))]
         print(f"Ofertas a publicar: {len(pilles)}")
         for o in pilles:
             r = publicar(o)
