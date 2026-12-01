@@ -1,5 +1,607 @@
 [
  {
+  "id": "freidora-oster-4l-51990",
+  "nombre": "Freidora de aire digital Oster 4 L, 10 programas",
+  "categoria": "Electrohogar",
+  "precio": 51990,
+  "minimo": 79990,
+  "habitual": 84990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 83 días era $79.990.",
+  "link": "https://creators.falabella.com/-6eKK",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/135930281",
+  "knasta": "https://knasta.cl/detail/falabella/135930281/x",
+  "foto": "https://media.falabella.com/falabellaCL/135930282_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z"
+ },
+ {
+  "id": "secador-osoji-m5-119990",
+  "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
+  "categoria": "Belleza",
+  "precio": 119990,
+  "minimo": 169990,
+  "habitual": 189990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $169.990.",
+  "link": "https://creators.falabella.com/-6eKL",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142746148",
+  "knasta": "https://knasta.cl/detail/falabella/142746148/x",
+  "foto": "https://media.falabella.com/falabellaCL/142746149_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
+ },
+ {
+  "id": "puma-club-klassika-mujer-26990",
+  "nombre": "Zapatillas urbanas Puma Club Klassika mujer, cuero blanco",
+  "categoria": "Zapatillas y deporte",
+  "precio": 26990,
+  "minimo": 29990,
+  "habitual": 41990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 40 días era $29.990.",
+  "link": "https://creators.falabella.com/-6eKM",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80777778",
+  "knasta": "https://knasta.cl/detail/falabella/80777778/x",
+  "foto": "https://media.falabella.com/falabellaCL/80777778_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
+ },
+ {
+  "id": "alisador-gama-cp14-37990",
+  "nombre": "Alisador de pelo Gama CP14 LED 4D titanio",
+  "categoria": "Belleza",
+  "precio": 37990,
+  "minimo": 47990,
+  "habitual": 57990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 44 días era $47.990.",
+  "link": "https://creators.falabella.com/-6eKN",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153717428",
+  "knasta": "https://knasta.cl/detail/falabella/153717428/x",
+  "foto": "https://media.falabella.com/falabellaCL/153717429_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
+ },
+ {
+  "id": "cartera-bubba-victoria-20990",
+  "nombre": "Cartera Bubba Victoria mujer",
+  "categoria": "Moda y accesorios",
+  "precio": 20990,
+  "minimo": 23990,
+  "habitual": 34990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 70 días era $23.990.",
+  "link": "https://creators.falabella.com/-6eKO",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/148618745",
+  "knasta": "https://knasta.cl/detail/falabella/148618745/x",
+  "foto": "https://media.falabella.com/falabellaCL/148618746_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
+ },
+ {
+  "id": "jogger-ecko-hombre-16990",
+  "nombre": "Pantalón de buzo jogger Ecko hombre verde",
+  "categoria": "Zapatillas y deporte",
+  "precio": 16990,
+  "minimo": 23990,
+  "habitual": 24990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 40 días era $23.990.",
+  "link": "https://creators.falabella.com/-6eKP",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883319776",
+  "knasta": "https://knasta.cl/detail/falabella/883319776/x",
+  "foto": "https://media.falabella.com/falabellaCL/883319776_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "short-fratta-hombre-5990",
+  "nombre": "Short Fratta hombre gris",
+  "categoria": "Moda y accesorios",
+  "precio": 5990,
+  "minimo": 9990,
+  "habitual": 9990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 40 días era $9.990.",
+  "link": "https://creators.falabella.com/-6eKQ",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883647368",
+  "knasta": "https://knasta.cl/detail/falabella/883647368/x",
+  "foto": "https://media.falabella.com/falabellaCL/883647368_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Para el calor",
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "set-maquillaje-petrizzio-glamorous-13990",
+  "nombre": "Set de maquillaje Petrizzio Be Glamorous",
+  "categoria": "Belleza",
+  "precio": 13990,
+  "minimo": 13990,
+  "habitual": 19990,
+  "veredicto": "compra",
+  "porque": "Igual a su precio más bajo de los últimos 83 días y 30% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6eKR",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/6599222",
+  "knasta": "https://knasta.cl/detail/falabella/6599222/x",
+  "foto": "https://media.falabella.com/falabellaCL/6599222_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
+ },
+ {
+  "id": "perfume-armaf-odyssey-mandarin-24990",
+  "nombre": "Perfume hombre Armaf Odyssey Mandarin Sky 100 ml",
+  "categoria": "Belleza",
+  "precio": 24990,
+  "minimo": 24990,
+  "habitual": 31990,
+  "veredicto": "compra",
+  "porque": "Igual a su precio más bajo de los últimos 90 días y 22% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6eKS",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80059606",
+  "knasta": "https://knasta.cl/detail/falabella/80059606/x",
+  "foto": "https://media.falabella.com/falabellaCL/80059606_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "toalla-playa-benetton-7990",
+  "nombre": "Toalla de playa microfibra Benetton 160x80 cm",
+  "categoria": "Hogar y cocina",
+  "precio": 7990,
+  "minimo": 9990,
+  "habitual": 9990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 40 días era $9.990.",
+  "link": "https://creators.falabella.com/-6eKT",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/882557567",
+  "knasta": "https://knasta.cl/detail/falabella/882557567/x",
+  "foto": "https://media.falabella.com/falabellaCL/882557567_005/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Para el calor"
+  ]
+ },
+ {
+  "id": "sarten-wurden-ceramica-9990",
+  "nombre": "Sartén cerámica Wurden 24 cm",
+  "categoria": "Hogar y cocina",
+  "precio": 9990,
+  "minimo": 9990,
+  "habitual": 16990,
+  "veredicto": "compra",
+  "porque": "Igual a su precio más bajo de los últimos 90 días y 41% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6eKU",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883737795",
+  "knasta": "https://knasta.cl/detail/falabella/883737795/x",
+  "foto": "https://media.falabella.com/falabellaCL/883737795_005/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z"
+ },
+ {
+  "id": "cartera-elle-crossbody-14990",
+  "nombre": "Cartera crossbody Elle mujer",
+  "categoria": "Moda y accesorios",
+  "precio": 14990,
+  "minimo": 17990,
+  "habitual": 29990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 54 días era $17.990.",
+  "link": "https://creators.falabella.com/-6eKV",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883809182",
+  "knasta": "https://knasta.cl/detail/falabella/883809182/x",
+  "foto": "https://media.falabella.com/falabellaCL/883809183_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
+ },
+ {
+  "id": "mochila-around-urbanfit-29990",
+  "nombre": "Mochila Around Urbanfit negra",
+  "categoria": "Moda y accesorios",
+  "precio": 29990,
+  "minimo": 29990,
+  "habitual": 49990,
+  "veredicto": "compra",
+  "porque": "Igual a su precio más bajo de los últimos 59 días y 40% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6eKW",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/127301996",
+  "knasta": "https://knasta.cl/detail/falabella/127301996/x",
+  "foto": "https://media.falabella.com/falabellaCL/127301997_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "polera-converse-chuck-chest-8990",
+  "nombre": "Polera Converse Chuck Chest hombre blanca",
+  "categoria": "Moda y accesorios",
+  "precio": 8990,
+  "minimo": 14990,
+  "habitual": 14990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 40 días era $14.990.",
+  "link": "https://creators.falabella.com/-6eKX",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151099990",
+  "knasta": "https://knasta.cl/detail/falabella/151099990/x",
+  "foto": "https://media.falabella.com/falabellaCL/151099990_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "traje-bano-mossimo-hombre-14990",
+  "nombre": "Traje de baño hombre Mossimo",
+  "categoria": "Moda y accesorios",
+  "precio": 14990,
+  "minimo": 21990,
+  "habitual": 24990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 35 días era $21.990.",
+  "link": "https://creators.falabella.com/-6eKY",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883869813",
+  "knasta": "https://knasta.cl/detail/falabella/883869813/x",
+  "foto": "https://media.falabella.com/falabellaCL/883869813_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Para el calor"
+  ]
+ },
+ {
+  "id": "traje-bano-triumph-entero-19990",
+  "nombre": "Traje de baño entero mujer Triumph",
+  "categoria": "Moda y accesorios",
+  "precio": 19990,
+  "minimo": 24990,
+  "habitual": 29990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 39 días era $24.990.",
+  "link": "https://creators.falabella.com/-6eKZ",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883856438",
+  "knasta": "https://knasta.cl/detail/falabella/883856438/x",
+  "foto": "https://media.falabella.com/falabellaCL/883856438_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Para el calor",
+   "Regalos para ella"
+  ]
+ },
+ {
+  "id": "traje-bano-sybilla-mujer-9990",
+  "nombre": "Traje de baño mujer Sybilla",
+  "categoria": "Moda y accesorios",
+  "precio": 9990,
+  "minimo": 13990,
+  "habitual": 13990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 40 días era $13.990.",
+  "link": "https://creators.falabella.com/-6eL0",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883863913",
+  "knasta": "https://knasta.cl/detail/falabella/883863913/x",
+  "foto": "https://media.falabella.com/falabellaCL/883863913_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Para el calor"
+  ]
+ },
+ {
+  "id": "lentes-sol-aldo-hombre-13990",
+  "nombre": "Lentes de sol Aldo hombre",
+  "categoria": "Moda y accesorios",
+  "precio": 13990,
+  "minimo": 19900,
+  "habitual": 19900,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 89 días era $19.900.",
+  "link": "https://creators.falabella.com/-6eL1",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17615010",
+  "knasta": "https://knasta.cl/detail/falabella/17615010/x",
+  "foto": "https://media.falabella.com/falabellaCL/17615011_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Para el calor",
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "billetera-americanino-cuero-11990",
+  "nombre": "Billetera de cuero Americanino hombre café",
+  "categoria": "Moda y accesorios",
+  "precio": 11990,
+  "minimo": 16990,
+  "habitual": 16990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 32 días era $16.990.",
+  "link": "https://creators.falabella.com/-6eL2",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883822846",
+  "knasta": "https://knasta.cl/detail/falabella/883822846/x",
+  "foto": "https://media.falabella.com/falabellaCL/883822846_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "sandalia-nike-victori-one-23990",
+  "nombre": "Sandalias Nike Victori One mujer negras",
+  "categoria": "Zapatillas y deporte",
+  "precio": 23990,
+  "minimo": 23990,
+  "habitual": 39990,
+  "veredicto": "compra",
+  "porque": "Igual a su precio más bajo de los últimos 40 días y 40% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6eL3",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/150467032",
+  "knasta": "https://knasta.cl/detail/falabella/150467032/x",
+  "foto": "https://media.falabella.com/falabellaCL/150467032_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Para el calor"
+  ]
+ },
+ {
+  "id": "bolso-padel-xfinity-29990",
+  "nombre": "Bolso de pádel Xfinity 40 L con bolsillo térmico",
+  "categoria": "Zapatillas y deporte",
+  "precio": 29990,
+  "minimo": 34990,
+  "habitual": 59990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $34.990.",
+  "link": "https://creators.falabella.com/-6eL4",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147570203",
+  "knasta": "https://knasta.cl/detail/falabella/147570203/x",
+  "foto": "https://media.falabella.com/falabellaCL/147570204_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "scooter-smartrike-xtend-63990",
+  "nombre": "Scooter Smartrike Xtend Mini+ Plus",
+  "categoria": "Juguetes y niños",
+  "precio": 63990,
+  "minimo": 63990,
+  "habitual": 85990,
+  "veredicto": "compra",
+  "porque": "Igual a su precio más bajo de los últimos 90 días y 26% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6eL5",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151586760",
+  "knasta": "https://knasta.cl/detail/falabella/151586760/x",
+  "foto": "https://media.falabella.com/falabellaCL/151586761_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "peluche-rescatame-14990",
+  "nombre": "Peluche Rescátame Ansaldo",
+  "categoria": "Juguetes y niños",
+  "precio": 14990,
+  "minimo": 14990,
+  "habitual": 29990,
+  "veredicto": "compra",
+  "porque": "Igual a su precio más bajo de los últimos 57 días y 50% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6eL6",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80643607",
+  "knasta": "https://knasta.cl/detail/falabella/80643607/x",
+  "foto": "https://media.falabella.com/falabellaCL/80643607_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "oso-peluche-opaline-7490",
+  "nombre": "Oso de peluche Opaline",
+  "categoria": "Juguetes y niños",
+  "precio": 7490,
+  "minimo": 8990,
+  "habitual": 10490,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 68 días era $8.990.",
+  "link": "https://creators.falabella.com/-6eL7",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147969549",
+  "knasta": "https://knasta.cl/detail/falabella/147969549/x",
+  "foto": "https://media.falabella.com/falabellaCL/147969550_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "casa-gaby-sonidos-125990",
+  "nombre": "Casa de muñecas de Gaby con sonidos",
+  "categoria": "Juguetes y niños",
+  "precio": 125990,
+  "minimo": 159990,
+  "habitual": 159990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 70 días era $159.990.",
+  "link": "https://creators.falabella.com/-6eL8",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/146053671",
+  "knasta": "https://knasta.cl/detail/falabella/146053671/x",
+  "foto": "https://media.falabella.com/falabellaCL/146053672_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "termo-comida-twistshake-12990",
+  "nombre": "Termo para comida Twistshake gris pastel",
+  "categoria": "Hogar y cocina",
+  "precio": 12990,
+  "minimo": 23990,
+  "habitual": 24990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 56 días era $23.990.",
+  "link": "https://creators.falabella.com/-6eL9",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/149621610",
+  "knasta": "https://knasta.cl/detail/falabella/149621610/x",
+  "foto": "https://media.falabella.com/falabellaCL/149621611_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z"
+ },
+ {
+  "id": "termo-gnomo-classic-1l-19990",
+  "nombre": "Termo Gnomo Classic 1 L",
+  "categoria": "Hogar y cocina",
+  "precio": 19990,
+  "minimo": 24990,
+  "habitual": 29990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 70 días era $24.990.",
+  "link": "https://creators.falabella.com/-6eLa",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/138598233",
+  "knasta": "https://knasta.cl/detail/falabella/138598233/x",
+  "foto": "https://media.falabella.com/falabellaCL/138598234_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-03T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "billetera-velez-cuero-25990",
+  "nombre": "Billetera de cuero Velez hombre",
+  "categoria": "Moda y accesorios",
+  "precio": 25990,
+  "minimo": 29990,
+  "habitual": 31990,
+  "veredicto": "buen-precio",
+  "porque": "19% bajo su precio habitual de $31.990.",
+  "link": "https://creators.falabella.com/-6eLb",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/129501070",
+  "knasta": "https://knasta.cl/detail/falabella/129501070/x",
+  "foto": "https://media.falabella.com/falabellaCL/129501070_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-05T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
+  "id": "castillo-frozen-hielo-49990",
+  "nombre": "Casa de muñecas Castillo de Hielo de Frozen",
+  "categoria": "Juguetes y niños",
+  "precio": 49990,
+  "minimo": 39990,
+  "habitual": 69990,
+  "veredicto": "buen-precio",
+  "porque": "29% bajo su precio habitual de $69.990.",
+  "link": "https://creators.falabella.com/-6eLc",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17413350",
+  "knasta": "https://knasta.cl/detail/falabella/17413350/x",
+  "foto": "https://media.falabella.com/falabellaCL/17413350_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-05T00:10:17Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "pista-hot-wheels-autolavado-22490",
+  "nombre": "Pista Hot Wheels Mega Torre Autolavado",
+  "categoria": "Juguetes y niños",
+  "precio": 22490,
+  "minimo": 19990,
+  "habitual": 31490,
+  "veredicto": "buen-precio",
+  "porque": "29% bajo su precio habitual de $31.490.",
+  "link": "https://creators.falabella.com/-6eLd",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/16198496",
+  "knasta": "https://knasta.cl/detail/falabella/16198496/x",
+  "foto": "https://media.falabella.com/falabellaCL/16198496_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-05T00:10:17Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "lego-mario-kart-66990",
+  "nombre": "Lego Mario Kart",
+  "categoria": "Juguetes y niños",
+  "precio": 66990,
+  "minimo": 67990,
+  "habitual": 79990,
+  "veredicto": "buen-precio",
+  "porque": "16% bajo su precio habitual de $79.990.",
+  "link": "https://creators.falabella.com/-6eLe",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80627566",
+  "knasta": "https://knasta.cl/detail/falabella/80627566/x",
+  "foto": "https://media.falabella.com/falabellaCL/80627566_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-05T00:10:17Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "perfume-versace-dylan-blue-55990",
+  "nombre": "Perfume hombre Versace Dylan Blue EDT 100 ml",
+  "categoria": "Belleza",
+  "precio": 55990,
+  "minimo": 57990,
+  "habitual": 65990,
+  "veredicto": "buen-precio",
+  "porque": "15% bajo su precio habitual de $65.990.",
+  "link": "https://creators.falabella.com/-6eLf",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/156035220",
+  "knasta": "https://knasta.cl/detail/falabella/156035220/x",
+  "foto": "https://media.falabella.com/falabellaCL/156035221_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-01T00:10:17Z",
+  "vence": "2026-12-05T00:10:17Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
+ },
+ {
   "id": "multistyler-gold",
   "nombre": "Cepillo secador modelador Multistyler Gold (2 accesorios)",
   "categoria": "Belleza",
