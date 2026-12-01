@@ -162,5 +162,85 @@
   "message_id": 21,
   "foto": true,
   "baja": "2026-11-30T23:53:42Z"
+ },
+ "freidora-oster-4l-51990": {
+  "nombre": "Freidora de aire digital Oster 4 L, 10 programas",
+  "precio": 51990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 22,
+  "foto": true
+ },
+ "secador-osoji-m5-119990": {
+  "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
+  "precio": 119990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 23,
+  "foto": true
+ },
+ "puma-club-klassika-mujer-26990": {
+  "nombre": "Zapatillas urbanas Puma Club Klassika mujer, cuero blanco",
+  "precio": 26990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 24,
+  "foto": true
+ },
+ "alisador-gama-cp14-37990": {
+  "nombre": "Alisador de pelo Gama CP14 LED 4D titanio",
+  "precio": 37990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 25,
+  "foto": true
+ },
+ "cartera-bubba-victoria-20990": {
+  "nombre": "Cartera Bubba Victoria mujer",
+  "precio": 20990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 26,
+  "foto": true
+ },
+ "jogger-ecko-hombre-16990": {
+  "nombre": "Pantalón de buzo jogger Ecko hombre verde",
+  "precio": 16990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 27,
+  "foto": true
+ },
+ "short-fratta-hombre-5990": {
+  "nombre": "Short Fratta hombre gris",
+  "precio": 5990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 28,
+  "foto": true
+ },
+ "set-maquillaje-petrizzio-glamorous-13990": {
+  "nombre": "Set de maquillaje Petrizzio Be Glamorous",
+  "precio": 13990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 29,
+  "foto": true
+ },
+ "perfume-armaf-odyssey-mandarin-24990": {
+  "nombre": "Perfume hombre Armaf Odyssey Mandarin Sky 100 ml",
+  "precio": 24990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 30,
+  "foto": true
+ },
+ "toalla-playa-benetton-7990": {
+  "nombre": "Toalla de playa microfibra Benetton 160x80 cm",
+  "precio": 7990,
+  "vence": "2026-12-03T00:10:17Z",
+  "estado": "activa",
+  "message_id": 31,
+  "foto": true
  }
 }
