@@ -3,9 +3,10 @@
   "nombre": "Cepillo secador modelador Multistyler Gold (2 accesorios)",
   "precio": 18990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 3,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "ratchet-clank-ps5": {
   "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
@@ -28,7 +29,7 @@
  "razer-kishi-v2": {
   "nombre": "Control Razer Kishi V2 para celular",
   "precio": 64590,
-  "vence": "2026-12-02T01:37:22Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 6,
   "foto": true
@@ -46,9 +47,10 @@
   "nombre": "Silla nido bouncer para bebé Babyswing Smart",
   "precio": 54990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 8,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "samba-og-mujer": {
   "nombre": "Zapatillas Samba OG mujer",
@@ -62,7 +64,7 @@
  "marshall-stanmore-iii": {
   "nombre": "Parlante Marshall Stanmore III con Bluetooth",
   "precio": 259990,
-  "vence": "2026-12-02T01:37:22Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 10,
   "foto": true
@@ -115,7 +117,7 @@
  "airpods-pro-3-229990": {
   "nombre": "Audífonos Apple AirPods Pro 3",
   "precio": 229990,
-  "vence": "2026-12-02T01:37:22Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 16,
   "foto": true
@@ -133,14 +135,15 @@
   "nombre": "Freidora de aire 5,5 litros",
   "precio": 29990,
   "vence": "2026-12-02T01:37:22Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 18,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "hervidor-acero-19990": {
   "nombre": "Hervidor eléctrico de acero inoxidable",
   "precio": 19990,
-  "vence": "2026-12-02T01:37:22Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 19,
   "foto": true
@@ -167,14 +170,15 @@
   "nombre": "Freidora de aire digital Oster 4 L, 10 programas",
   "precio": 51990,
   "vence": "2026-12-03T00:10:17Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 22,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "secador-osoji-m5-119990": {
   "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
   "precio": 119990,
-  "vence": "2026-12-03T00:10:17Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 23,
   "foto": true
@@ -182,7 +186,7 @@
  "puma-club-klassika-mujer-26990": {
   "nombre": "Zapatillas urbanas Puma Club Klassika mujer, cuero blanco",
   "precio": 26990,
-  "vence": "2026-12-03T00:10:17Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 24,
   "foto": true
@@ -190,7 +194,7 @@
  "alisador-gama-cp14-37990": {
   "nombre": "Alisador de pelo Gama CP14 LED 4D titanio",
   "precio": 37990,
-  "vence": "2026-12-03T00:10:17Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 25,
   "foto": true
@@ -199,14 +203,15 @@
   "nombre": "Cartera Bubba Victoria mujer",
   "precio": 20990,
   "vence": "2026-12-03T00:10:17Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 26,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "jogger-ecko-hombre-16990": {
   "nombre": "Pantalón de buzo jogger Ecko hombre verde",
   "precio": 16990,
-  "vence": "2026-12-03T00:10:17Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 27,
   "foto": true
@@ -214,7 +219,7 @@
  "short-fratta-hombre-5990": {
   "nombre": "Short Fratta hombre gris",
   "precio": 5990,
-  "vence": "2026-12-03T00:10:17Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 28,
   "foto": true
@@ -223,14 +228,15 @@
   "nombre": "Set de maquillaje Petrizzio Be Glamorous",
   "precio": 13990,
   "vence": "2026-12-03T00:10:17Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 29,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "perfume-armaf-odyssey-mandarin-24990": {
   "nombre": "Perfume hombre Armaf Odyssey Mandarin Sky 100 ml",
   "precio": 24990,
-  "vence": "2026-12-03T00:10:17Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 30,
   "foto": true
@@ -238,7 +244,7 @@
  "toalla-playa-benetton-7990": {
   "nombre": "Toalla de playa microfibra Benetton 160x80 cm",
   "precio": 7990,
-  "vence": "2026-12-03T00:10:17Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 31,
   "foto": true
@@ -246,7 +252,7 @@
  "perfume-one-million-edp-79990": {
   "nombre": "Perfume hombre Rabanne One Million EDP 100 ml",
   "precio": 79990,
-  "vence": "2026-12-03T00:51:25Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 32,
   "foto": true
@@ -255,22 +261,24 @@
   "nombre": "Set de 3 sartenes antiadherentes Tramontina 20/24/26 cm",
   "precio": 13990,
   "vence": "2026-12-03T00:51:25Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 33,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "cartera-bubba-cruzada-18990": {
   "nombre": "Cartera cruzada Bubba mujer",
   "precio": 18990,
   "vence": "2026-12-03T00:51:25Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 34,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "vs-switch-adidas-nino-17990": {
   "nombre": "Zapatillas urbanas Adidas VS Switch niño blancas",
   "precio": 17990,
-  "vence": "2026-12-03T00:51:25Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 35,
   "foto": true
@@ -279,22 +287,24 @@
   "nombre": "Billetera Michael Kors mujer",
   "precio": 107990,
   "vence": "2026-12-03T00:51:25Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 36,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "almohada-emma-diamond-16990": {
   "nombre": "Almohada Emma Diamond Foam",
   "precio": 16990,
   "vence": "2026-12-03T00:51:25Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 37,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "chaqueta-marmot-jena-94990": {
   "nombre": "Chaqueta de pluma Marmot Jena mujer negra",
   "precio": 94990,
-  "vence": "2026-12-03T00:51:25Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 38,
   "foto": true
@@ -302,7 +312,7 @@
  "cafetera-oster-espresso-69990": {
   "nombre": "Cafetera espresso Oster 5502 inox",
   "precio": 69990,
-  "vence": "2026-12-03T00:51:25Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 39,
   "foto": true
@@ -311,16 +321,107 @@
   "nombre": "Protector solar de centella Mixsoon",
   "precio": 18785,
   "vence": "2026-12-03T00:51:25Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 40,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-01T23:18:06Z"
  },
  "polera-diadora-deportiva-9990": {
   "nombre": "Polera deportiva Diadora negra",
   "precio": 9990,
-  "vence": "2026-12-03T00:51:25Z",
+  "vence": "2026-12-03T23:40:00Z",
   "estado": "activa",
   "message_id": 41,
+  "foto": true
+ },
+ "plumon-benetton-bari-17990": {
+  "nombre": "Plumón reversible Benetton Bari 1,5 plazas",
+  "precio": 17990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:19Z",
+  "message_id": 42,
+  "foto": true
+ },
+ "licuadora-oster-vidrio-29990": {
+  "nombre": "Licuadora Oster 2 velocidades con vaso de vidrio",
+  "precio": 29990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:24Z",
+  "message_id": 43,
+  "foto": true
+ },
+ "cooler-coleman-1900-135990": {
+  "nombre": "Cooler Coleman Colección 1900 10 L",
+  "precio": 135990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:29Z",
+  "message_id": 44,
+  "foto": true
+ },
+ "botella-diadora-deportiva-6990": {
+  "nombre": "Botella deportiva Diadora negra",
+  "precio": 6990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:33Z",
+  "message_id": 45,
+  "foto": true
+ },
+ "billetera-sybilla-mujer-6990": {
+  "nombre": "Billetera Sybilla mujer",
+  "precio": 6990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:41Z",
+  "message_id": 46,
+  "foto": true
+ },
+ "set-maquillaje-petrizzio-unique-8390": {
+  "nombre": "Set de maquillaje Petrizzio Be Unique",
+  "precio": 8390,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:45Z",
+  "message_id": 47,
+  "foto": true
+ },
+ "lentes-sol-basement-mujer-13990": {
+  "nombre": "Lentes de sol Basement mujer negros",
+  "precio": 13990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:48Z",
+  "message_id": 48,
+  "foto": true
+ },
+ "camisas-ecko-hombre-20990": {
+  "nombre": "Camisa Ecko hombre",
+  "precio": 20990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:53Z",
+  "message_id": 49,
+  "foto": true
+ },
+ "nike-uplift-sc-hombre-48990": {
+  "nombre": "Zapatillas urbanas Nike Uplift SC hombre negras",
+  "precio": 48990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:17:57Z",
+  "message_id": 50,
+  "foto": true
+ },
+ "adidas-dropset-4-hombre-90990": {
+  "nombre": "Zapatillas de training Adidas Dropset 4 hombre",
+  "precio": 90990,
+  "vence": "2026-12-03T23:40:00Z",
+  "estado": "activa",
+  "publicada": "2026-12-01T23:18:01Z",
+  "message_id": 51,
   "foto": true
  }
 }
