@@ -30,9 +30,10 @@
   "nombre": "Control Razer Kishi V2 para celular",
   "precio": 64590,
   "vence": "2026-12-03T23:40:00Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 6,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-02T14:14:11Z"
  },
  "vulcano-iron-stone": {
   "nombre": "Zapatilla de trekking impermeable Vulcano Iron Stone B-Dry (hombre)",
@@ -65,9 +66,10 @@
   "nombre": "Parlante Marshall Stanmore III con Bluetooth",
   "precio": 259990,
   "vence": "2026-12-03T23:40:00Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 10,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-02T14:14:11Z"
  },
  "auto-f1-12v": {
   "nombre": "Auto a batería F1 Mercedes-Benz 12V para niños",
@@ -118,9 +120,10 @@
   "nombre": "Audífonos Apple AirPods Pro 3",
   "precio": 229990,
   "vence": "2026-12-03T23:40:00Z",
-  "estado": "activa",
+  "estado": "retirada",
   "message_id": 16,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-02T14:14:11Z"
  },
  "minecraft-switch-26990": {
   "nombre": "Juego Minecraft para Nintendo Switch",
