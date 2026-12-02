@@ -1,25 +1,172 @@
 {
- "desde": "2026-11-23T23:00:00Z",
- "hasta": "2026-11-30T23:00:00Z",
- "visitas": 1,
+ "desde": "2026-11-25T12:00:00Z",
+ "hasta": "2026-12-02T12:00:00Z",
+ "visitas": 63,
  "paginas": [
   {
    "ruta": "/",
-   "titulo": "La Pillé · Descuentos reales, sin inflar",
+   "titulo": "La Pillé · Ofertas reales en Chile, con historial de precios",
+   "evento": false,
+   "conteo": 35
+  },
+  {
+   "ruta": "/categoria/moda-y-accesorios.html",
+   "titulo": "Moda y accesorios en oferta real · La Pillé",
+   "evento": false,
+   "conteo": 1
+  },
+  {
+   "ruta": "/guias.html",
+   "titulo": "Guías de compra con descuentos reales · La Pillé",
+   "evento": false,
+   "conteo": 1
+  },
+  {
+   "ruta": "/como-saber-si-un-descuento-es-real.html",
+   "titulo": "Cómo saber si un descuento es real (y no caer en el precio inflado) · La Pillé",
    "evento": false,
    "conteo": 1
   }
  ],
- "clicsTotal": 0,
- "clicsPorCategoria": {},
- "clicsPorVeredicto": {},
- "ofertasConMasClics": [],
- "busquedas": [],
- "busquedasSinResultado": [],
+ "clicsTotal": 13,
+ "clicsPorCategoria": {
+  "moda-y-accesorios": 5,
+  "belleza": 3,
+  "zapatillas-y-deporte": 2,
+  "tecnologia": 2,
+  "gamer": 1
+ },
+ "clicsPorVeredicto": {
+  "compra": 10,
+  "buen": 2,
+  "espera": 1
+ },
+ "ofertasConMasClics": [
+  {
+   "oferta": "cartera-bubba-victoria-20990",
+   "nombre": "Cartera Bubba Victoria mujer",
+   "clics": 2
+  },
+  {
+   "oferta": "adidas-campus-32990",
+   "nombre": "Zapatillas Adidas Campus unisex",
+   "clics": 1
+  },
+  {
+   "oferta": "perfume-versace-dylan-blue-55990",
+   "nombre": "Perfume hombre Versace Dylan Blue EDT 100 ml",
+   "clics": 1
+  },
+  {
+   "oferta": "dualsense-cobalt-97990",
+   "nombre": "Control DualSense PS5 Cobalt Blue",
+   "clics": 1
+  },
+  {
+   "oferta": "billetera-sybilla-mujer-6990",
+   "nombre": "Billetera Sybilla mujer",
+   "clics": 1
+  },
+  {
+   "oferta": "billetera-michael-kors-107990",
+   "nombre": "Billetera Michael Kors mujer",
+   "clics": 1
+  },
+  {
+   "oferta": "airpods-pro-3-229990",
+   "nombre": "Audífonos Apple AirPods Pro 3",
+   "clics": 1
+  },
+  {
+   "oferta": "set-maquillaje-petrizzio-unique-8390",
+   "nombre": "Set de maquillaje Petrizzio Be Unique",
+   "clics": 1
+  },
+  {
+   "oferta": "jbl-grip-47490",
+   "nombre": "Parlante bluetooth JBL Grip",
+   "clics": 1
+  },
+  {
+   "oferta": "secador-osoji-m5-119990",
+   "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
+   "clics": 1
+  },
+  {
+   "oferta": "cartera-elle-crossbody-14990",
+   "nombre": "Cartera crossbody Elle mujer",
+   "clics": 1
+  },
+  {
+   "oferta": "sandalia-nike-victori-one-23990",
+   "nombre": "Sandalias Nike Victori One mujer negras",
+   "clics": 1
+  }
+ ],
+ "busquedas": [
+  {
+   "termino": "Cafetera",
+   "veces": 1
+  },
+  {
+   "termino": "Marshal",
+   "veces": 1
+  },
+  {
+   "termino": "Jbl",
+   "veces": 1
+  },
+  {
+   "termino": "Zapa",
+   "veces": 1
+  }
+ ],
+ "busquedasSinResultado": [
+  {
+   "termino": "Gta vi",
+   "veces": 1
+  },
+  {
+   "termino": "Gtavi",
+   "veces": 1
+  },
+  {
+   "termino": "Cafetera thomas",
+   "veces": 1
+  },
+  {
+   "termino": "Pasajrs ",
+   "veces": 1
+  },
+  {
+   "termino": "huawei",
+   "veces": 1
+  },
+  {
+   "termino": "Parlante Bluetooth JBL Grip bt Negro",
+   "veces": 1
+  },
+  {
+   "termino": "Zapatilla impermeable",
+   "veces": 1
+  },
+  {
+   "termino": "Zapatilla im",
+   "veces": 1
+  }
+ ],
  "origenes": [
   {
+   "origen": "l.instagram.com",
+   "conteo": 41
+  },
+  {
    "origen": "(directo)",
-   "conteo": 1
+   "conteo": 17
+  },
+  {
+   "origen": "www.facebook.com",
+   "conteo": 2
   }
  ]
 }
