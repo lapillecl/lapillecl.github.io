@@ -1,10 +1,95 @@
 {
- "revisado": "2026-12-01T13:27:44Z",
- "vigentes": 114,
- "linksOk": 12,
- "noVerificablesDesdeGitHub": 102,
- "retiradasPorLinkCaido": [],
- "problemas": [],
- "ultimaVerificacion": "2026-12-01T00:51:25Z",
+ "revisado": "2026-12-02T13:25:33Z",
+ "vigentes": 101,
+ "linksOk": 1,
+ "noVerificablesDesdeGitHub": 99,
+ "retiradasPorLinkCaido": [
+  "edifier-cx7-244900",
+  "adidas-terrex-anylander-mujer-41990",
+  "zapatillas-16hrs-l102-39990",
+  "ratchet-clank-ps5",
+  "razer-kishi-v2",
+  "marshall-stanmore-iii",
+  "airpods-pro-3-229990",
+  "mario-party-jamboree-64990",
+  "tomodachi-life-62403",
+  "dying-light-2-ps5-32990",
+  "dualsense-cobalt-97990"
+ ],
+ "problemas": [
+  {
+   "id": "edifier-cx7-244900",
+   "nombre": "Parlantes bluetooth Edifier CX7 con subwoofer",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "adidas-terrex-anylander-mujer-41990",
+   "nombre": "Zapatillas de trekking Adidas Terrex Anylander mujer",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "zapatillas-16hrs-l102-39990",
+   "nombre": "Zapatillas urbanas 16 Hrs L102 mujer",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "ratchet-clank-ps5",
+   "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "razer-kishi-v2",
+   "nombre": "Control Razer Kishi V2 para celular",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "marshall-stanmore-iii",
+   "nombre": "Parlante Marshall Stanmore III con Bluetooth",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "airpods-pro-3-229990",
+   "nombre": "Audífonos Apple AirPods Pro 3",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "mario-party-jamboree-64990",
+   "nombre": "Juego Super Mario Party Jamboree para Switch",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "tomodachi-life-62403",
+   "nombre": "Juego Tomodachi Life: Living the Dream para Switch",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "dying-light-2-ps5-32990",
+   "nombre": "Dying Light 2 Stay Human para PS5 (físico)",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "wild-hearts-ps5-29691",
+   "nombre": "Juego Wild Hearts para PS5 (físico)",
+   "link": "revisar (respuesta 500)",
+   "foto": "ok"
+  },
+  {
+   "id": "dualsense-cobalt-97990",
+   "nombre": "Control DualSense PS5 Cobalt Blue",
+   "link": "caida",
+   "foto": "ok"
+  }
+ ],
+ "ultimaVerificacion": "2026-12-01T23:40:00Z",
  "pasadaDiariaAtrasada": false
 }

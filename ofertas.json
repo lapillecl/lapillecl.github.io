@@ -454,41 +454,6 @@
   "vence": "2026-12-05T23:39:29Z"
  },
  {
-  "id": "edifier-cx7-244900",
-  "nombre": "Parlantes bluetooth Edifier CX7 con subwoofer",
-  "categoria": "Tecnología",
-  "precio": 244900,
-  "minimo": 286900,
-  "habitual": 286900,
-  "veredicto": "buen-precio",
-  "porque": "El precio más bajo en 87 días: 15% bajo su precio habitual.",
-  "link": "https://meli.la/1Vq2dyd",
-  "tiendaUrl": "https://www.mercadolibre.cl/parlante-edifier-cx7-con-bluetooth-negra/p/MLC44710080",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC44710080/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_612336-MLA99977341383_112025-O.webp",
-  "verificado": "2026-12-01T23:39:29Z",
-  "vence": "2026-12-05T23:39:29Z"
- },
- {
-  "id": "adidas-terrex-anylander-mujer-41990",
-  "nombre": "Zapatillas de trekking Adidas Terrex Anylander mujer",
-  "categoria": "Zapatillas y deporte",
-  "precio": 41990,
-  "minimo": 44990,
-  "habitual": 47990,
-  "veredicto": "buen-precio",
-  "porque": "Más baratas que en los últimos 37 días: 12% bajo su precio habitual.",
-  "link": "https://meli.la/1W9TA2K",
-  "tiendaUrl": "https://articulo.mercadolibre.cl/MLC-1563578073-zapatillas-adidas-hiking-terrex-anylander-mujer-id3464-_JM",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC-1563578073/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_690575-MLC81635056499_122024-O.webp",
-  "verificado": "2026-12-01T23:39:29Z",
-  "vence": "2026-12-05T23:39:29Z",
-  "colecciones": [
-   "Regalos para ella"
-  ]
- },
- {
   "id": "jbl-grip-49990",
   "nombre": "Parlante bluetooth JBL Grip",
   "categoria": "Tecnología",
@@ -505,23 +470,6 @@
   "colecciones": [
    "Para el calor"
   ]
- },
- {
-  "id": "zapatillas-16hrs-l102-39990",
-  "nombre": "Zapatillas urbanas 16 Hrs L102 mujer",
-  "categoria": "Zapatillas y deporte",
-  "precio": 39990,
-  "minimo": 27990,
-  "habitual": 39990,
-  "veredicto": "espera",
-  "porque": "Está en su precio habitual; hace poco estuvo a $27.990.",
-  "tiendaDice": "−11%",
-  "link": "https://meli.la/1ZMWX5B",
-  "tiendaUrl": "https://articulo.mercadolibre.cl/MLC-1566539019-zapatilla-urbana-mujer-16-hrs-l102-_JM",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC-1566539019/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_843719-MLC81808312657_012025-O.webp",
-  "verificado": "2026-12-01T23:39:29Z",
-  "vence": "2026-12-05T23:39:29Z"
  },
  {
   "id": "perfume-one-million-edp-79990",
@@ -1458,25 +1406,6 @@
   ]
  },
  {
-  "id": "ratchet-clank-ps5",
-  "nombre": "Ratchet & Clank: Rift Apart para PS5 (formato físico)",
-  "categoria": "Gamer",
-  "precio": 20302,
-  "minimo": 20302,
-  "fechaMinimo": "2026-11-26",
-  "habitual": 39711,
-  "veredicto": "compra",
-  "porque": "Igual a su mínimo de 90 días ($20.302) y la mitad de su precio habitual.",
-  "link": "https://meli.la/2GAsU6M",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_608033-MLA99553115000_122025-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-03T23:40:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ],
-  "tiendaUrl": "https://www.mercadolibre.cl/ratchet-clank-rift-apart-formato-fisico-ps5-original/p/MLC18228589"
- },
- {
   "id": "creatina-1kg",
   "nombre": "Creatina 100% monohidratada 1 kg",
   "categoria": "Zapatillas y deporte",
@@ -1493,63 +1422,6 @@
   "colecciones": [
    "Black Friday verificado"
   ]
- },
- {
-  "id": "razer-kishi-v2",
-  "nombre": "Control Razer Kishi V2 para celular",
-  "categoria": "Gamer",
-  "precio": 64590,
-  "minimo": 67990,
-  "fechaMinimo": "2026-11-26",
-  "habitual": 139990,
-  "veredicto": "compra",
-  "porque": "Menos de la mitad de su precio habitual, y el más bajo que hemos visto.",
-  "link": "https://meli.la/2jnH6CU",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_699424-MLA99953999817_112025-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-03T23:40:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ],
-  "tiendaUrl": "https://www.mercadolibre.cl/gamepad-razer-kishi-v2-para-moviles-color-negro/p/MLC47894833"
- },
- {
-  "id": "marshall-stanmore-iii",
-  "nombre": "Parlante Marshall Stanmore III con Bluetooth",
-  "categoria": "Tecnología",
-  "precio": 259990,
-  "minimo": 269990,
-  "fechaMinimo": "2026-10-05",
-  "habitual": 503990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $269.990.",
-  "link": "https://meli.la/1FpVmFz",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_969503-MLU74537900659_022024-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-03T23:40:00Z",
-  "colecciones": [
-   "Black Friday verificado"
-  ],
-  "tiendaUrl": "https://www.mercadolibre.cl/parlante-stanmore-iii-marshall/up/MLCU5428469086"
- },
- {
-  "id": "airpods-pro-3-229990",
-  "nombre": "Audífonos Apple AirPods Pro 3",
-  "categoria": "Tecnología",
-  "precio": 229990,
-  "minimo": 229990,
-  "habitual": 283277,
-  "veredicto": "compra",
-  "porque": "Igual a su mínimo de 90 días y 19% bajo su precio habitual.",
-  "link": "https://meli.la/2ZKN3Bc",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_818725-MLA95844985309_102025-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-03T23:40:00Z",
-  "pedidos": 0,
-  "colecciones": [
-   "Regalos para ella"
-  ],
-  "tiendaUrl": "https://www.mercadolibre.cl/apple-airpods-pro-3-color-blanco-con-cancelacion-de-ruido-distribuidor-autorizado/p/MLC1054106888"
  },
  {
   "id": "hervidor-acero-19990",
@@ -1649,38 +1521,6 @@
   "colecciones": [
    "Regalos para niños"
   ]
- },
- {
-  "id": "mario-party-jamboree-64990",
-  "nombre": "Juego Super Mario Party Jamboree para Switch",
-  "categoria": "Gamer",
-  "precio": 64990,
-  "minimo": 49990,
-  "habitual": 64990,
-  "veredicto": "espera",
-  "porque": "Está en su precio habitual; hace poco estuvo a $49.990.",
-  "link": "https://meli.la/1Dn47nw",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_697055-MLA99961089539_112025-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-08T23:40:00Z",
-  "pedidos": 0,
-  "tiendaUrl": "https://www.mercadolibre.cl/juego-nintendo-switch-super-mario-party-jamboree/p/MLC47224089"
- },
- {
-  "id": "tomodachi-life-62403",
-  "nombre": "Juego Tomodachi Life: Living the Dream para Switch",
-  "categoria": "Gamer",
-  "precio": 63992,
-  "minimo": 55016,
-  "habitual": 64126,
-  "veredicto": "espera",
-  "porque": "Casi sin rebaja sobre su habitual; hace poco estuvo a $55.016.",
-  "link": "https://meli.la/1QD74Qd",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_952657-MLA107903556454_032026-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-08T23:40:00Z",
-  "pedidos": 0,
-  "tiendaUrl": "https://www.mercadolibre.cl/juego-nintendo-switch-tomodachi-life-living-the-dream-fisico/up/MLCU4197437914"
  },
  {
   "id": "adidas-campus-32990",
@@ -1956,23 +1796,6 @@
   ]
  },
  {
-  "id": "dying-light-2-ps5-32990",
-  "nombre": "Dying Light 2 Stay Human para PS5 (físico)",
-  "categoria": "Gamer",
-  "precio": 32990,
-  "minimo": 39990,
-  "habitual": 39990,
-  "veredicto": "buen-precio",
-  "porque": "Más barato que su mínimo de 90 días: 18% bajo su precio habitual.",
-  "link": "https://meli.la/2SqyLdk",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_873632-MLA99509514360_112025-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-08T23:40:00Z",
-  "pedidos": 0,
-  "tiendaUrl": "https://www.mercadolibre.cl/dying-light-2-stay-human-ps5-juego-fisico-techland-edicion-estandar/p/MLC24006575",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC24006575/x"
- },
- {
   "id": "wild-hearts-ps5-29691",
   "nombre": "Juego Wild Hearts para PS5 (físico)",
   "categoria": "Gamer",
@@ -1988,22 +1811,5 @@
   "pedidos": 0,
   "tiendaUrl": "https://www.mercadolibre.cl/juego-wild-hearts-para-ps5-fisico/p/MLC32436726",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC32436726/x"
- },
- {
-  "id": "dualsense-cobalt-97990",
-  "nombre": "Control DualSense PS5 Cobalt Blue",
-  "categoria": "Gamer",
-  "precio": 97990,
-  "minimo": 59990,
-  "habitual": 73490,
-  "veredicto": "espera",
-  "porque": "Está más caro que su precio habitual de $73.490; hace poco estuvo a $59.990.",
-  "link": "https://meli.la/1PykvxC",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_934470-MLA99513531000_112025-O.webp",
-  "verificado": "2026-12-01T23:40:00Z",
-  "vence": "2026-12-08T23:40:00Z",
-  "pedidos": 0,
-  "tiendaUrl": "https://www.mercadolibre.cl/p/MLC28083897",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC28083897/x"
  }
 ]
