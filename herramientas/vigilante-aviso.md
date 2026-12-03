@@ -1,1 +1,2 @@
-- Se retiraron 11 ofertas con el link caído: edifier-cx7-244900, adidas-terrex-anylander-mujer-41990, zapatillas-16hrs-l102-39990, ratchet-clank-ps5, razer-kishi-v2, marshall-stanmore-iii, airpods-pro-3-229990, mario-party-jamboree-64990, tomodachi-life-62403, dying-light-2-ps5-32990, dualsense-cobalt-97990.
+- La pasada diaria no ha verificado ofertas desde 2026-12-01T23:40:00Z (más de 30 horas). ¿Estaba el PC apagado?
+- Se retiraron 1 ofertas con el link caído: wild-hearts-ps5-29691.
