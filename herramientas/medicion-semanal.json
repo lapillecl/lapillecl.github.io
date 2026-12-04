@@ -1,23 +1,29 @@
 {
- "desde": "2026-11-25T12:00:00Z",
- "hasta": "2026-12-02T12:00:00Z",
- "visitas": 63,
+ "desde": "2026-11-27T11:00:00Z",
+ "hasta": "2026-12-04T11:00:00Z",
+ "visitas": 85,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 35
-  },
-  {
-   "ruta": "/categoria/moda-y-accesorios.html",
-   "titulo": "Moda y accesorios en oferta real · La Pillé",
-   "evento": false,
-   "conteo": 1
+   "conteo": 42
   },
   {
    "ruta": "/guias.html",
    "titulo": "Guías de compra con descuentos reales · La Pillé",
+   "evento": false,
+   "conteo": 2
+  },
+  {
+   "ruta": "/guias/regalos-para-ninos.html",
+   "titulo": "Regalos para niños en oferta real: juguetes revisados · La Pillé",
+   "evento": false,
+   "conteo": 1
+  },
+  {
+   "ruta": "/categoria/moda-y-accesorios.html",
+   "titulo": "Moda y accesorios en oferta real · La Pillé",
    "evento": false,
    "conteo": 1
   },
@@ -28,24 +34,76 @@
    "conteo": 1
   }
  ],
- "clicsTotal": 13,
+ "clicsTotal": 23,
  "clicsPorCategoria": {
-  "moda-y-accesorios": 5,
-  "belleza": 3,
-  "zapatillas-y-deporte": 2,
-  "tecnologia": 2,
+  "zapatillas-y-deporte": 7,
+  "moda-y-accesorios": 6,
+  "belleza": 4,
+  "tecnologia": 3,
+  "juguetes-y-ninos": 1,
+  "hogar-y-cocina": 1,
   "gamer": 1
  },
  "clicsPorVeredicto": {
-  "compra": 10,
+  "compra": 20,
   "buen": 2,
   "espera": 1
  },
  "ofertasConMasClics": [
   {
+   "oferta": "secador-osoji-m5-119990",
+   "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
+   "clics": 2
+  },
+  {
    "oferta": "cartera-bubba-victoria-20990",
    "nombre": "Cartera Bubba Victoria mujer",
    "clics": 2
+  },
+  {
+   "oferta": "sandalia-nike-victori-one-23990",
+   "nombre": "Sandalias Nike Victori One mujer negras",
+   "clics": 2
+  },
+  {
+   "oferta": "barbie-sirenas-7990",
+   "nombre": "Muñecas Barbie sirenas con cabello de colores",
+   "clics": 1
+  },
+  {
+   "oferta": "vs-switch-adidas-nino-17990",
+   "nombre": "Zapatillas urbanas Adidas VS Switch niño blancas",
+   "clics": 1
+  },
+  {
+   "oferta": "cooler-coleman-1900-135990",
+   "nombre": "Cooler Coleman Colección 1900 10 L",
+   "clics": 1
+  },
+  {
+   "oferta": "marshall-acton-iii-159990",
+   "nombre": "Parlante bluetooth Marshall Acton III",
+   "clics": 1
+  },
+  {
+   "oferta": "camisas-ecko-hombre-20990",
+   "nombre": "Camisa Ecko hombre",
+   "clics": 1
+  },
+  {
+   "oferta": "adidas-dropset-4-hombre-90990",
+   "nombre": "Zapatillas de training Adidas Dropset 4 hombre",
+   "clics": 1
+  },
+  {
+   "oferta": "jogger-ecko-hombre-16990",
+   "nombre": "Pantalón de buzo jogger Ecko hombre verde",
+   "clics": 1
+  },
+  {
+   "oferta": "creatina-1kg",
+   "nombre": "Creatina 100% monohidratada 1 kg",
+   "clics": 1
   },
   {
    "oferta": "adidas-campus-32990",
@@ -65,41 +123,6 @@
   {
    "oferta": "billetera-sybilla-mujer-6990",
    "nombre": "Billetera Sybilla mujer",
-   "clics": 1
-  },
-  {
-   "oferta": "billetera-michael-kors-107990",
-   "nombre": "Billetera Michael Kors mujer",
-   "clics": 1
-  },
-  {
-   "oferta": "airpods-pro-3-229990",
-   "nombre": "Audífonos Apple AirPods Pro 3",
-   "clics": 1
-  },
-  {
-   "oferta": "set-maquillaje-petrizzio-unique-8390",
-   "nombre": "Set de maquillaje Petrizzio Be Unique",
-   "clics": 1
-  },
-  {
-   "oferta": "jbl-grip-47490",
-   "nombre": "Parlante bluetooth JBL Grip",
-   "clics": 1
-  },
-  {
-   "oferta": "secador-osoji-m5-119990",
-   "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
-   "clics": 1
-  },
-  {
-   "oferta": "cartera-elle-crossbody-14990",
-   "nombre": "Cartera crossbody Elle mujer",
-   "clics": 1
-  },
-  {
-   "oferta": "sandalia-nike-victori-one-23990",
-   "nombre": "Sandalias Nike Victori One mujer negras",
    "clics": 1
   }
  ],
@@ -122,6 +145,18 @@
   }
  ],
  "busquedasSinResultado": [
+  {
+   "termino": "kerastase",
+   "veces": 1
+  },
+  {
+   "termino": "tablet",
+   "veces": 1
+  },
+  {
+   "termino": "kindle",
+   "veces": 1
+  },
   {
    "termino": "Gta vi",
    "veces": 1
@@ -162,11 +197,15 @@
   },
   {
    "origen": "(directo)",
-   "conteo": 17
+   "conteo": 36
   },
   {
    "origen": "www.facebook.com",
    "conteo": 2
+  },
+  {
+   "origen": "Slack Chat",
+   "conteo": 1
   }
  ]
 }
