@@ -1,19 +1,10 @@
 {
- "revisado": "2026-12-03T13:32:07Z",
- "vigentes": 100,
+ "revisado": "2026-12-04T12:25:48Z",
+ "vigentes": 44,
  "linksOk": 1,
- "noVerificablesDesdeGitHub": 99,
- "retiradasPorLinkCaido": [
-  "wild-hearts-ps5-29691"
- ],
- "problemas": [
-  {
-   "id": "wild-hearts-ps5-29691",
-   "nombre": "Juego Wild Hearts para PS5 (físico)",
-   "link": "caida",
-   "foto": "ok"
-  }
- ],
+ "noVerificablesDesdeGitHub": 43,
+ "retiradasPorLinkCaido": [],
+ "problemas": [],
  "ultimaVerificacion": "2026-12-01T23:40:00Z",
  "pasadaDiariaAtrasada": true
 }
