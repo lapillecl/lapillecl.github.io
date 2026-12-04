@@ -424,27 +424,30 @@
   "nombre": "Camisa Ecko hombre",
   "precio": 20990,
   "vence": "2026-12-03T23:40:00Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-01T23:17:53Z",
   "message_id": 49,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-04T02:21:02Z"
  },
  "nike-uplift-sc-hombre-48990": {
   "nombre": "Zapatillas urbanas Nike Uplift SC hombre negras",
   "precio": 48990,
   "vence": "2026-12-03T23:40:00Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-01T23:17:57Z",
   "message_id": 50,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-04T02:21:02Z"
  },
  "adidas-dropset-4-hombre-90990": {
   "nombre": "Zapatillas de training Adidas Dropset 4 hombre",
   "precio": 90990,
   "vence": "2026-12-03T23:40:00Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-01T23:18:01Z",
   "message_id": 51,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-04T02:21:02Z"
  }
 }
