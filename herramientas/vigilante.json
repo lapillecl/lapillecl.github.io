@@ -1,17 +1,10 @@
 {
- "revisado": "2026-12-06T12:08:20Z",
+ "revisado": "2026-12-07T12:25:58Z",
  "vigentes": 28,
  "linksOk": 0,
- "noVerificablesDesdeGitHub": 27,
+ "noVerificablesDesdeGitHub": 28,
  "retiradasPorLinkCaido": [],
- "problemas": [
-  {
-   "id": "rowenta-xclean-299990",
-   "nombre": "Aspiradora y trapeadora Rowenta X-Clean",
-   "link": "revisar (respuesta sin conexión)",
-   "foto": "ok"
-  }
- ],
+ "problemas": [],
  "ultimaVerificacion": "2026-12-01T23:40:00Z",
  "pasadaDiariaAtrasada": true
 }
