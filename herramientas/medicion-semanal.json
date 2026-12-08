@@ -1,13 +1,13 @@
 {
- "desde": "2026-11-29T11:00:00Z",
- "hasta": "2026-12-06T11:00:00Z",
- "visitas": 91,
+ "desde": "2026-12-01T11:00:00Z",
+ "hasta": "2026-12-08T11:00:00Z",
+ "visitas": 47,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 43
+   "conteo": 20
   },
   {
    "ruta": "/guias.html",
@@ -26,45 +26,21 @@
    "titulo": "Moda y accesorios en oferta real · La Pillé",
    "evento": false,
    "conteo": 1
-  },
-  {
-   "ruta": "/como-saber-si-un-descuento-es-real.html",
-   "titulo": "Cómo saber si un descuento es real (y no caer en el precio inflado) · La Pillé",
-   "evento": false,
-   "conteo": 1
   }
  ],
- "clicsTotal": 23,
+ "clicsTotal": 10,
  "clicsPorCategoria": {
-  "zapatillas-y-deporte": 7,
-  "moda-y-accesorios": 6,
-  "belleza": 4,
-  "tecnologia": 3,
+  "zapatillas-y-deporte": 5,
   "juguetes-y-ninos": 1,
   "hogar-y-cocina": 1,
-  "gamer": 1
+  "tecnologia": 1,
+  "moda-y-accesorios": 1,
+  "belleza": 1
  },
  "clicsPorVeredicto": {
-  "compra": 20,
-  "buen": 2,
-  "espera": 1
+  "compra": 10
  },
  "ofertasConMasClics": [
-  {
-   "oferta": "secador-osoji-m5-119990",
-   "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
-   "clics": 2
-  },
-  {
-   "oferta": "cartera-bubba-victoria-20990",
-   "nombre": "Cartera Bubba Victoria mujer",
-   "clics": 2
-  },
-  {
-   "oferta": "sandalia-nike-victori-one-23990",
-   "nombre": "Sandalias Nike Victori One mujer negras",
-   "clics": 2
-  },
   {
    "oferta": "barbie-sirenas-7990",
    "nombre": "Muñecas Barbie sirenas con cabello de colores",
@@ -106,41 +82,19 @@
    "clics": 1
   },
   {
-   "oferta": "adidas-campus-32990",
-   "nombre": "Zapatillas Adidas Campus unisex",
+   "oferta": "secador-osoji-m5-119990",
+   "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
    "clics": 1
   },
   {
-   "oferta": "perfume-versace-dylan-blue-55990",
-   "nombre": "Perfume hombre Versace Dylan Blue EDT 100 ml",
-   "clics": 1
-  },
-  {
-   "oferta": "dualsense-cobalt-97990",
-   "nombre": "Control DualSense PS5 Cobalt Blue",
-   "clics": 1
-  },
-  {
-   "oferta": "billetera-sybilla-mujer-6990",
-   "nombre": "Billetera Sybilla mujer",
+   "oferta": "sandalia-nike-victori-one-23990",
+   "nombre": "Sandalias Nike Victori One mujer negras",
    "clics": 1
   }
  ],
  "busquedas": [
   {
    "termino": "Cafetera",
-   "veces": 1
-  },
-  {
-   "termino": "Marshal",
-   "veces": 1
-  },
-  {
-   "termino": "Jbl",
-   "veces": 1
-  },
-  {
-   "termino": "Zapa",
    "veces": 1
   }
  ],
@@ -192,36 +146,16 @@
   {
    "termino": "Pasajrs ",
    "veces": 1
-  },
-  {
-   "termino": "huawei",
-   "veces": 1
-  },
-  {
-   "termino": "Parlante Bluetooth JBL Grip bt Negro",
-   "veces": 1
-  },
-  {
-   "termino": "Zapatilla impermeable",
-   "veces": 1
-  },
-  {
-   "termino": "Zapatilla im",
-   "veces": 1
   }
  ],
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 42
+   "conteo": 30
   },
   {
    "origen": "l.instagram.com",
-   "conteo": 41
-  },
-  {
-   "origen": "www.facebook.com",
-   "conteo": 2
+   "conteo": 12
   },
   {
    "origen": "Slack Chat",
