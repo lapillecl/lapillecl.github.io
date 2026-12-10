@@ -375,7 +375,16 @@ def main():
 def revisar_todo(ofertas, sha, cfg, prueba):
 
     quedan, salen, bajaron, extendidas, errores = [], [], [], [], []
+    muestra = None
+    if "--muestra" in sys.argv:
+        try:
+            muestra = int(sys.argv[sys.argv.index("--muestra") + 1])
+        except Exception:
+            muestra = 10
     for i, o in enumerate(ofertas, 1):
+        if muestra and i > muestra:
+            quedan.append(o)
+            continue
         vence = fecha(o.get("vence", ""))
         if vence and vence < AHORA - timedelta(days=MAX_VENCIDA_DIAS):
             salen.append((o, "vencida hace más de 10 días"))
