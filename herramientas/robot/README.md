@@ -17,7 +17,7 @@ Programa que corre en el computador de Lucas y hace sin Claude (cero tokens) el 
 2. Token de GitHub: github.com → foto → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
    - Resource owner: **lapillecl**. Repository access: **Only select repositories** → `lapillecl.github.io`.
    - Permissions → Repository permissions → **Contents: Read and write**. Expiración: 1 año.
-3. `notepad robot.env` y escribir (con tus valores; este archivo nunca se sube a ningún lado):
+3. `py robot.py --configurar` y pegar los dos tokens cuando los pida (no se ven al pegarlos; se guardan en robot.env, que nunca se sube a ningún lado).
    ```
    GITHUB_TOKEN=github_pat_...
    TELEGRAM_BOT_TOKEN=123456:ABC...

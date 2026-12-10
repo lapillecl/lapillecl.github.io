@@ -19,6 +19,7 @@ Qué hace:
   5. Sube ofertas.json a GitHub (eso dispara Telegram, portada, guías, etc.) y manda un resumen a Telegram.
 
 Uso:
+  py robot.py --configurar pide los tokens (los pegas cuando los pida) y los guarda en robot.env
   py robot.py --prueba     revisa y muestra el resultado, sin subir nada
   py robot.py              revisa, sube y avisa
 
@@ -60,6 +61,33 @@ def leer_env():
     for k in ("GITHUB_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
         cfg.setdefault(k, os.environ.get(k, ""))
     return cfg
+
+
+def configurar():
+    import getpass
+    ruta = os.path.join(CARPETA, "robot.env")
+    actual = leer_env()
+    print("Configuración del robot de La Pillé. Pega cada token y presiona Enter.")
+    print("(No se ve lo que pegas: es normal. Enter vacío = dejar el que ya está.)\n")
+    nuevos = {}
+    for clave, ayuda in (("GITHUB_TOKEN", "Token de GitHub (empieza con github_pat_)"),
+                         ("TELEGRAM_BOT_TOKEN", "Token del bot de Telegram (de @BotFather)")):
+        v = getpass.getpass(f"{ayuda}: ").strip()
+        nuevos[clave] = v or actual.get(clave, "")
+    if actual.get("TELEGRAM_CHAT_ID"):
+        nuevos["TELEGRAM_CHAT_ID"] = actual["TELEGRAM_CHAT_ID"]
+    with open(ruta, "w", encoding="utf-8") as f:
+        for k, v in nuevos.items():
+            if v:
+                f.write(f"{k}={v}\n")
+    print("\nGuardado en robot.env. Probando...")
+    cfg = leer_env()
+    try:
+        gh_bajar(cfg.get("GITHUB_TOKEN", ""), exigir=True)
+        print("  GitHub: OK")
+    except SystemExit as e:
+        print("  GitHub: FALLA ->", e)
+    print("  Telegram:", "OK (chat encontrado)" if tg_chat(cfg) else "falta escribirle /start al bot o revisar el token")
 
 
 def pedir(url, cabeceras=None, datos=None, metodo=None, tiempo=25):
@@ -154,7 +182,9 @@ def revisar_mercadolibre(url):
 
 
 # ---------- GitHub ----------
-def gh_bajar(token):
+def gh_bajar(token, exigir=False):
+    if exigir and not token:
+        raise SystemExit("falta el token")
     cab = {"Accept": "application/vnd.github+json"}
     if token:
         cab["Authorization"] = f"Bearer {token}"
@@ -219,6 +249,9 @@ def fecha(s):
 
 
 def main():
+    if "--configurar" in sys.argv:
+        configurar()
+        return
     prueba = "--prueba" in sys.argv
     cfg = leer_env()
     if not cfg.get("GITHUB_TOKEN") and not prueba:
