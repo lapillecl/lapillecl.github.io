@@ -112,6 +112,57 @@ def num(s):
     return int(d) if d else None
 
 
+# ---------- navegador real (Edge vía Playwright) ----------
+# Falabella bloquea (403) las consultas que no vienen de un navegador. Si Playwright está instalado,
+# el robot abre Microsoft Edge (viene con Windows) en segundo plano y consulta desde la página de la tienda,
+# igual que una persona. Sin Playwright usa consultas simples (pueden ser bloqueadas).
+class Navegador:
+    def __init__(self):
+        self.ctx = None
+        self.paginas = {}
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            print("Aviso: Playwright no está instalado; uso consultas simples (Falabella puede bloquearlas).")
+            print("        Instálalo con 0-instalar.bat\n")
+            return
+        visible = os.environ.get("ROBOT_VISIBLE") == "1" or leer_env().get("ROBOT_VISIBLE") == "1"
+        self.pw = sync_playwright().start()
+        self.ctx = self.pw.chromium.launch_persistent_context(
+            os.path.join(CARPETA, "perfil-navegador"), channel="msedge", headless=not visible,
+            args=["--disable-blink-features=AutomationControlled"], locale="es-CL",
+            viewport={"width": 1280, "height": 900})
+
+    def pedir(self, origen, ruta):
+        if not self.ctx:
+            return pedir(origen + ruta)
+        pg = self.paginas.get(origen)
+        if pg is None:
+            pg = self.ctx.new_page()
+            pg.goto(origen, wait_until="domcontentloaded", timeout=60000)
+            pg.wait_for_timeout(2500)
+            self.paginas[origen] = pg
+        try:
+            st, url, txt = pg.evaluate("""async (u) => {
+                const r = await fetch(u, {credentials: 'include'});
+                return [r.status, r.url, await r.text()];
+            }""", ruta)
+            return st, url, txt
+        except Exception as e:
+            return 0, origen + ruta, str(e)
+
+    def cerrar(self):
+        if self.ctx:
+            try:
+                self.ctx.close()
+                self.pw.stop()
+            except Exception:
+                pass
+
+
+NAV = None
+
+
 # ---------- tiendas ----------
 def sku_falabella(o):
     for campo in ("tiendaUrl", "knasta", "foto"):
@@ -128,7 +179,7 @@ def sku_falabella(o):
 
 
 def revisar_falabella(sku):
-    st, url, html = pedir("https://www.falabella.com/falabella-cl/search?Ntt=" + urllib.parse.quote(sku))
+    st, url, html = NAV.pedir("https://www.falabella.com", "/falabella-cl/search?Ntt=" + urllib.parse.quote(sku))
     if st != 200:
         return {"estado": "error", "motivo": f"Falabella respondió {st}"}
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
@@ -137,7 +188,9 @@ def revisar_falabella(sku):
     pp = json.loads(m.group(1)).get("props", {}).get("pageProps", {})
     pd = pp.get("productData")
     if not pd:
-        return {"estado": "sacar", "motivo": "ya no existe en la tienda"}
+        if "/search" in (url or "") or "searchItemList" in html or "noResult" in html:
+            return {"estado": "sacar", "motivo": "ya no existe en la tienda"}
+        return {"estado": "error", "motivo": "Falabella devolvió una página sin datos del producto"}
     vs = pd.get("variants") or []
     if not vs:
         return {"estado": "error", "motivo": "producto sin variantes"}
@@ -164,7 +217,8 @@ def revisar_falabella(sku):
 
 
 def revisar_mercadolibre(url):
-    st, final, html = pedir(url)
+    ruta = re.sub(r"^https?://[^/]+", "", url)
+    st, final, html = NAV.pedir("https://www.mercadolibre.cl", ruta)
     if st == 404:
         return {"estado": "sacar", "motivo": "ya no existe"}
     if st != 200:
@@ -263,6 +317,15 @@ def main():
         raise SystemExit("Falta GITHUB_TOKEN en robot.env (ver instrucciones al inicio de este archivo).")
     ofertas, sha = gh_bajar(cfg["GITHUB_TOKEN"])
     print(f"{len(ofertas)} ofertas en el archivo. Revisando en las tiendas...\n")
+    global NAV
+    NAV = Navegador()
+    try:
+        revisar_todo(ofertas, sha, cfg, prueba)
+    finally:
+        NAV.cerrar()
+
+
+def revisar_todo(ofertas, sha, cfg, prueba):
 
     quedan, salen, bajaron, extendidas, errores = [], [], [], [], []
     for i, o in enumerate(ofertas, 1):
