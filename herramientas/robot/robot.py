@@ -22,6 +22,7 @@ Uso:
   py robot.py --configurar pide los tokens (los pegas cuando los pida) y los guarda en robot.env
   py robot.py --prueba     revisa y muestra el resultado, sin subir nada
   py robot.py              revisa, sube y avisa
+  py robot.py --forzar     igual, pero sin el freno de "sacar más de la mitad" (solo si Claude lo revisó)
 
 Configuración: archivo robot.env en la misma carpeta (nunca se sube a GitHub):
   GITHUB_TOKEN=...          token "fine-grained" con permiso Contents: Read and write SOLO en lapillecl/lapillecl.github.io
@@ -347,6 +348,11 @@ def tg_chat(cfg):
         return None
     st, _, txt = pedir(f"https://api.telegram.org/bot{tok}/getUpdates")
     if st != 200:
+        try:
+            desc = json.loads(txt).get("description", "")
+        except Exception:
+            desc = txt[:120]
+        print(f"(Telegram respondió {st}: {desc})")
         return None
     for u in reversed(json.loads(txt).get("result", [])):
         chat = (u.get("message") or {}).get("chat") or {}
@@ -475,7 +481,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     freno = None
     if consultadas and len(errores) / consultadas > 0.30:
         freno = f"más del 30% de las consultas fallaron ({len(errores)} de {consultadas}): puede que una tienda haya cambiado su página o esté bloqueando."
-    elif revisadas and len(salen) / revisadas > 0.5 and len(salen) > 10:
+    elif revisadas and len(salen) / revisadas > 0.5 and len(salen) > 10 and "--forzar" not in sys.argv:
         freno = f"iba a sacar {len(salen)} de {revisadas} (más de la mitad)."
     if freno:
         resumen.insert(1, f"⛔ FRENO DE SEGURIDAD: {freno} No subí nada. Revisar con Claude.")
