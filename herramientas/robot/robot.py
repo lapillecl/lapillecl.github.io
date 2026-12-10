@@ -187,6 +187,26 @@ class Navegador:
         except Exception as e:
             return 0, origen + ruta, str(e)
 
+    def navegar(self, url):
+        """Abre la URL como una persona (carga la página completa) y devuelve su __NEXT_DATA__."""
+        if not self.ctx:
+            return pedir(url)
+        pg = self.paginas.get("_nav")
+        if pg is None:
+            pg = self.ctx.new_page()
+            self.paginas["_nav"] = pg
+        try:
+            resp = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+            st = resp.status if resp else 0
+            if st == 403:
+                pg.wait_for_timeout(5000)
+                resp = pg.reload(wait_until="domcontentloaded", timeout=60000)
+                st = resp.status if resp else 0
+            datos = pg.evaluate("() => { const e = document.getElementById('__NEXT_DATA__'); return e ? e.textContent : ''; }")
+            return st, pg.url, f'<script id="__NEXT_DATA__">{datos}</script>' if datos else pg.content()
+        except Exception as e:
+            return 0, url, str(e)
+
     def cerrar(self):
         if self.ctx:
             try:
@@ -224,7 +244,7 @@ def revisar_falabella(sku, url_tienda=None):
 
 
 def _revisar_falabella(sku, ruta=None):
-    st, url, html = NAV.pedir("https://www.falabella.com", ruta or "/falabella-cl/search?Ntt=" + urllib.parse.quote(sku))
+    st, url, html = NAV.navegar("https://www.falabella.com" + (ruta or "/falabella-cl/search?Ntt=" + urllib.parse.quote(sku)))
     if st != 200:
         return {"estado": "error", "motivo": f"Falabella respondió {st}"}
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
