@@ -91,8 +91,9 @@ def configurar():
                          ("TELEGRAM_BOT_TOKEN", "Token del bot de Telegram (de @BotFather)")):
         v = getpass.getpass(f"{ayuda}: ").strip()
         nuevos[clave] = v or actual.get(clave, "")
-    if actual.get("TELEGRAM_CHAT_ID"):
-        nuevos["TELEGRAM_CHAT_ID"] = actual["TELEGRAM_CHAT_ID"]
+    for k, v in actual.items():  # conservar el resto de la configuración
+        if k not in nuevos and v:
+            nuevos[k] = v
     with open(ruta, "w", encoding="utf-8") as f:
         for k, v in nuevos.items():
             if v:
@@ -143,7 +144,8 @@ class Navegador:
             print("Aviso: Playwright no está instalado; uso consultas simples (Falabella puede bloquearlas).")
             print("        Instálalo con 0-instalar.bat\n")
             return
-        visible = os.environ.get("ROBOT_VISIBLE") == "1" or leer_env().get("ROBOT_VISIBLE") == "1"
+        # Visible por defecto: Falabella bloquea (403) el navegador invisible. ROBOT_VISIBLE=0 lo oculta.
+        visible = (os.environ.get("ROBOT_VISIBLE") or leer_env().get("ROBOT_VISIBLE") or "1") != "0"
         self.pw = sync_playwright().start()
         for canal in ("msedge", "chrome", None):
             try:
