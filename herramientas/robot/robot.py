@@ -189,6 +189,11 @@ def gh_bajar(token, exigir=False):
     if token:
         cab["Authorization"] = f"Bearer {token}"
     st, _, txt = pedir(f"https://api.github.com/repos/{REPO}/contents/{ARCHIVO}", cab)
+    if st == 401 and token and not exigir:
+        print("Aviso: el token de GitHub de robot.env no funciona (401). Sigo sin token solo para leer;"
+              " para subir cambios hay que corregirlo con: py robot.py --configurar\n")
+        st, _, txt = pedir(f"https://api.github.com/repos/{REPO}/contents/{ARCHIVO}",
+                           {"Accept": "application/vnd.github+json"})
     if st != 200:
         raise SystemExit(f"No pude bajar {ARCHIVO} de GitHub (respuesta {st}). ¿Token correcto?")
     d = json.loads(txt)
