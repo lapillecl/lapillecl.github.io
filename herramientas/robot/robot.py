@@ -128,10 +128,18 @@ class Navegador:
             return
         visible = os.environ.get("ROBOT_VISIBLE") == "1" or leer_env().get("ROBOT_VISIBLE") == "1"
         self.pw = sync_playwright().start()
-        self.ctx = self.pw.chromium.launch_persistent_context(
-            os.path.join(CARPETA, "perfil-navegador"), channel="msedge", headless=not visible,
-            args=["--disable-blink-features=AutomationControlled"], locale="es-CL",
-            viewport={"width": 1280, "height": 900})
+        for canal in ("msedge", "chrome", None):
+            try:
+                self.ctx = self.pw.chromium.launch_persistent_context(
+                    os.path.join(CARPETA, "perfil-navegador"), channel=canal, headless=not visible,
+                    args=["--disable-blink-features=AutomationControlled"], locale="es-CL",
+                    viewport={"width": 1280, "height": 900})
+                print(f"Navegador: {canal or 'chromium de Playwright'}{' (visible)' if visible else ''}\n")
+                break
+            except Exception:
+                continue
+        if not self.ctx:
+            print("Aviso: no pude abrir un navegador; uso consultas simples.\n")
 
     def pedir(self, origen, ruta):
         if not self.ctx:
