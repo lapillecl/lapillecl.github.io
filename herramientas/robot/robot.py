@@ -265,8 +265,8 @@ def _revisar_falabella(sku, ruta=None):
     comprables = sum(1 for x in vs if x.get("isPurchaseable"))
     precios = []
     for p in v.get("prices") or []:
-        if p.get("crossed"):
-            continue
+        if p.get("crossed") or "cmr" in str(p.get("type", "")).lower():
+            continue  # precio tachado o precio solo con tarjeta CMR: no es el que paga cualquiera
         val = p.get("price")
         val = val[0] if isinstance(val, list) and val else val
         n = num(val)
