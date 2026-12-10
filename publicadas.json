@@ -453,7 +453,7 @@
  "mancuernas-sportime-30kg-32990": {
   "nombre": "Set de mancuernas Sportime 30 kg con unión",
   "precio": 32990,
-  "vence": "2026-12-12T01:31:08Z",
+  "vence": "2026-12-12T23:00:05Z",
   "estado": "activa",
   "publicada": "2026-12-10T01:37:23Z",
   "message_id": 52,
@@ -463,15 +463,16 @@
   "nombre": "Oso de peluche Opaline",
   "precio": 7490,
   "vence": "2026-12-12T01:31:08Z",
-  "estado": "activa",
+  "estado": "retirada",
   "publicada": "2026-12-10T01:37:28Z",
   "message_id": 53,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-10T23:03:27Z"
  },
  "casa-gaby-sonidos-125990": {
   "nombre": "Casa de muñecas de Gaby con sonidos",
   "precio": 125990,
-  "vence": "2026-12-12T01:31:08Z",
+  "vence": "2026-12-12T23:00:05Z",
   "estado": "activa",
   "publicada": "2026-12-10T01:37:32Z",
   "message_id": 54,
