@@ -36,6 +36,23 @@ try:
 except Exception:
     pass
 
+
+class _Doble:
+    """Escribe la salida en pantalla y en robot-ultimo.log (para revisar después)."""
+    def __init__(self, a, b):
+        self.a, self.b = a, b
+    def write(self, t):
+        self.a.write(t); self.b.write(t)
+    def flush(self):
+        self.a.flush(); self.b.flush()
+
+
+try:
+    sys.stdout = _Doble(sys.stdout, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "robot-ultimo.log"),
+                                         "w", encoding="utf-8"))
+except Exception:
+    pass
+
 REPO = "lapillecl/lapillecl.github.io"
 ARCHIVO = "ofertas.json"
 CARPETA = os.path.dirname(os.path.abspath(__file__))
@@ -148,13 +165,24 @@ class Navegador:
         if pg is None:
             pg = self.ctx.new_page()
             pg.goto(origen, wait_until="domcontentloaded", timeout=60000)
-            pg.wait_for_timeout(2500)
+            pg.wait_for_timeout(6000)
+            try:
+                pg.mouse.wheel(0, 1500); pg.wait_for_timeout(2000)
+            except Exception:
+                pass
             self.paginas[origen] = pg
         try:
             st, url, txt = pg.evaluate("""async (u) => {
                 const r = await fetch(u, {credentials: 'include'});
                 return [r.status, r.url, await r.text()];
             }""", ruta)
+            if st == 403:  # la tienda pidió "calentar" la sesión: recargar y reintentar una vez
+                pg.reload(wait_until="domcontentloaded", timeout=60000)
+                pg.wait_for_timeout(8000)
+                st, url, txt = pg.evaluate("""async (u) => {
+                    const r = await fetch(u, {credentials: 'include'});
+                    return [r.status, r.url, await r.text()];
+                }""", ruta)
             return st, url, txt
         except Exception as e:
             return 0, origen + ruta, str(e)
@@ -186,8 +214,17 @@ def sku_falabella(o):
     return None
 
 
-def revisar_falabella(sku):
-    st, url, html = NAV.pedir("https://www.falabella.com", "/falabella-cl/search?Ntt=" + urllib.parse.quote(sku))
+def revisar_falabella(sku, url_tienda=None):
+    r = _revisar_falabella(sku)
+    if r.get("motivo") == "ya no existe en la tienda" and url_tienda and "/product/" in url_tienda:
+        r2 = _revisar_falabella(sku, re.sub(r"^https?://[^/]+", "", url_tienda))
+        if r2["estado"] != "sacar" or r2.get("motivo") != "ya no existe en la tienda":
+            return r2 if r2["estado"] != "error" else {"estado": "error", "motivo": "no se pudo confirmar si existe"}
+    return r
+
+
+def _revisar_falabella(sku, ruta=None):
+    st, url, html = NAV.pedir("https://www.falabella.com", ruta or "/falabella-cl/search?Ntt=" + urllib.parse.quote(sku))
     if st != 200:
         return {"estado": "error", "motivo": f"Falabella respondió {st}"}
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
@@ -196,7 +233,9 @@ def revisar_falabella(sku):
     pp = json.loads(m.group(1)).get("props", {}).get("pageProps", {})
     pd = pp.get("productData")
     if not pd:
-        if "/search" in (url or "") or "searchItemList" in html or "noResult" in html:
+        if ruta and st == 404:
+            return {"estado": "sacar", "motivo": "ya no existe en la tienda"}
+        if not ruta and ("/search" in (url or "") or "searchItemList" in html or "noResult" in html):
             return {"estado": "sacar", "motivo": "ya no existe en la tienda"}
         return {"estado": "error", "motivo": "Falabella devolvió una página sin datos del producto"}
     vs = pd.get("variants") or []
@@ -354,7 +393,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                 errores.append((o, "no encontré el SKU de Falabella"))
                 quedan.append(o)
                 continue
-            r = revisar_falabella(sku)
+            r = revisar_falabella(sku, o.get("tiendaUrl"))
         time.sleep(PAUSA)
         nombre = o.get("nombre", o["id"])[:50]
         if r["estado"] == "error":
