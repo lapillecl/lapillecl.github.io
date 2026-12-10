@@ -91,6 +91,11 @@ def configurar():
     for clave, ayuda in (("GITHUB_TOKEN", "Token de GitHub (empieza con github_pat_)"),
                          ("TELEGRAM_BOT_TOKEN", "Token del bot de Telegram (de @BotFather)")):
         v = getpass.getpass(f"{ayuda}: ").strip()
+        valido = (v.startswith(("github_pat_", "ghp_")) if clave == "GITHUB_TOKEN"
+                  else bool(re.fullmatch(r"\d{6,}:[\w-]{30,}", v)))
+        if v and not valido:
+            print(f"  ⚠ Eso no parece un {ayuda.split(' (')[0].lower()}: lo ignoro y dejo el anterior.")
+            v = ""
         nuevos[clave] = v or actual.get(clave, "")
     for k, v in actual.items():  # conservar el resto de la configuración
         if k not in nuevos and v:
