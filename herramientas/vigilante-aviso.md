@@ -1,1 +1,1 @@
-- Quedan solo 17 ofertas vigentes (meta: 120).
+- Quedan solo 14 ofertas vigentes (meta: 120).
