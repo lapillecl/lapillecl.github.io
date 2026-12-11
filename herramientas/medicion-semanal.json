@@ -1,103 +1,20 @@
 {
- "desde": "2026-12-01T11:00:00Z",
- "hasta": "2026-12-08T11:00:00Z",
- "visitas": 47,
+ "desde": "2026-12-04T11:00:00Z",
+ "hasta": "2026-12-11T11:00:00Z",
+ "visitas": 10,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 20
-  },
-  {
-   "ruta": "/guias.html",
-   "titulo": "Guías de compra con descuentos reales · La Pillé",
-   "evento": false,
-   "conteo": 2
-  },
-  {
-   "ruta": "/guias/regalos-para-ninos.html",
-   "titulo": "Regalos para niños en oferta real: juguetes revisados · La Pillé",
-   "evento": false,
-   "conteo": 1
-  },
-  {
-   "ruta": "/categoria/moda-y-accesorios.html",
-   "titulo": "Moda y accesorios en oferta real · La Pillé",
-   "evento": false,
-   "conteo": 1
+   "conteo": 5
   }
  ],
- "clicsTotal": 10,
- "clicsPorCategoria": {
-  "zapatillas-y-deporte": 5,
-  "juguetes-y-ninos": 1,
-  "hogar-y-cocina": 1,
-  "tecnologia": 1,
-  "moda-y-accesorios": 1,
-  "belleza": 1
- },
- "clicsPorVeredicto": {
-  "compra": 10
- },
- "ofertasConMasClics": [
-  {
-   "oferta": "barbie-sirenas-7990",
-   "nombre": "Muñecas Barbie sirenas con cabello de colores",
-   "clics": 1
-  },
-  {
-   "oferta": "vs-switch-adidas-nino-17990",
-   "nombre": "Zapatillas urbanas Adidas VS Switch niño blancas",
-   "clics": 1
-  },
-  {
-   "oferta": "cooler-coleman-1900-135990",
-   "nombre": "Cooler Coleman Colección 1900 10 L",
-   "clics": 1
-  },
-  {
-   "oferta": "marshall-acton-iii-159990",
-   "nombre": "Parlante bluetooth Marshall Acton III",
-   "clics": 1
-  },
-  {
-   "oferta": "camisas-ecko-hombre-20990",
-   "nombre": "Camisa Ecko hombre",
-   "clics": 1
-  },
-  {
-   "oferta": "adidas-dropset-4-hombre-90990",
-   "nombre": "Zapatillas de training Adidas Dropset 4 hombre",
-   "clics": 1
-  },
-  {
-   "oferta": "jogger-ecko-hombre-16990",
-   "nombre": "Pantalón de buzo jogger Ecko hombre verde",
-   "clics": 1
-  },
-  {
-   "oferta": "creatina-1kg",
-   "nombre": "Creatina 100% monohidratada 1 kg",
-   "clics": 1
-  },
-  {
-   "oferta": "secador-osoji-m5-119990",
-   "nombre": "Secador de pelo Multistyler Osoji 5 en 1",
-   "clics": 1
-  },
-  {
-   "oferta": "sandalia-nike-victori-one-23990",
-   "nombre": "Sandalias Nike Victori One mujer negras",
-   "clics": 1
-  }
- ],
- "busquedas": [
-  {
-   "termino": "Cafetera",
-   "veces": 1
-  }
- ],
+ "clicsTotal": 0,
+ "clicsPorCategoria": {},
+ "clicsPorVeredicto": {},
+ "ofertasConMasClics": [],
+ "busquedas": [],
  "busquedasSinResultado": [
   {
    "termino": "Xiaomi watch s5",
@@ -118,48 +35,12 @@
   {
    "termino": "Xia",
    "veces": 1
-  },
-  {
-   "termino": "kerastase",
-   "veces": 1
-  },
-  {
-   "termino": "tablet",
-   "veces": 1
-  },
-  {
-   "termino": "kindle",
-   "veces": 1
-  },
-  {
-   "termino": "Gta vi",
-   "veces": 1
-  },
-  {
-   "termino": "Gtavi",
-   "veces": 1
-  },
-  {
-   "termino": "Cafetera thomas",
-   "veces": 1
-  },
-  {
-   "termino": "Pasajrs ",
-   "veces": 1
   }
  ],
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 30
-  },
-  {
-   "origen": "l.instagram.com",
-   "conteo": 12
-  },
-  {
-   "origen": "Slack Chat",
-   "conteo": 1
+   "conteo": 10
   }
  ]
 }
