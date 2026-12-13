@@ -104,11 +104,17 @@ def api(metodo, datos):
         return {"ok": True, "result": {"message_id": 0}}
     url = f"https://api.telegram.org/bot{TOKEN}/{metodo}"
     req = urllib.request.Request(url, data=json.dumps(datos).encode(), headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        return {"ok": False, "error": e.read().decode()[:300]}
+    for intento in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return {"ok": False, "error": e.read().decode()[:300]}
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            # corte de red pasajero (p. ej. "Connection reset by peer"): esperar y reintentar
+            print(f"  Red: {e}; reintento {intento + 1}/3")
+            time.sleep(5 * (intento + 1))
+    return {"ok": False, "error": "sin conexión con Telegram tras 4 intentos"}
 
 
 def publicar(o):
