@@ -1078,11 +1078,11 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                 links = creators_links([e[0] for e in fal]) if fal else {}
                 nuevas = [armar_oferta(sku, cat, nom, r, links[sku]) for sku, cat, nom, r in fal if sku in links]
                 if len(nuevas) < len(fal):
-                    resumen.append(f"\n⚠ {len(fal) - len(nuevas)} nuevas sin link de Creators F (¿sesión cerrada?): no se publicaron.")
+                    resumen.insert(1, f"🔑 SESIÓN DE CREATORS F CERRADA: {len(fal) - len(nuevas)} nuevas de Falabella no se publicaron. Doble clic en 5-iniciar-sesion-creators.bat, inicia sesión y cierra la ventana.")
                 lm = meli_links([e[3]["url"] for e in mel]) if mel else {}
                 nm = [armar_oferta(sku, cat, nom, r, lm[r["url"]]) for sku, cat, nom, r in mel if r["url"] in lm]
                 if len(nm) < len(mel):
-                    resumen.append(f"\n⚠ {len(mel) - len(nm)} nuevas de Mercado Libre sin link de afiliado (¿sesión cerrada?): no se publicaron.")
+                    resumen.insert(1, f"🔑 SESIÓN DE MERCADO LIBRE CERRADA: {len(mel) - len(nm)} nuevas de Meli no se publicaron. Doble clic en 7-iniciar-sesion-meli.bat, inicia sesión y cierra la ventana.")
                 nuevas += nm
             elif elegidas:
                 lm = meli_links([e[3]["url"] for e in mel[:3]]) if mel else {}  # en prueba: probar la barra de afiliados con 3
