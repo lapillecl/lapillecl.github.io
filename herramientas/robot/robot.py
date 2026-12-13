@@ -536,7 +536,9 @@ def buscar_nuevas(quedan):
     print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
     cand, vistos = [], set()
     for q, cat in qs:
-        d = knasta_json("/results?q=" + urllib.parse.quote(q) + "&partners=falabella%2Cmercadolibre")
+      # dos pasadas por búsqueda: mezcla de ambas tiendas y solo Mercado Libre (si no, Falabella tapa a Meli en Knasta)
+      for socios in ("falabella%2Cmercadolibre", "mercadolibre"):
+        d = knasta_json("/results?q=" + urllib.parse.quote(q) + "&partners=" + socios)
         time.sleep(1.0)
         for it in (d or {}).get("products") or []:
             pid = str(it.get("product_id"))
@@ -552,7 +554,10 @@ def buscar_nuevas(quedan):
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
     print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {150 if reponer else 90}...")
     finalistas = []
-    for it in cand[:150 if reponer else 90]:
+    tope = 150 if reponer else 90
+    meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.4)]  # Meli se lleva hasta 40% del análisis
+    cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
+    for it in cand:
         r = analizar_knasta(it)
         time.sleep(1.2)
         if not r or r["veredicto"] == "descartar":
