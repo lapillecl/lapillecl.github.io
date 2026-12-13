@@ -599,9 +599,9 @@ def buscar_nuevas(quedan):
             vistos.add(pid)
             cand.append(dict(it, _q=q, _cat=cat))
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
-    print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {150 if reponer else 90}...")
+    print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {300 if reponer else 120}...")
     finalistas = []
-    tope = 150 if reponer else 90
+    tope = 300 if reponer else 120
     meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.4)]  # Meli se lleva hasta 40% del análisis
     cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
     for it in cand:
