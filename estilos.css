@@ -26,7 +26,7 @@ img{max-width:100%;display:block}
 
 /* Encabezado */
 .top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
-.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-top:14px;padding-bottom:14px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo{width:40px;height:40px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
 .logo i{width:24px;height:8px;border-radius:4px;background:var(--mint);position:relative;display:block}
@@ -36,13 +36,13 @@ img{max-width:100%;display:block}
 .brand-sm{font-size:20px}
 .brand-tag{font-size:13px;color:var(--muted)}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav a{padding:10px 12px;border-radius:10px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.nav a{padding:10px 10px;border-radius:10px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
 .nav a:hover{background:var(--soft);color:var(--ink)}
 .nav a.on{background:#EAF6EF;color:#0B5A2E;font-weight:700}
 .btn-lista{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-radius:12px;border:1px solid #F4B6C8;background:#FFF2F6;color:#B0144A;font-weight:700;text-decoration:none;white-space:nowrap}
 .btn-lista:hover{color:#8A0F3B;background:#FFE8EF}
 .btn-lista b{background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;font-size:13px}
-.search{flex:1 1 220px;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:1px solid var(--line-2);border-radius:12px;color:var(--muted)}
+.search{flex:1 1 160px;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:1px solid var(--line-2);border-radius:12px;color:var(--muted)}
 .search input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
 .search:focus-within{border-color:var(--ink)}
 
@@ -240,6 +240,7 @@ details a{color:var(--muted)}
 
 /* Barra inferior (celular) */
 .tabbar{display:none}
+@media (max-width:1100px){.btn-canal span{display:none}.btn-canal::after{content:"Canal"}}
 @media (max-width:860px){.nav{display:none}.btn-lista{display:none}}
 @media (max-width:640px){
   body{padding-bottom:72px}
