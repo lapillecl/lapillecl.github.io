@@ -1,0 +1,29 @@
+name: Actualizar descripción del canal
+on:
+  workflow_dispatch:
+jobs:
+  desc:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          T = os.environ["T"]
+          def api(m, d):
+              req = urllib.request.Request(f"https://api.telegram.org/bot{T}/{m}", data=json.dumps(d).encode(), headers={"Content-Type": "application/json"})
+              try:
+                  return json.loads(urllib.request.urlopen(req, timeout=30).read())
+              except urllib.error.HTTPError as e:
+                  return json.loads(e.read())
+          c = api("getChat", {"chat_id": "@lapillecl"})
+          d = (c.get("result") or {}).get("description", "")
+          print("ANTES:", d)
+          n = d.replace("https://lapillecl.github.io", "https://lapille.cl").replace("lapillecl.github.io", "lapille.cl")
+          if "lapille.cl" not in n:
+              n = (n + "\n🌐 lapille.cl").strip()
+          if n != d:
+              print("RESULTADO:", api("setChatDescription", {"chat_id": "@lapillecl", "description": n[:255]}))
+          print("DESPUES:", n)
+          PY
