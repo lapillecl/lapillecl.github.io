@@ -24,6 +24,7 @@ Uso:
   py robot.py              revisa, sube y avisa
   py robot.py --sin-buscar solo revisa lo vigente (parte 1), sin buscar nuevas
   py robot.py --login-creators abre Edge para iniciar sesión en Creators F (una vez)
+  py robot.py --login-meli     abre Edge para iniciar sesión en Mercado Libre (una vez)
   py robot.py --forzar     igual, pero sin el freno de "sacar más de la mitad" (solo si Claude lo revisó)
 
 Configuración: archivo robot.env en la misma carpeta (nunca se sube a GitHub):
@@ -419,7 +420,8 @@ def knasta_json(ruta):
 
 def analizar_knasta(item):
     """Misma lógica que herramientas/knasta-lote.js: habitual = mediana 90 días; mínimo previo antes del precio actual."""
-    d = knasta_json(f"/detail/falabella/{item['product_id']}/{item.get('seo_title') or 'x'}")
+    tienda = item.get("retail") or "falabella"
+    d = knasta_json(f"/detail/{tienda}/{item['product_id']}/{item.get('seo_title') or 'x'}")
     p = (d or {}).get("product")
     if not p:
         return None
@@ -439,7 +441,9 @@ def analizar_knasta(item):
     r = {"hoy": hoy, "habitual": habitual, "minimoPrevio": min(antes) if antes else None, "dias": len(serie),
          "rating": p.get("rating_average"), "opiniones": p.get("rating_total") or 0,
          "foto": p.get("image") if isinstance(p.get("image"), str) else item.get("image", ""),
-         "nombre": p.get("title") or item.get("title", ""), "marca": p.get("brand") or item.get("brand", "")}
+         "nombre": p.get("title") or item.get("title", ""), "marca": p.get("brand") or item.get("brand", ""),
+         "tienda": tienda, "url": link_limpio(next((p.get(k) for k in ("url", "link", "product_url", "retail_url") if p.get(k)), "")
+                                          or item.get("url") or "")}
     r["ahorroPct"] = round((habitual - hoy) / habitual * 100, 1) if habitual else 0
     umbral = 15 if hoy > 100000 else 20
     if r["dias"] < 30 or r["minimoPrevio"] is None or hoy < 5000:
@@ -451,6 +455,20 @@ def analizar_knasta(item):
     else:
         r["veredicto"] = "descartar"
     return r
+
+
+def link_limpio(u):
+    """URL de la tienda sin parámetros. Nunca usa el link de afiliado de Knasta."""
+    try:
+        x = urllib.parse.urlparse(urllib.parse.urljoin("https://knasta.cl", u))
+        real = urllib.parse.parse_qs(x.query).get("partner_url")
+        if real:
+            x = urllib.parse.urlparse(real[0])
+        if not x.hostname or x.hostname.endswith("knasta.cl") or x.hostname.endswith("creators.falabella.com"):
+            return ""
+        return f"https://{x.hostname}{x.path}"
+    except Exception:
+        return ""
 
 
 def limpiar_nombre(t, marca):
@@ -494,7 +512,7 @@ def buscar_nuevas(quedan):
     cupo = min(MAX_NUEVAS, META_VIGENTES - vig)
     if cupo <= 0:
         return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas."
-    ya = {sku_falabella(o) for o in quedan}
+    ya = {sku_falabella(o) for o in quedan} | {re.sub(r".*/mercadolibre/([^/]+).*", r"\1", o.get("knasta", "")) for o in quedan}
     qs, falta = elegir_busquedas(quedan)
     print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
     cand, vistos = [], set()
@@ -503,7 +521,7 @@ def buscar_nuevas(quedan):
         time.sleep(1.0)
         for it in (d or {}).get("products") or []:
             pid = str(it.get("product_id"))
-            if it.get("retail") != "falabella" or pid in ya or pid in vistos:
+            if it.get("retail") not in ("falabella", "mercadolibre") or pid in ya or pid in vistos:
                 continue
             precio = it.get("current_price") or 0
             if not (5000 <= precio <= 250000) or not ((it.get("percent") or 0) <= -15 or it.get("is_best_price")):
@@ -539,7 +557,12 @@ def buscar_nuevas(quedan):
         if base in nombres:
             continue
         sku = str(it["product_id"])
-        st = revisar_falabella(sku)
+        if r["tienda"] == "mercadolibre":
+            if "mercadolibre" not in r["url"]:
+                continue
+            st = revisar_mercadolibre(r["url"])
+        else:
+            st = revisar_falabella(sku)
         time.sleep(PAUSA)
         if st["estado"] != "ok":
             continue
@@ -603,13 +626,152 @@ def armar_oferta(sku, cat, nombre, r, link):
         porque, horas = f"{pct}% bajo su precio habitual de {pesos(hab)}.", 96
     o = {"id": f"{slug(nombre)}-{hoy}", "nombre": nombre, "categoria": cat, "precio": hoy, "minimo": mp, "habitual": hab,
          "veredicto": r["veredicto"], "porque": porque, "link": link,
-         "tiendaUrl": f"https://www.falabella.com/falabella-cl/product/{sku}",
-         "knasta": f"https://knasta.cl/detail/falabella/{sku}/x",
+         "tiendaUrl": r["url"] if r.get("tienda") == "mercadolibre" else f"https://www.falabella.com/falabella-cl/product/{sku}",
+         "knasta": f"https://knasta.cl/detail/{r.get('tienda') or 'falabella'}/{sku}/x",
          "foto": r["foto"] or f"https://media.falabella.com/falabellaCL/{sku}_1/w=400,h=400,fit=pad",
          "verificado": AHORA.strftime(FMT), "vence": (AHORA + timedelta(hours=horas)).strftime(FMT)}
     if cat == "Juguetes y niños":
         o["colecciones"] = ["Regalos para niños"]
     return o
+
+
+CAPTURA_COPIA = """(() => {
+  try {
+    const c = navigator.clipboard;
+    if (c && c.writeText && !c.__lp) {
+      const w = c.writeText.bind(c);
+      c.writeText = (t) => { window.__copiado = String(t); return w(t).catch(() => {}); };
+      c.__lp = 1;
+    }
+    document.addEventListener('copy', () => {
+      try { const t = String(window.getSelection()); if (t) window.__copiado = t; } catch (e) {}
+    }, true);
+  } catch (e) {}
+})();"""
+RE_MELI = re.compile(r"https://(?:meli\.la|mercadolibre\.com/sec)/[A-Za-z0-9]+")
+
+
+def _buscar_link_meli(pg):
+    try:
+        t = pg.evaluate("() => window.__copiado || ''") or ""
+        m = RE_MELI.search(t)
+        if m:
+            return m.group(0)
+    except Exception:
+        pass
+    for f in pg.frames:
+        try:
+            txt = f.evaluate("() => [...document.querySelectorAll('input,textarea')].map(e => e.value).join(' ') + ' ' + document.body.innerHTML")
+            m = RE_MELI.search(txt or "")
+            if m:
+                return m.group(0)
+        except Exception:
+            continue
+    return None
+
+
+def _clic_arriba(pg, patron):
+    """Hace clic en el botón con ese texto que esté más arriba (la barra negra de afiliados, no el 'Compartir' de la página)."""
+    mejor = None
+    for f in pg.frames:
+        try:
+            loc = f.get_by_text(patron)
+            for i in range(min(loc.count(), 8)):
+                el = loc.nth(i)
+                b = el.bounding_box()
+                if b and b["width"] > 0 and (mejor is None or b["y"] < mejor[0]):
+                    mejor = (b["y"], el)
+        except Exception:
+            continue
+    if not mejor:
+        return False
+    try:
+        mejor[1].click(timeout=5000)
+        return True
+    except Exception:
+        return False
+
+
+def meli_links(urls):
+    """Abre cada producto de Mercado Libre con la sesión de Lucas y saca el link meli.la de la barra de afiliados. Devuelve {url: link}."""
+    links, diag = {}, False
+    if not NAV.ctx:
+        return links
+    try:
+        NAV.ctx.add_init_script(CAPTURA_COPIA)
+    except Exception:
+        pass
+    pg = NAV.ctx.new_page()
+    for u in urls:
+        try:
+            pg.goto(u, wait_until="domcontentloaded", timeout=60000)
+            pg.wait_for_timeout(5000)
+            if re.search(r"/login|/jms/", pg.url) or pg.get_by_text(re.compile(r"^\s*Ingresa\s*$")).count() > 0 and pg.get_by_text(re.compile("Afiliados", re.I)).count() == 0:
+                print("Mercado Libre: no hay sesión iniciada en el navegador del robot. Corre 7-iniciar-sesion-meli.bat.")
+                break
+            link = None
+            if _clic_arriba(pg, re.compile(r"^\s*Compartir\s*$", re.I)):
+                for _ in range(6):
+                    pg.wait_for_timeout(1000)
+                    link = _buscar_link_meli(pg)
+                    if link:
+                        break
+                if not link and _clic_arriba(pg, re.compile(r"copiar|generar", re.I)):
+                    pg.wait_for_timeout(2000)
+                    link = _buscar_link_meli(pg)
+            if link:
+                links[u] = link
+                print(f"  meli.la ✓ {link}")
+            else:
+                print(f"  sin link de afiliado: {u[:70]}")
+                if not diag:
+                    diag = True
+                    _diagnostico_meli(pg)
+            pg.keyboard.press("Escape")
+        except Exception as e:
+            print(f"  error Mercado Libre: {e}")
+        time.sleep(PAUSA)
+    try:
+        pg.close()
+    except Exception:
+        pass
+    return links
+
+
+def _diagnostico_meli(pg):
+    """Guarda lo que se ve arriba de la página para que Claude ajuste el robot si Mercado Libre cambió la barra."""
+    try:
+        datos = pg.evaluate("""() => {
+          const vis = [...document.querySelectorAll('button,a,[role=button],input,iframe')].map(e => {
+            const b = e.getBoundingClientRect();
+            return {tag: e.tagName, y: Math.round(b.y), txt: (e.innerText || e.value || e.title || e.src || '').trim().slice(0, 60),
+                    cls: String(e.className).slice(0, 60), aria: e.getAttribute('aria-label') || ''};
+          }).filter(x => x.y < 260 && (x.txt || x.aria));
+          const af = [...document.querySelectorAll('*')].filter(e => /afiliad/i.test(e.className + ' ' + (e.id || ''))).slice(0, 5).map(e => e.outerHTML.slice(0, 600));
+          return {url: location.href, arriba: vis.slice(0, 60), afiliados: af, copiado: window.__copiado || ''};
+        }""")
+        with open(os.path.join(CARPETA, "meli-diagnostico.txt"), "w", encoding="utf-8") as f:
+            f.write(json.dumps(datos, ensure_ascii=False, indent=1))
+        print("  (guardé meli-diagnostico.txt para que Claude lo revise)")
+    except Exception:
+        pass
+
+
+def login_sitio(url, nombre):
+    global NAV
+    os.environ["ROBOT_VISIBLE"] = "1"
+    NAV = Navegador()
+    if not NAV.ctx:
+        return
+    pg = NAV.ctx.new_page()
+    pg.goto(url)
+    print(f"Inicia sesión en {nombre} en la ventana de Edge que se abrió. Cuando veas tu cuenta, cierra esa ventana.")
+    try:
+        pg.wait_for_event("close", timeout=0)
+    except Exception:
+        pass
+    NAV.cerrar()
+    print("Listo: la sesión quedó guardada en el navegador del robot.")
 
 
 def login_creators():
@@ -640,6 +802,9 @@ def fecha(s):
 def main():
     if "--configurar" in sys.argv:
         configurar()
+        return
+    if "--login-meli" in sys.argv:
+        login_sitio("https://www.mercadolibre.cl/afiliados/linkbuilder", "Mercado Libre (tu cuenta de afiliado)")
         return
     if "--login-creators" in sys.argv:
         login_creators()
@@ -750,17 +915,27 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             elegidas, para_revisar, nota = buscar_nuevas(quedan)
             if nota:
                 resumen.append("\n" + nota)
+            fal = [e for e in elegidas if e[3].get("tienda") != "mercadolibre"]
+            mel = [e for e in elegidas if e[3].get("tienda") == "mercadolibre"]
             if elegidas and not prueba:
-                links = creators_links([e[0] for e in elegidas])
-                nuevas = [armar_oferta(sku, cat, nom, r, links[sku]) for sku, cat, nom, r in elegidas if sku in links]
-                if len(nuevas) < len(elegidas):
-                    resumen.append(f"\n⚠ {len(elegidas) - len(nuevas)} nuevas sin link de Creators F (¿sesión cerrada?): no se publicaron.")
+                links = creators_links([e[0] for e in fal]) if fal else {}
+                nuevas = [armar_oferta(sku, cat, nom, r, links[sku]) for sku, cat, nom, r in fal if sku in links]
+                if len(nuevas) < len(fal):
+                    resumen.append(f"\n⚠ {len(fal) - len(nuevas)} nuevas sin link de Creators F (¿sesión cerrada?): no se publicaron.")
+                lm = meli_links([e[3]["url"] for e in mel]) if mel else {}
+                nm = [armar_oferta(sku, cat, nom, r, lm[r["url"]]) for sku, cat, nom, r in mel if r["url"] in lm]
+                if len(nm) < len(mel):
+                    resumen.append(f"\n⚠ {len(mel) - len(nm)} nuevas de Mercado Libre sin link de afiliado (¿sesión cerrada?): no se publicaron.")
+                nuevas += nm
             elif elegidas:
+                lm = meli_links([e[3]["url"] for e in mel[:3]]) if mel else {}  # en prueba: probar la barra de afiliados con 3
+                if mel:
+                    resumen.append(f"\nPrueba de links Mercado Libre: {len(lm)} de {min(len(mel), 3)} generados.")
                 nuevas = [armar_oferta(sku, cat, nom, r, "(prueba)") for sku, cat, nom, r in elegidas]
             nuevas.sort(key=lambda o: (o["veredicto"] != "compra", o["precio"] / o["habitual"]))
             if nuevas:
                 resumen.append(f"\nNuevas ({len(nuevas)}):")
-                resumen += [f"- {'🔥' if o['veredicto'] == 'compra' else '·'} {o['nombre'][:45]}: {pesos(o['precio'])} "
+                resumen += [f"- {'🔥' if o['veredicto'] == 'compra' else '·'} {'[ML] ' if 'mercadolibre' in o['tiendaUrl'] else ''}{o['nombre'][:45]}: {pesos(o['precio'])} "
                             f"({round((1 - o['precio'] / o['habitual']) * 100)}% bajo habitual)" for o in nuevas]
             if para_revisar:
                 resumen.append("\nPara revisar (no entraron solas):")
