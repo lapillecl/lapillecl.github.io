@@ -667,7 +667,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
         except Exception:
             muestra = 10
     for i, o in enumerate(ofertas, 1):
-        if muestra and i > muestra:
+        if muestra is not None and i > muestra:
             quedan.append(o)
             continue
         vence = fecha(o.get("vence", ""))
