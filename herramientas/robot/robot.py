@@ -393,6 +393,71 @@ def gh_subir(token, ofertas, sha, mensaje):
         raise SystemExit(f"No pude subir {ARCHIVO} a GitHub (respuesta {st}): {txt[:200]}")
 
 
+def gh_subir_archivo(token, ruta, texto, mensaje):
+    """Crea o reemplaza un archivo del repo (lee su sha primero)."""
+    cab = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"}
+    st, _, txt = pedir(f"https://api.github.com/repos/{REPO}/contents/{ruta}", cab)
+    sha = json.loads(txt).get("sha") if st == 200 else None
+    cuerpo = {"message": mensaje, "content": base64.b64encode(texto.encode("utf-8")).decode(),
+              "committer": {"name": "La Pillé", "email": "holalapille@gmail.com"}}
+    if sha:
+        cuerpo["sha"] = sha
+    st, _, txt = pedir(f"https://api.github.com/repos/{REPO}/contents/{ruta}", cab, json.dumps(cuerpo).encode(), "PUT")
+    return st in (200, 201)
+
+
+# ---------- Tendencias de Mercado Libre (una vez por semana) ----------
+RUIDO_TENDENCIA = re.compile(r"casino|pistola|umarex|shilajit|perro|gato|inmueble|departamento|arriendo|gift ?card|fruna|"
+                             r"easy off|starlink|remolque|repuesto|neumatic|neumátic|^hombre$|^mujer$|^ni[ñn]os?$", re.I)
+SECCIONES_TENDENCIA = {"MAYOR CRECIMIENTO": "búsqueda que más creció", "MÁS DESEADA": "búsqueda más deseada", "MÁS POPULAR": "búsqueda más popular"}
+
+
+def tendencias_meli(token, prueba):
+    """Los lunes (o si el archivo tiene más de 6 días) lee tendencias.mercadolibre.cl y actualiza herramientas/tendencias.json.
+    Devuelve las búsquedas de la semana para priorizarlas."""
+    actual = gh_json("herramientas/tendencias.json") or {}
+    terminos = [t for t in actual.get("terminos", []) if t.get("fuente") == "ml"]
+    try:
+        semana = datetime.strptime(actual.get("semana", "2000-01-01"), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except ValueError:
+        semana = datetime(2000, 1, 1, tzinfo=timezone.utc)
+    if (AHORA - semana).days < 6 or not NAV or not NAV.ctx:
+        return [t["termino"] for t in terminos]
+    pg = NAV.ctx.new_page()
+    try:
+        pg.goto("https://tendencias.mercadolibre.cl/", wait_until="domcontentloaded", timeout=60000)
+        pg.wait_for_timeout(4000)
+        filas = pg.evaluate(r"""() => [...document.querySelectorAll('a[href*="#trend"]')].map(a => {
+            const m = a.innerText.replace(/\s+/g, ' ').trim().match(/^(\d+)º (MAYOR CRECIMIENTO|MÁS DESEADA|MÁS POPULAR) (.*)$/);
+            return m ? [m[2], +m[1], m[3]] : null; }).filter(Boolean)""")
+    except Exception as e:
+        print("Tendencias de Mercado Libre no disponibles:", e)
+        filas = []
+    finally:
+        pg.close()
+    nuevos, vistos = [], set()
+    for seccion, n, termino in filas:
+        t = termino.strip()
+        if not t or t.lower() in vistos or RUIDO_TENDENCIA.search(t) or EXCLUIR.search(t) or n > 12:
+            continue
+        vistos.add(t.lower())
+        nuevos.append({"termino": t[:1].upper() + t[1:], "fuente": "ml",
+                       "detalle": f"{n}ª {SECCIONES_TENDENCIA.get(seccion, 'tendencia')} de la semana en Mercado Libre",
+                       "palabras": [t.lower()]})
+    if len(nuevos) < 5:
+        print(f"Tendencias de Mercado Libre: solo {len(nuevos)} útiles; dejo las anteriores.")
+        return [t["termino"] for t in terminos]
+    datos = {"semana": AHORA.strftime("%Y-%m-%d"),
+             "nota": "Lo más BUSCADO en Mercado Libre Chile esta semana (no lo más comprado). Lo actualiza el robot los lunes "
+                     "desde tendencias.mercadolibre.cl. 'palabras' sirve para encontrar nuestras ofertas de ese producto.",
+             "terminos": nuevos[:24]}
+    print(f"Tendencias de Mercado Libre: {len(datos['terminos'])} búsquedas de la semana.")
+    if not prueba and token:
+        gh_subir_archivo(token, "herramientas/tendencias.json", json.dumps(datos, ensure_ascii=False, indent=1) + "\n",
+                         f"Tendencias de Mercado Libre, semana del {AHORA.strftime('%d-%m-%Y')}")
+    return [t["termino"] for t in datos["terminos"]]
+
+
 # ---------- Telegram ----------
 def tg_chat(cfg):
     if cfg.get("TELEGRAM_CHAT_ID"):
@@ -548,7 +613,7 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40]
 
 
-def elegir_busquedas(quedan, maximo=18):
+def elegir_busquedas(quedan, maximo=18, tendencias=()):
     dem = gh_json("herramientas/demanda.json")
     med = gh_json("herramientas/medicion-semanal.json")
     vig = [o for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA]
@@ -558,6 +623,9 @@ def elegir_busquedas(quedan, maximo=18):
         q = b.get("q") if isinstance(b, dict) else b
         if q:
             qs.append((str(q), None))
+    for q in list(tendencias)[:8]:  # lo que más se busca en Mercado Libre esta semana
+        if q.lower() not in {x.lower() for x, _ in qs}:
+            qs.append((q, None))
     busq = [b for b in dem.get("busquedas", []) if b.get("prioridad") in ("A", "B")]
     busq += (gh_json("herramientas/busquedas-robot.json") or {}).get("busquedas", [])
     # Reparto por turnos entre las categorías que faltan, proporcional a lo que le falta a cada una;
@@ -633,14 +701,14 @@ def ofertas_meli(falta, paginas=2):
     return out
 
 
-def buscar_nuevas(quedan):
+def buscar_nuevas(quedan, tendencias=()):
     vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
     cupo = min(MAX_NUEVAS, META_VIGENTES - vig)
     if cupo <= 0:
         return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas."
     ya = {sku_falabella(o) for o in quedan} | {re.sub(r".*/mercadolibre/([^/]+).*", r"\1", o.get("knasta", "")) for o in quedan}
     reponer = vig < META_VIGENTES * 0.6  # modo reposición: con poco catálogo busca más fuerte
-    qs, falta = elegir_busquedas(quedan, 40 if reponer else 20)
+    qs, falta = elegir_busquedas(quedan, 40 if reponer else 20, tendencias)
     print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
     cand, vistos = [], set()
     for q, cat in qs:
@@ -697,8 +765,8 @@ def buscar_nuevas(quedan):
     for it, r in finalistas:
         if len(elegidas) >= cupo:
             break
-        cat = it["_cat"] or "Hogar y cocina"
-        if por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + 3:
+        cat = it["_cat"] or "Hogar y cocina"  # sin categoría (tendencias, sin resultado): la ajusta la Mantención
+        if it["_cat"] and por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + 3:
             continue
         if por_tienda.get(r.get("tienda"), 0) >= tope:
             continue
@@ -1100,7 +1168,8 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     nuevas = []
     if not freno and "--sin-buscar" not in sys.argv:
         try:
-            elegidas, para_revisar, nota = buscar_nuevas(quedan)
+            tend = tendencias_meli(cfg.get("GITHUB_TOKEN"), prueba)
+            elegidas, para_revisar, nota = buscar_nuevas(quedan, tend)
             if nota:
                 resumen.append("\n" + nota)
             fal = [e for e in elegidas if e[3].get("tienda") != "mercadolibre"]
