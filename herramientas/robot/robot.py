@@ -457,7 +457,8 @@ def limpiar_nombre(t, marca):
     t = re.sub(r"\s+", " ", t or "").strip()
     for _ in range(3):
         t = re.sub(r"\s+(XXS|XS|S|M|L|XL|XXL|XXXL|\d{1,2}(\.5)?( CL)?|\d+/\d+|Talla \S+)$", "", t, flags=re.I)
-    if marca and marca.lower() not in t.lower():
+    t = re.sub(r"[\s:;,\-–|]+$", "", t)
+    if marca and marca.lower() not in t.lower() and not re.match(r"gen[eé]ric", marca, re.I):
         t = f"{t} {marca}"
     return t[:90]
 
