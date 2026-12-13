@@ -672,6 +672,199 @@ def generar_historias(ofertas, cfg, enviar=True):
 
 
 # =====================================================================
+# Carruseles semanales para TikTok (1080x1920) e Instagram (1080x1350), sin Claude
+# lunes: lo más buscado · miércoles: bajo $20 mil · viernes: las 5 Pillé de la semana
+# =====================================================================
+CARRUSEL_DIA = {0: "tendencias", 2: "bajo20", 4: "semana"}
+HASH_TT = "#ofertas #ofertaschile #descuentos #chile #regalos #compras"
+FORMATOS = {"tiktok": (1920, 220, 400, 170), "instagram": (1350, 110, 100, 90)}  # alto, margen arriba, abajo, derecha
+C_CSS = """<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;width:1080px;height:var(--h);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.s{position:absolute;inset:0;padding:var(--t) var(--r) var(--b) 84px;display:flex;flex-direction:column}
+.navy{background:#141B2D;color:#fff}.mint{background:#BFE8CE;color:#141B2D}.pink{background:#E0245E;color:#fff}.cream{background:#FFDDA8;color:#141B2D}
+.top{display:flex;justify-content:space-between;align-items:center}
+.marca{display:flex;align-items:center;gap:16px;font-size:40px;font-weight:900;letter-spacing:-.03em}
+.logo{width:64px;height:64px;border-radius:16px;background:#141B2D;display:flex;align-items:center;justify-content:center}.navy .logo,.pink .logo{background:#22304D}
+.logo i{width:38px;height:12px;border-radius:6px;background:#8FD0A6;position:relative;display:block}
+.logo i:before{content:"";position:absolute;left:-3px;top:-6px;width:25px;height:25px;border-radius:50%;background:#fff}
+.num{font-size:28px;font-weight:800;padding:10px 22px;border-radius:999px;background:rgba(20,27,45,.12)}.navy .num,.pink .num{background:rgba(255,255,255,.15)}
+.kick{margin-top:auto;display:inline-flex;align-self:flex-start;font-size:30px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:12px 26px;border-radius:999px;background:#E0245E;color:#fff}
+h1{margin:26px 0 0;font-size:108px;line-height:.98;font-weight:900;letter-spacing:-.045em}h1 em{font-style:normal;color:#8FD0A6}
+.sub{margin-top:26px;font-size:42px;line-height:1.3;font-weight:600;opacity:.8}
+.desl{margin-top:auto;align-self:flex-start;font-size:36px;font-weight:900;background:#8FD0A6;color:#141B2D;padding:20px 34px;border-radius:999px}
+.card{margin-top:34px;background:#fff;color:#141B2D;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0;box-shadow:0 30px 60px rgba(10,14,30,.18)}
+.foto{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;background:#fff}
+.foto img{max-width:84%;max-height:88%;object-fit:contain}
+.tag{position:absolute;left:28px;top:28px;font-weight:900;font-size:34px;padding:12px 24px;border-radius:999px;background:#141B2D;color:#8FD0A6}.tag.ok{background:#E8EEFA;color:#1E3A78}
+.info{padding:30px 40px 38px;border-top:2px solid #EEF0F4}.nombre{font-size:38px;font-weight:700;line-height:1.2;max-height:92px;overflow:hidden}
+.precios{margin-top:14px;display:flex;align-items:baseline;gap:20px}.precio{font-size:100px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.hab{font-size:42px;color:#8A93A6;text-decoration:line-through}.ahorro{margin-top:10px;font-size:36px;font-weight:800;color:#1F7A4D}
+.min{margin-top:8px;font-size:32px;font-weight:800;color:#E0245E}
+.cupon{margin-top:14px;background:#FFF4E4;color:#7A3D00;border-radius:20px;padding:14px 22px;font-size:32px;font-weight:800}
+.hash{margin-top:16px;font-size:24px;opacity:.7}
+.termino{margin-top:30px;font-size:82px;font-weight:900;letter-spacing:-.04em;line-height:1}.det{margin-top:14px;font-size:36px;font-weight:600;opacity:.75}
+.nada{margin-top:40px;background:rgba(255,255,255,.1);border-radius:40px;padding:50px 44px;font-size:48px;font-weight:800;line-height:1.25}.nada small{display:block;margin-top:18px;font-size:34px;font-weight:600;opacity:.8}
+.cta{margin-top:auto;display:flex;flex-direction:column;gap:20px}.cta div{font-size:44px;font-weight:900;padding:26px 34px;border-radius:28px;background:#fff;color:#141B2D}.cta div:nth-child(2){background:#141B2D;color:#fff}
+.web{margin-top:24px;font-size:34px;font-weight:800;opacity:.9}
+</style>"""
+
+
+def _slide(cls, cuerpo, i, n, fmt):
+    h, t, b, r = FORMATOS[fmt]
+    return (f'<!doctype html><html><head><meta charset="utf-8">{C_CSS}</head><body style="--h:{h}px;--t:{t}px;--b:{b}px;--r:{r}px">'
+            f'<div class="s {cls}"><div class="top">{_marca()}<span class="num">{i}/{n}</span></div>{cuerpo}</div></body></html>')
+
+
+def _c_producto(o, kick):
+    ahorro = (o.get("habitual") or 0) - o["precio"]
+    pille = o.get("veredicto") == "compra"
+    ex = o.get("extra") or {}
+    minimo = o.get("minimo") or 0
+    tag = '<span class="tag">🔥 Pillé</span>' if pille else '<span class="tag ok">Buen precio</span>'
+    hab = '<span class="hab">' + pesos(o["habitual"]) + "</span>" if ahorro > 0 else ""
+    extra = ""
+    if ahorro > 0:
+        extra += '<div class="ahorro">Ahorras ' + pesos(ahorro) + " vs. su precio habitual</div>"
+    if minimo and o["precio"] <= minimo * 1.03:
+        extra += '<div class="min">Su precio más bajo en 90 días</div>'
+    if ex.get("precio") and ex["precio"] < o["precio"]:
+        extra += '<div class="cupon">Queda en ' + pesos(ex["precio"]) + " " + _h(ex.get("texto", "")) + "</div>"
+    if _es_fal(o):
+        extra += '<div class="hash">' + HASHTAGS_FAL + "</div>"
+    return ('<div class="card"><div class="foto"><img src="' + _h(o.get("foto")) + '">' + tag + "</div>"
+            '<div class="info"><div class="nombre">' + _h(o["nombre"][:90]) + "</div>"
+            '<div class="precios"><span class="precio">' + pesos(o["precio"]) + "</span>" + hab + "</div>" + extra + "</div></div>")
+
+
+def _c_cierre():
+    return ('<h1 style="margin-top:auto">Todas verificadas con su <em>historial.</em></h1>'
+            '<div class="cta" style="margin-top:60px"><div>Más ofertas: link en el perfil</div><div>Síguenos para no perderte las Pillé</div></div>'
+            '<div class="web">lapille.cl · Telegram: @lapillecl</div>')
+
+
+def _variadas(xs, n, por_cat=2):
+    out, cats = [], {}
+    for o in xs:
+        c = o.get("categoria", "")
+        if cats.get(c, 0) < por_cat:
+            out.append(o)
+            cats[c] = cats.get(c, 0) + 1
+        if len(out) == n:
+            break
+    return out
+
+
+def armar_carrusel(tipo, ofertas):
+    """Devuelve (titulo, [(clase, cuerpo)], texto_publicacion, hay_falabella) o None si no hay material suficiente."""
+    vig = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") != "espera" and o.get("foto")]
+    ahorro = lambda o: o["precio"] / max(o.get("habitual") or o["precio"], 1)
+    slides, prods = [], []
+    if tipo == "semana":
+        prods = _variadas(sorted([o for o in vig if o.get("veredicto") == "compra"], key=ahorro), 5)
+        if len(prods) < 3:
+            return None
+        titulo = f"Las {len(prods)} Pillé de la semana"
+        slides.append(("navy", f'<div class="kick">Resumen de la semana</div><h1>Las {len(prods)} <em>Pillé</em> de la semana</h1>'
+                               '<div class="sub">Las ofertas con el descuento más real, verificadas con 90 días de historial.</div><div class="desl" style="margin-top:60px">Desliza →</div>'))
+        slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
+        texto = (f"🔥 Las {len(prods)} Pillé de la semana en Chile: descuentos reales, revisados con su historial de precios de 90 días.\n"
+                 "¿Cuál te llevarías? 👇\nTodas las ofertas: link en el perfil (lapille.cl)")
+    elif tipo == "bajo20":
+        prods = _variadas(sorted([o for o in vig if o["precio"] < 20000], key=lambda o: (o.get("veredicto") != "compra", ahorro(o))), 5)
+        if len(prods) < 3:
+            return None
+        titulo = "Regalos bajo $20.000"
+        slides.append(("pink", '<div class="kick" style="background:#141B2D">Regalos con presupuesto</div><h1>Bajo $20.000 y con descuento <em style="color:#141B2D">real</em></h1>'
+                               '<div class="sub">Ideas que de verdad están más baratas que de costumbre.</div><div class="desl" style="margin-top:60px;background:#fff">Desliza →</div>'))
+        slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
+        texto = ("🎁 Regalos bajo $20.000 con descuento real (no inflado). Revisamos el historial de 90 días de cada uno.\n"
+                 "Guárdalo para tu próximo regalo 📌\nMás ideas: link en el perfil (lapille.cl)")
+    else:
+        terminos = (gh_json("herramientas/tendencias.json") or {}).get("terminos", [])[:5]
+        if len(terminos) < 3:
+            return None
+        titulo = "Lo más buscado esta semana"
+        slides.append(("navy", '<div class="kick">Lo más buscado en Chile</div><h1>¿Conviene <em>comprarlo</em> esta semana?</h1>'
+                               '<div class="sub">Lo que más se está buscando, con nuestro veredicto según el historial de precios.</div><div class="desl" style="margin-top:60px">Desliza →</div>'))
+        for i, t in enumerate(terminos):
+            ps = [w.lower() for w in t.get("palabras", [t["termino"]])]
+            cand = sorted([o for o in vig if any(w in o.get("nombre", "").lower() for w in ps)], key=lambda o: (o.get("veredicto") != "compra", ahorro(o)))
+            cab = f'<div class="termino">{_h(t["termino"])}</div><div class="det">{_h(t.get("detalle") or "Muy buscado esta semana")}</div>'
+            if cand:
+                prods.append(cand[0])
+                slides.append(("mint" if i % 2 == 0 else "cream", cab + _c_producto(cand[0], "")))
+            else:
+                slides.append(("navy", cab + '<div class="nada">Hoy no encontramos una oferta real.<small>Mejor espera: si baja de verdad, lo publicamos en la web y en Telegram.</small></div>'))
+        texto = ("📈 Lo más buscado en Chile esta semana… ¿conviene comprarlo o esperar? Lo revisamos con el historial de precios de 90 días.\n"
+                 "Ofertas verificadas: link en el perfil (lapille.cl)")
+    slides.append(("pink", _c_cierre()))
+    fal = any(_es_fal(o) for o in prods)
+    texto += f"\n\n{HASH_TT}" + (f" {HASHTAGS_FAL}" if fal else "")
+    return titulo, slides, texto, fal
+
+
+def tg_grupo(cfg, rutas, caption):
+    """Manda hasta 10 imágenes como un solo grupo de archivos (sin perder calidad); el texto va en la última."""
+    tok, chat = cfg.get("TELEGRAM_BOT_TOKEN"), tg_chat(cfg)
+    if not tok or not chat or not rutas:
+        return False
+    limite = "----lapille" + str(int(time.time() * 1000))
+    media = [{"type": "document", "media": f"attach://f{i}"} for i in range(len(rutas))]
+    media[-1]["caption"] = caption[:1000]
+    partes = [f'--{limite}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{chat}\r\n'.encode(),
+              f'--{limite}\r\nContent-Disposition: form-data; name="media"\r\n\r\n{json.dumps(media, ensure_ascii=False)}\r\n'.encode()]
+    for i, r in enumerate(rutas):
+        partes.append(f'--{limite}\r\nContent-Disposition: form-data; name="f{i}"; filename="{os.path.basename(r)}"\r\nContent-Type: image/png\r\n\r\n'.encode()
+                      + open(r, "rb").read() + b"\r\n")
+    partes.append(f"--{limite}--\r\n".encode())
+    st, _, _ = pedir(f"https://api.telegram.org/bot{tok}/sendMediaGroup", {"Content-Type": f"multipart/form-data; boundary={limite}"},
+                     b"".join(partes), "POST", 120)
+    return st == 200
+
+
+def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
+    """Arma el carrusel del día (o el tipo pedido) en formato TikTok e Instagram y se lo manda a Lucas por Telegram."""
+    if not NAV or not NAV.ctx:
+        return
+    tipo = tipo or CARRUSEL_DIA.get(datetime.now().weekday())
+    if not tipo:
+        return
+    armado = armar_carrusel(tipo, ofertas)
+    if not armado:
+        print(f"Carrusel {tipo}: no hay suficientes ofertas, no se arma.")
+        return
+    titulo, slides, texto, _ = armado
+    carpeta = os.path.join(CARPETA, "carruseles", datetime.now().strftime("%Y-%m-%d") + "-" + tipo)
+    pg = NAV.ctx.new_page()
+    hechas = {}
+    try:
+        for fmt, (alto, *_r) in FORMATOS.items():
+            os.makedirs(os.path.join(carpeta, fmt), exist_ok=True)
+            pg.set_viewport_size({"width": 1080, "height": alto})
+            hechas[fmt] = []
+            for i, (cls, cuerpo) in enumerate(slides, 1):
+                pg.set_content(_slide(cls, cuerpo, i, len(slides), fmt), wait_until="networkidle", timeout=60000)
+                pg.wait_for_timeout(500)
+                ruta = os.path.join(carpeta, fmt, f"{i:02d}.png")
+                pg.screenshot(path=ruta, clip={"x": 0, "y": 0, "width": 1080, "height": alto})
+                hechas[fmt].append(ruta)
+    except Exception as e:
+        print("Carrusel: no pude generar las imágenes:", e)
+        return
+    finally:
+        pg.close()
+    with open(os.path.join(carpeta, "TEXTO.txt"), "w", encoding="utf-8") as f:
+        f.write(texto)
+    print(f"Carrusel «{titulo}»: {len(slides)} láminas en {carpeta}")
+    if enviar:
+        tg_avisar(cfg, f"🎞️ Carrusel de hoy: «{titulo}» ({len(slides)} imágenes).\n\n"
+                       "TikTok: Subir → Foto → elige las imágenes en orden → agrega música → pega el texto.\n"
+                       "Instagram: mismo texto, con las imágenes 4:5 que vienen después.")
+        tg_grupo(cfg, hechas["tiktok"], "TikTok (9:16) · texto para pegar:\n\n" + texto)
+        tg_grupo(cfg, hechas["instagram"], "Instagram (4:5) · mismo texto")
+
+
+# =====================================================================
 # Parte 2 y 3: buscar ofertas nuevas en Knasta, revisar stock y generar links en Creators F
 # =====================================================================
 META_VIGENTES = 200
@@ -1235,6 +1428,16 @@ def main():
         finally:
             NAV.cerrar()
         return
+    if "--carrusel" in sys.argv:  # arma un carrusel ahora: --carrusel semana|bajo20|tendencias (por defecto, el del día o semana)
+        i = sys.argv.index("--carrusel")
+        tipo = sys.argv[i + 1] if len(sys.argv) > i + 1 and not sys.argv[i + 1].startswith("--") else (CARRUSEL_DIA.get(datetime.now().weekday()) or "semana")
+        NAV = Navegador()
+        try:
+            ofertas, _ = gh_bajar(cfg.get("GITHUB_TOKEN"))
+            generar_carrusel(ofertas, cfg, tipo, enviar="--no-enviar" not in sys.argv)
+        finally:
+            NAV.cerrar()
+        return
     if not cfg.get("GITHUB_TOKEN") and not prueba:
         raise SystemExit("Falta GITHUB_TOKEN en robot.env (ver instrucciones al inicio de este archivo).")
     ofertas, sha = gh_bajar(cfg["GITHUB_TOKEN"])
@@ -1403,6 +1606,10 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             generar_historias(quedan, cfg)
         except Exception as e:
             print("Historias: falló", e)
+        try:
+            generar_carrusel(quedan, cfg)
+        except Exception as e:
+            print("Carrusel: falló", e)
 
 
 if __name__ == "__main__":
