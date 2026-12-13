@@ -247,15 +247,21 @@ def sku_falabella(o):
 
 def revisar_falabella(sku, url_tienda=None):
     r = _revisar_falabella(sku)
-    if r.get("motivo") == "ya no existe en la tienda" and url_tienda and "/product/" in url_tienda:
-        r2 = _revisar_falabella(sku, re.sub(r"^https?://[^/]+", "", url_tienda))
-        if r2["estado"] != "sacar" or r2.get("motivo") != "ya no existe en la tienda":
-            return r2 if r2["estado"] != "error" else {"estado": "error", "motivo": "no se pudo confirmar si existe"}
+    if r.get("motivo") in ("ya no existe en la tienda", "la búsqueda llevó a otro producto"):
+        # confirmar en la página del producto: la guardada (concluyente) o la armada con el código (no concluyente si da 404)
+        propia = bool(url_tienda and "/product/" in url_tienda)
+        ruta = re.sub(r"^https?://[^/]+", "", url_tienda) if propia else f"/falabella-cl/product/{sku}"
+        r2 = _revisar_falabella(sku, ruta)
+        if r2["estado"] == "sacar" and r2.get("motivo") == "ya no existe en la tienda" and not propia:
+            return {"estado": "error", "motivo": "no se pudo confirmar si existe"}
+        return r2 if r2["estado"] != "error" else {"estado": "error", "motivo": "no se pudo confirmar si existe"}
     return r
 
 
 def _revisar_falabella(sku, ruta=None):
     st, url, html = NAV.navegar("https://www.falabella.com" + (ruta or "/falabella-cl/search?Ntt=" + urllib.parse.quote(sku)))
+    if ruta and (st == 404 or "/notFound" in (url or "")):
+        return {"estado": "sacar", "motivo": "ya no existe en la tienda"}
     if st != 200:
         return {"estado": "error", "motivo": f"Falabella respondió {st}"}
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
@@ -272,6 +278,9 @@ def _revisar_falabella(sku, ruta=None):
     vs = pd.get("variants") or []
     if not vs:
         return {"estado": "error", "motivo": "producto sin variantes"}
+    ids = {str(pd.get("id", ""))} | {str(x.get("id", "")) for x in vs}
+    if not ruta and sku not in ids and sku not in (url or ""):
+        return {"estado": "error", "motivo": "la búsqueda llevó a otro producto"}
     v = next((x for x in vs if str(x.get("id")) == sku), vs[0])
     comprables = sum(1 for x in vs if x.get("isPurchaseable"))
     precios = []

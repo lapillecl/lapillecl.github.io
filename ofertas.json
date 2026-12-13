@@ -351,25 +351,6 @@
   ]
  },
  {
-  "id": "pista-hot-wheels-desafio-altura-23990",
-  "nombre": "Pista Hot Wheels Desafío de Altura",
-  "categoria": "Juguetes y niños",
-  "precio": 23990,
-  "minimo": 19990,
-  "habitual": 31490,
-  "veredicto": "buen-precio",
-  "porque": "24% bajo su precio habitual de $31.490.",
-  "link": "https://creators.falabella.com/-6eMb",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/14972105",
-  "knasta": "https://knasta.cl/detail/falabella/14972105/x",
-  "foto": "https://media.falabella.com/falabellaCL/14972105_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T16:11:22Z",
-  "vence": "2026-12-20T16:11:22Z",
-  "colecciones": [
-   "Regalos para niños"
-  ]
- },
- {
   "id": "polera-converse-chuck-chest-8990",
   "nombre": "Polera Converse Chuck Chest hombre blanca",
   "categoria": "Moda y accesorios",
@@ -408,25 +389,6 @@
   ]
  },
  {
-  "id": "billetera-velez-cuero-25990",
-  "nombre": "Billetera de cuero Velez hombre",
-  "categoria": "Moda y accesorios",
-  "precio": 25990,
-  "minimo": 29990,
-  "habitual": 31990,
-  "veredicto": "buen-precio",
-  "porque": "19% bajo su precio habitual de $31.990.",
-  "link": "https://creators.falabella.com/-6eLb",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/129501070",
-  "knasta": "https://knasta.cl/detail/falabella/129501070/x",
-  "foto": "https://media.falabella.com/falabellaCL/129501070_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-10T23:00:05Z",
-  "vence": "2026-12-17T23:00:05Z",
-  "colecciones": [
-   "Regalos para él"
-  ]
- },
- {
   "id": "nespresso-essenza-mini-64990",
   "nombre": "Cafetera Nespresso Essenza Mini",
   "categoria": "Electrohogar",
@@ -439,7 +401,8 @@
   "foto": "https://media.falabella.com/falabellaCL/6061479_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T16:11:22Z",
   "vence": "2026-12-20T16:11:22Z",
-  "pedidos": 0
+  "pedidos": 0,
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/prod101376266/Cafetera-Essenza-Mini-Nespresso/6061461"
  },
  {
   "id": "patines-hook-rock-79920",
@@ -454,7 +417,8 @@
   "foto": "https://media.falabella.com/falabellaCL/144332424_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T16:11:22Z",
   "vence": "2026-12-20T16:11:22Z",
-  "pedidos": 0
+  "pedidos": 0,
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/144332423/patines-hook-rock-45/144332424"
  },
  {
   "id": "pesa-digital-6990",
@@ -469,7 +433,8 @@
   "foto": "https://media.falabella.com/falabellaCL/113953764_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T16:11:22Z",
   "vence": "2026-12-20T16:11:22Z",
-  "pedidos": 0
+  "pedidos": 0,
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/113953763/pesa-bascula-balanza-digital-electronica-medidor-peso-y-grasa-corporal/113953764"
  },
  {
   "id": "bici-princesa-aro16-80990",
@@ -487,6 +452,7 @@
   "pedidos": 0,
   "colecciones": [
    "Regalos para niños"
-  ]
+  ],
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/115660683/Bicicleta-Nina-Aro-16-Rosado/115660684"
  }
 ]
