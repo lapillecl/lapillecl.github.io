@@ -295,6 +295,9 @@ def _revisar_falabella(sku, ruta=None):
             (cmr if "cmr" in str(p.get("type", "")).lower() else precios).append(n)
     precio = min(precios) if precios else None
     res = {"precio": precio, "variantes": f"{comprables}/{len(vs)}"}
+    real = (url or "").split("?")[0].split("#")[0]
+    if re.search(r"/product/[^/]+/[^/]+/[^/]+$", real):
+        res["url"] = real  # p. ej. /falabella-cl/product/<producto>/<nombre>/<variante>
     if precio and cmr and min(cmr) < precio:
         res["extra"] = {"precio": min(cmr), "texto": "con tarjeta CMR"}
     if not v.get("isPurchaseable"):
@@ -668,9 +671,9 @@ def buscar_nuevas(quedan):
             vistos.add(pid)
             cand.append(it)
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
-    print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {300 if reponer else 120}...")
+    print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {300 if reponer else 200}...")
     finalistas = []
-    tope = 300 if reponer else 120
+    tope = 300 if reponer else 200
     meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.5)]  # Meli se lleva hasta la mitad del análisis
     cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
     for it in cand:
@@ -722,6 +725,8 @@ def buscar_nuevas(quedan):
             continue
         if st.get("extra"):
             r["extra"] = st["extra"]
+        if st.get("url") and r.get("tienda") != "mercadolibre":
+            r["url"] = st["url"]
         nombres.add(base)
         por_cat[cat] = por_cat.get(cat, 0) + 1
         por_tienda[r.get("tienda")] = por_tienda.get(r.get("tienda"), 0) + 1
@@ -729,10 +734,21 @@ def buscar_nuevas(quedan):
     return elegidas, para_revisar, None
 
 
-def creators_links(skus):
-    """Genera links en Creators F con la sesión de Lucas guardada en el navegador del robot. Devuelve {sku: link}."""
-    if not NAV.ctx or not skus:
+def url_fal(sku, url=None):
+    return url if url and "/product/" in url else f"https://www.falabella.com/falabella-cl/product/{sku}"
+
+
+def _ruta(u):
+    return urllib.parse.unquote(urllib.parse.urlparse(u).path).rstrip("/").lower()
+
+
+def creators_links(pares):
+    """Genera links en Creators F con la sesión de Lucas guardada en el navegador del robot.
+    pares: [(código, url de la tienda)]. Devuelve {código: link}."""
+    if not NAV.ctx or not pares:
         return {}
+    por_ruta = {_ruta(u): sku for sku, u in pares}
+    skus = [sku for sku, _ in pares]
     pg = NAV.ctx.new_page()
     try:
         pg.goto(CREATORS, wait_until="domcontentloaded", timeout=60000)
@@ -741,7 +757,7 @@ def creators_links(skus):
         if "login" in pg.url or caja.count() == 0:
             print("Creators F: la sesión no está iniciada en el navegador del robot (usa 5-iniciar-sesion-creators.bat).")
             return {}
-        caja.fill("\n".join(f"https://www.falabella.com/falabella-cl/product/{s}" for s in skus))
+        caja.fill("\n".join(u for _, u in pares))
         pg.get_by_role("button", name=re.compile("Generar links", re.I)).first.click()
         pg.wait_for_timeout(8000)
         links = {}
@@ -751,9 +767,10 @@ def creators_links(skus):
             filas = pg.evaluate("""() => [...document.querySelectorAll('table tr')].map(tr => {
                 const a = tr.querySelector('a.tracking-url');
                 const p = tr.querySelector('td a[href*="falabella.com/falabella-cl"]');
-                return a && p ? [p.href.split('/').pop(), a.href] : null; }).filter(Boolean)""")
-            for sku, link in filas:
-                if sku in skus and sku not in links:
+                return a && p ? [p.href, a.href] : null; }).filter(Boolean)""")
+            for href, link in filas:
+                sku = por_ruta.get(_ruta(href))
+                if sku and sku not in links:  # la tabla parte por los más nuevos
                     links[sku] = link
             if len(links) == len(skus):
                 break
@@ -776,7 +793,7 @@ def armar_oferta(sku, cat, nombre, r, link):
         porque, horas = f"{pct}% bajo su precio habitual de {pesos(hab)}.", 96
     o = {"id": f"{slug(nombre)}-{hoy}", "nombre": nombre, "categoria": cat, "precio": hoy, "minimo": mp, "habitual": hab,
          "veredicto": r["veredicto"], "porque": porque, "link": link,
-         "tiendaUrl": r["url"] if r.get("tienda") == "mercadolibre" else f"https://www.falabella.com/falabella-cl/product/{sku}",
+         "tiendaUrl": r["url"] if r.get("tienda") == "mercadolibre" else url_fal(sku, r.get("url")),
          "knasta": f"https://knasta.cl/detail/{r.get('tienda') or 'falabella'}/{sku}/x",
          "foto": r["foto"] or f"https://media.falabella.com/falabellaCL/{sku}_1/w=400,h=400,fit=pad",
          "verificado": AHORA.strftime(FMT), "vence": (AHORA + timedelta(hours=horas)).strftime(FMT)}
@@ -978,6 +995,7 @@ def main():
 def revisar_todo(ofertas, sha, cfg, prueba):
 
     quedan, salen, bajaron, extendidas, errores = [], [], [], [], []
+    reparar = []
     muestra = None
     if "--muestra" in sys.argv:
         try:
@@ -1013,6 +1031,9 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                 o["extra"] = r["extra"]
             else:
                 o.pop("extra", None)
+            m = re.search(r"/product/(\d+)$", o.get("tiendaUrl", ""))
+            if m and r.get("url") and f"/product/{m.group(1)}/" not in r["url"]:
+                reparar.append((o, r["url"]))  # su link apunta a una página que no existe
         if r["estado"] == "error":
             errores.append((o, r["motivo"]))
             quedan.append(o)
@@ -1042,11 +1063,21 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             print(f"{i:3}. ✓  {nombre}")
         quedan.append(o)
 
+    reparados = 0
+    if reparar and not prueba:
+        nuevos = creators_links([(sku_falabella(o), u) for o, u in reparar])
+        for o, u in reparar:
+            lk = nuevos.get(sku_falabella(o))
+            if lk:
+                o["tiendaUrl"], o["link"] = u, lk
+                reparados += 1
+        print(f"Links reparados: {reparados} de {len(reparar)}")
     revisadas = len(ofertas)
     vigentes = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
     resumen = [f"🤖 Robot La Pillé · {datetime.now().strftime('%d-%m %H:%M')}",
                f"Revisadas {revisadas} · quedan {len(quedan)} ({vigentes} vigentes)",
-               f"✓ siguen {len(extendidas)} · ↓ bajaron {len(bajaron)} · ✗ salen {len(salen)} · ? sin revisar {len(errores)}"]
+               f"✓ siguen {len(extendidas)} · ↓ bajaron {len(bajaron)} · ✗ salen {len(salen)} · ? sin revisar {len(errores)}"
+               + (f" · 🔗 links reparados {reparados}" if reparados else "")]
     if salen:
         resumen.append("\nSalen:")
         resumen += [f"- {o.get('nombre', o['id'])[:45]}: {m}" for o, m in salen[:25]]
@@ -1075,7 +1106,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             fal = [e for e in elegidas if e[3].get("tienda") != "mercadolibre"]
             mel = [e for e in elegidas if e[3].get("tienda") == "mercadolibre"]
             if elegidas and not prueba:
-                links = creators_links([e[0] for e in fal]) if fal else {}
+                links = creators_links([(e[0], url_fal(e[0], e[3].get("url"))) for e in fal]) if fal else {}
                 nuevas = [armar_oferta(sku, cat, nom, r, links[sku]) for sku, cat, nom, r in fal if sku in links]
                 if len(nuevas) < len(fal):
                     resumen.insert(1, f"🔑 SESIÓN DE CREATORS F CERRADA: {len(fal) - len(nuevas)} nuevas de Falabella no se publicaron. Doble clic en 5-iniciar-sesion-creators.bat, inicia sesión y cierra la ventana.")
@@ -1108,7 +1139,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     if prueba:
         print("\n(Modo prueba: no subí nada ni avisé por Telegram.)")
         return
-    if not freno and (salen or bajaron or extendidas or nuevas):
+    if not freno and (salen or bajaron or extendidas or nuevas or reparados):
         gh_subir(cfg["GITHUB_TOKEN"], quedan, sha, f"Rotación automática del {datetime.now().strftime('%d-%m-%Y')}")
         print("\nSubido a GitHub.")
     tg_avisar(cfg, texto)
