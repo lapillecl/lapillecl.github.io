@@ -703,9 +703,9 @@ def generar_historias(ofertas, cfg, enviar=True):
 
 # =====================================================================
 # Carruseles semanales para TikTok (1080x1920) e Instagram (1080x1350), sin Claude
-# lunes: lo más buscado · miércoles: bajo $20 mil · viernes: las 5 Pillé de la semana
+# lunes: lo más buscado · miércoles: bajo $20 mil · viernes: las 5 Pillé de la semana · domingo: lista de espera
 # =====================================================================
-CARRUSEL_DIA = {0: "tendencias", 2: "bajo20", 4: "semana"}
+CARRUSEL_DIA = {0: "tendencias", 2: "bajo20", 4: "semana", 6: "espera"}
 HASH_TT = "#ofertas #ofertaschile #descuentos #chile #regalos #compras"
 FORMATOS = {"tiktok": (1920, 220, 400, 170), "instagram": (1350, 110, 100, 90)}  # alto, margen arriba, abajo, derecha
 C_CSS = """<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -736,6 +736,8 @@ h1{margin:26px 0 0;font-size:108px;line-height:.98;font-weight:900;letter-spacin
 .nada{margin-top:40px;background:rgba(255,255,255,.1);border-radius:40px;padding:50px 44px;font-size:48px;font-weight:800;line-height:1.25}.nada small{display:block;margin-top:18px;font-size:34px;font-weight:600;opacity:.8}
 .cta{margin-top:auto;display:flex;flex-direction:column;gap:20px}.cta div{font-size:44px;font-weight:900;padding:26px 34px;border-radius:28px;background:#fff;color:#141B2D}.cta div:nth-child(2){background:#141B2D;color:#fff}
 .web{margin-top:24px;font-size:34px;font-weight:800;opacity:.9}
+.tag.esp{background:#FFF0DD;color:#7A3D00}.hoy{margin-top:12px;font-size:36px;font-weight:700;color:#5B6478}.hoy b{color:#141B2D}
+.obj{margin-top:16px;background:#141B2D;color:#fff;border-radius:24px;padding:20px 26px}.obj span{display:block;font-size:30px;font-weight:800;color:#8FD0A6}.obj b{font-size:84px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
 </style>"""
 
 
@@ -764,6 +766,14 @@ def _c_producto(o, kick):
     return ('<div class="card"><div class="foto"><img src="' + _h(o.get("foto")) + '">' + tag + "</div>"
             '<div class="info"><div class="nombre">' + _h(o["nombre"][:90]) + "</div>"
             '<div class="precios"><span class="precio">' + pesos(o["precio"]) + "</span>" + hab + "</div>" + extra + "</div></div>")
+
+
+def _c_espera(o):
+    mp = o.get("minimo") or 0
+    return ('<div class="card"><div class="foto"><img src="' + _h(o.get("foto")) + '"><span class="tag esp">⏳ Espérate</span></div>'
+            '<div class="info"><div class="nombre">' + _h(o["nombre"][:90]) + "</div>"
+            '<div class="hoy">Hoy: <b>' + pesos(o["precio"]) + "</b>" + (" · hace poco estuvo a <b>" + pesos(mp) + "</b>" if mp else "") + "</div>"
+            '<div class="obj"><span>Cómpralo bajo</span><b>' + pesos(o["objetivo"]) + "</b></div></div></div>")
 
 
 def _c_cierre():
@@ -809,6 +819,24 @@ def armar_carrusel(tipo, ofertas):
         slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
         texto = ("🎁 Regalos bajo $20.000 con descuento real (no inflado). Revisamos el historial de 90 días de cada uno.\n"
                  "Guárdalo para tu próximo regalo 📌\nMás ideas: link en el perfil (lapille.cl)")
+    elif tipo == "espera":
+        esp = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") == "espera" and o.get("objetivo") and o.get("foto")]
+        esp.sort(key=lambda o: -((o.get("habitual") or o["precio"]) - (o.get("minimo") or o["precio"])) / max(o["precio"], 1))
+        prods = _variadas(esp, 5)
+        if len(prods) < 3:
+            return None
+        titulo = "Lista de espera de la semana"
+        slides.append(("cream", '<div class="kick" style="background:#141B2D">Lista de espera</div><h1>Todavía no es el <em style="color:#E0245E">momento</em></h1>'
+                                '<div class="sub">Productos muy buscados que hoy están a su precio de siempre. Te decimos a qué precio vale la pena comprarlos.</div>'
+                                '<div class="desl" style="margin-top:60px;background:#141B2D;color:#fff">Desliza →</div>'))
+        slides += [("mint" if i % 2 == 0 else "navy", _c_espera(o)) for i, o in enumerate(prods)]
+        slides.append(("pink", '<h1 style="margin-top:auto">Síguenos y te avisamos cuando <em style="color:#141B2D">bajen.</em></h1>'
+                               '<div class="cta" style="margin-top:60px"><div>Lista de espera completa: link en el perfil</div><div>Guárdalo para no comprar caro</div></div>'
+                               '<div class="web">lapille.cl · Telegram: @lapillecl</div>'))
+        texto = ("⏳ Lista de espera de la semana: productos muy buscados que hoy están a su precio de siempre, y el precio al que vale la pena comprarlos.\n"
+                 "Síguenos: cuando lleguen a ese precio, te avisamos 👀\nLista completa: link en el perfil (lapille.cl)")
+        texto += f"\n\n{HASH_TT}"
+        return titulo, slides, texto, False
     else:
         terminos = (gh_json("herramientas/tendencias.json") or {}).get("terminos", [])[:5]
         if len(terminos) < 3:
@@ -978,9 +1006,20 @@ def analizar_knasta(item):
         r["veredicto"] = "compra"
     elif r["ahorroPct"] >= 10:
         r["veredicto"] = "buen-precio"
+    elif r["ahorroPct"] < 5 and r["minimoPrevio"] <= hoy * 0.88:
+        # hoy está en su precio de siempre, pero hace poco estuvo bastante más barato: conviene esperar
+        r["veredicto"] = "espera"
+        r["objetivo"] = precio_objetivo(r["minimoPrevio"], hoy)
     else:
         r["veredicto"] = "descartar"
     return r
+
+
+def precio_objetivo(minimo, hoy):
+    """Precio al que vale la pena comprar: cerca de su mínimo de 90 días, redondeado a $X.990."""
+    x = min(minimo * 1.05, hoy * 0.9)
+    paso = 1000 if x >= 20000 else 100
+    return max(int(minimo), int(round(x / paso)) * paso - 10)
 
 
 def link_limpio(u):
@@ -1106,7 +1145,7 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
     cupo = min(MAX_NUEVAS, META_VIGENTES - vig)
     if cupo <= 0:
-        return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas."
+        return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas.", []
     ya = {sku_falabella(o) for o in quedan} | {re.sub(r".*/mercadolibre/([^/]+).*", r"\1", o.get("knasta", "")) for o in quedan}
     reponer = vig < META_VIGENTES - 30  # modo reposición: mientras falten más de 30 para la meta, busca más fuerte
     qs, falta = elegir_busquedas(quedan, 40 if reponer else 20, tendencias)
@@ -1149,16 +1188,25 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     print(f"{len(cand)} candidatas a analizar ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre)"
           + (" · solo Mercado Libre porque la sesión de Creators F está cerrada" if sin_falabella else "") + "...")
     finalistas = []
+    esperas, analizados = [], []
     for it in cand:
         r = analizar_knasta(it)
         time.sleep(1.2)
+        if r:
+            analizados.append((it, r))
         if not r or r["veredicto"] == "descartar":
             continue
         if r["opiniones"] and (r["rating"] or 0) < 4.0:
             continue
         if r["opiniones"] < 3 and r["dias"] < 60:
             continue
+        if r["veredicto"] == "espera":
+            # solo Mercado Libre (Creators F no permite veredictos negativos) y productos con opiniones (buscados)
+            if r.get("tienda") == "mercadolibre" and r["opiniones"] >= 3 and "mercadolibre" in r.get("url", ""):
+                esperas.append((it, r))
+            continue
         finalistas.append((it, r))
+    guardar_analizados(analizados)
     def comision(x):
         return COMISION.get(x[1].get("tienda"), {}).get(x[0]["_cat"] or "Hogar y cocina", 8)
     finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -(x[1]["ahorroPct"] + comision(x))))
@@ -1204,7 +1252,63 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
         por_cat[cat] = por_cat.get(cat, 0) + 1
         por_tienda[r.get("tienda")] = por_tienda.get(r.get("tienda"), 0) + 1
         elegidas.append((sku, cat, nombre, r))
-    return elegidas, para_revisar, None
+    return elegidas, para_revisar, None, elegir_esperas(esperas, quedan, cupo, nombres)
+
+
+MAX_ESPERA = 0.15   # "Espérate" ocupa como máximo el 15% de lo vigente
+MAX_ESPERA_NUEVAS = 10
+
+
+def elegir_esperas(esperas, quedan, cupo, nombres):
+    """Las 'Espérate' más útiles: las que la tienda muestra con más descuento aunque estén a su precio habitual."""
+    vig = [o for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA]
+    ya = sum(1 for o in vig if o.get("veredicto") == "espera")
+    lugar = min(MAX_ESPERA_NUEVAS, int((len(vig) + cupo) * MAX_ESPERA) - ya)
+    if lugar <= 0 or not esperas:
+        return []
+    esperas.sort(key=lambda x: ((x[0].get("percent") or 0), -(x[1]["opiniones"] or 0)))
+    out, por_cat = [], {}
+    for it, r in esperas:
+        if len(out) >= lugar:
+            break
+        cat = it.get("_cat") or "Hogar y cocina"
+        if por_cat.get(cat, 0) >= 3:
+            continue
+        nombre = limpiar_nombre(r["nombre"], r["marca"])
+        base = re.sub(r"\b(negro|negra|blanco|blanca|azul|rojo|gris|rosado|verde|beige)\b", "", nombre.lower())
+        if base in nombres:
+            continue
+        st = revisar_mercadolibre(r["url"])
+        time.sleep(PAUSA)
+        if st["estado"] != "ok" or abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01:
+            continue
+        nombres.add(base)
+        por_cat[cat] = por_cat.get(cat, 0) + 1
+        out.append((str(it["product_id"]), cat, nombre, r))
+    return out
+
+
+def guardar_analizados(analizados):
+    """Guarda en el PC todo lo que el robot analizó (60 días), para el futuro buscador «¿Me conviene?»."""
+    ruta = os.path.join(CARPETA, "analizados.json")
+    try:
+        datos = json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        datos = {}
+    hoy = AHORA.strftime("%Y-%m-%d")
+    for it, r in analizados:
+        datos[f"{r.get('tienda')}:{it.get('product_id')}"] = {
+            "nombre": r.get("nombre"), "marca": r.get("marca"), "tienda": r.get("tienda"), "url": r.get("url"),
+            "foto": r.get("foto"), "cat": it.get("_cat"), "hoy": r.get("hoy"), "habitual": r.get("habitual"),
+            "minimo": r.get("minimoPrevio"), "dias": r.get("dias"), "rating": r.get("rating"), "opiniones": r.get("opiniones"),
+            "veredicto": r.get("veredicto"), "objetivo": r.get("objetivo"), "cartel": it.get("percent"), "fecha": hoy}
+    corte = (AHORA - timedelta(days=60)).strftime("%Y-%m-%d")
+    datos = {k: v for k, v in datos.items() if v.get("fecha", "") >= corte}
+    try:
+        with open(ruta, "w", encoding="utf-8") as fh:
+            json.dump(datos, fh, ensure_ascii=False)
+    except Exception as e:
+        print("No pude guardar analizados.json:", e)
 
 
 def url_fal(sku, url=None):
@@ -1303,7 +1407,12 @@ def creators_links(pares):
 def armar_oferta(sku, cat, nombre, r, link):
     hoy, hab, mp = r["hoy"], r["habitual"], r["minimoPrevio"]
     pct = round((1 - hoy / hab) * 100)
-    if r["veredicto"] == "compra":
+    if r["veredicto"] == "espera":
+        donde = "a su precio habitual" if hoy <= hab * 1.02 else "sobre su precio habitual"
+        porque = (f"Hoy está {donde} de los últimos {min(r['dias'], 90)} días y hace poco estuvo a {pesos(mp)}. "
+                  f"Te conviene esperar a que baje de {pesos(r['objetivo'])}.")
+        horas = 24 * 7
+    elif r["veredicto"] == "compra":
         porque = (f"Nunca lo habíamos visto tan barato: su mínimo anterior en {min(r['dias'], 90)} días era {pesos(mp)}."
                   if hoy < mp else f"En su precio más bajo de los últimos {min(r['dias'], 90)} días y {pct}% bajo su precio habitual.")
         horas = 48
@@ -1315,7 +1424,9 @@ def armar_oferta(sku, cat, nombre, r, link):
          "knasta": f"https://knasta.cl/detail/{r.get('tienda') or 'falabella'}/{sku}/x",
          "foto": r["foto"] or f"https://media.falabella.com/falabellaCL/{sku}_1/w=400,h=400,fit=pad",
          "verificado": AHORA.strftime(FMT), "vence": (AHORA + timedelta(hours=horas)).strftime(FMT)}
-    if cat == "Niños y juguetes":
+    if r.get("objetivo"):
+        o["objetivo"] = r["objetivo"]
+    if cat == "Niños y juguetes" and r["veredicto"] != "espera":
         o["colecciones"] = ["Regalos para niños"]
     if r.get("extra"):
         o["extra"] = r["extra"]
@@ -1586,13 +1697,28 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             salen.append((o, f"subió de {pesos(publicado)} a {pesos(precio)}"))
             print(f"{i:3}. ✗  {nombre}: subió a {pesos(precio)}")
             continue
+        convertida = False
+        if o.get("veredicto") == "espera" and o.get("objetivo") and precio <= o["objetivo"]:
+            hab, mp = o.get("habitual") or precio, o.get("minimo") or precio
+            ahorro = (hab - precio) / hab * 100 if hab else 0
+            ver_n = "compra" if precio <= mp * 1.03 and ahorro >= (15 if precio > 100000 else 20) else ("buen-precio" if ahorro >= 10 else None)
+            if ver_n:
+                o["veredicto"], o["precio"] = ver_n, precio
+                o["id"] = re.sub(r"-\d+$", "", o["id"]) + f"-{precio}"
+                o["porque"] = f"🎯 Llegó al precio que estábamos esperando: {round(ahorro)}% bajo su precio habitual de {pesos(hab)}."
+                o.pop("objetivo", None)
+                convertida = True
+                bajaron.append((o, publicado))
+                print(f"{i:3}. 🎯 {nombre}: llegó a su precio objetivo ({pesos(precio)})")
         horas = 48 if o.get("veredicto") == "compra" else 24 * 7
         o["verificado"] = AHORA.strftime(FMT)
         o["vence"] = (AHORA + timedelta(hours=horas)).strftime(FMT)
-        if precio < publicado * 0.99:
+        if convertida:
+            pass
+        elif precio < publicado * 0.99:
             o["precio"] = precio
             hab = o.get("habitual") or 0
-            if hab and hab > precio:
+            if hab and hab > precio and o.get("veredicto") != "espera":
                 o["porque"] = f"Bajó a {pesos(precio)}: {round((1 - precio / hab) * 100)}% bajo su precio habitual de {pesos(hab)}."
             bajaron.append((o, publicado))
             print(f"{i:3}. ↓  {nombre}: bajó de {pesos(publicado)} a {pesos(precio)}")
@@ -1643,7 +1769,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     if not freno and "--sin-buscar" not in sys.argv:
         try:
             tend = tendencias_meli(cfg.get("GITHUB_TOKEN"), prueba)
-            elegidas, para_revisar, nota = buscar_nuevas(quedan, tend, sin_falabella=not CREATORS_OK)
+            elegidas, para_revisar, nota, esperas = buscar_nuevas(quedan, tend, sin_falabella=not CREATORS_OK)
             if nota:
                 resumen.append("\n" + nota)
             fal = [e for e in elegidas if e[3].get("tienda") != "mercadolibre"]
@@ -1658,6 +1784,13 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                 if len(nm) < len(mel):
                     resumen.insert(1, f"🔑 SESIÓN DE MERCADO LIBRE CERRADA: {len(mel) - len(nm)} nuevas de Meli no se publicaron. Doble clic en 7-iniciar-sesion-meli.bat, inicia sesión y cierra la ventana.")
                 nuevas += nm
+                if esperas:  # Espérate: con link de afiliado igual, por si la persona lo necesita ya
+                    le = meli_links([e[3]["url"] for e in esperas])
+                    ne = [armar_oferta(sku, cat, nom, r, le[r["url"]]) for sku, cat, nom, r in esperas if r["url"] in le]
+                    if ne:
+                        resumen.append(f"\n⏳ Lista de espera: {len(ne)} nuevas (conviene esperar; con su precio objetivo)")
+                        resumen += [f"- {o['nombre'][:45]}: hoy {pesos(o['precio'])}, cómpralo bajo {pesos(o['objetivo'])}" for o in ne]
+                    nuevas += ne
             elif elegidas:
                 lm = meli_links([e[3]["url"] for e in mel[:3]]) if mel else {}  # en prueba: probar la barra de afiliados con 3
                 if mel:

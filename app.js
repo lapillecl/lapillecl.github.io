@@ -76,7 +76,7 @@
         nombre: r.nombre, categoria: r.categoria, precio: +r.precio, minimo: +r.minimo, habitual: +r.habitual,
         fechaMinimo: r.fechaMinimo, veredicto: r.veredicto === "espera" ? "espera" : (/^(buen|ok)/.test(String(r.veredicto || "")) ? "buen" : "compra"),
         porque: r.porque || "", link: safeUrl(r.link), foto: safeUrl(r.foto), verificado: r.verificado,
-        vence: r.vence, pedidos: +r.pedidos || 0, tiendaDice: r.tiendaDice || "", colecciones: r.colecciones || [],
+        vence: r.vence, pedidos: +r.pedidos || 0, objetivo: +r.objetivo || 0, colecciones: r.colecciones || [],
         extra: r.extra && +r.extra.precio > 0 && +r.extra.precio < +r.precio ? { precio: +r.extra.precio, texto: String(r.extra.texto || "") } : null
       };
       o.ahorro = o.habitual - o.precio;
@@ -144,14 +144,14 @@
       '</div></article>';
   }
   function trap(o) {
-    var real = o.ahorro > 0 ? "Ahorro real: " + fmt(o.ahorro) : "Ahorro real: $0";
+    var donde = o.precio <= o.habitual * 1.02 ? "Hoy está a su precio habitual" : "Hoy está sobre su precio habitual";
     return '<article class="trap" id="o-' + o.id + '">' +
       '<div class="trap-top"><div class="trap-img">' + img(o) + '</div><div class="trap-info">' +
-      '<h3 class="name">' + esc(o.nombre) + '</h3><div class="row-wrap"><span class="price">' + fmt(o.precio) + '</span>' +
-      (o.tiendaDice ? '<span class="store-says">La tienda dice ' + esc(o.tiendaDice) + '</span>' : "") + '</div>' +
-      '<span class="real">' + real + '</span></div></div>' + thermo(o) +
+      '<h3 class="name">' + esc(o.nombre) + '</h3><div class="row-wrap"><span class="price">' + fmt(o.precio) + '</span></div>' +
+      '<span class="trap-hoy">' + donde + '</span></div></div>' +
+      (o.objetivo ? '<div class="objetivo"><span>Cómpralo bajo</span><b>' + fmt(o.objetivo) + '</b></div>' : "") + thermo(o) +
       '<div class="verdict v-wait">' + ICON_CLOCK + '<span><strong>Espérate.</strong> ' + esc(o.porque) + '</span></div>' +
-      '<a class="btn btn-line" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener">Ver oferta ' + ICON_OUT + '</a></article>';
+      '<a class="btn btn-line" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener" data-clic="espera/' + esc(o.id) + '">Si lo necesitas ya, ver en la tienda ' + ICON_OUT + '</a></article>';
   }
 
   function collections() {
