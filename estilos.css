@@ -100,6 +100,7 @@ a.coll{text-decoration:none}
 .name{margin:0;font-size:15px;line-height:1.35;font-weight:600}
 .price{font-family:var(--head);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .save{font-size:13px;font-weight:600;color:var(--good)}
+.extra{font-size:13px;margin-top:2px;color:var(--ink,#111)}.extra b{font-weight:800}
 .verdict{display:flex;gap:8px;align-items:flex-start;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}
 .verdict svg{flex:none;margin-top:1px}
 .v-buy{background:var(--good-bg);color:var(--good)}

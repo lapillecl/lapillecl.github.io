@@ -283,17 +283,20 @@ def _revisar_falabella(sku, ruta=None):
         return {"estado": "error", "motivo": "la búsqueda llevó a otro producto"}
     v = next((x for x in vs if str(x.get("id")) == sku), vs[0])
     comprables = sum(1 for x in vs if x.get("isPurchaseable"))
-    precios = []
+    precios, cmr = [], []
     for p in v.get("prices") or []:
-        if p.get("crossed") or "cmr" in str(p.get("type", "")).lower():
-            continue  # precio tachado o precio solo con tarjeta CMR: no es el que paga cualquiera
+        if p.get("crossed"):
+            continue  # precio tachado
         val = p.get("price")
         val = val[0] if isinstance(val, list) and val else val
         n = num(val)
         if n:
-            precios.append(n)
+            # el precio solo con tarjeta CMR no es el que paga cualquiera: va aparte, como "precio final con tarjeta"
+            (cmr if "cmr" in str(p.get("type", "")).lower() else precios).append(n)
     precio = min(precios) if precios else None
     res = {"precio": precio, "variantes": f"{comprables}/{len(vs)}"}
+    if precio and cmr and min(cmr) < precio:
+        res["extra"] = {"precio": min(cmr), "texto": "con tarjeta CMR"}
     if not v.get("isPurchaseable"):
         return dict(res, estado="sacar", motivo="sin stock")
     if len(vs) >= 4 and comprables / len(vs) < MIN_TALLAS:
@@ -319,7 +322,38 @@ def revisar_mercadolibre(url):
         return {"estado": "sacar", "motivo": "sin botón de compra", "precio": precio}
     if not precio:
         return {"estado": "error", "motivo": "no se encontró el precio"}
-    return {"estado": "ok", "precio": precio}
+    res = {"estado": "ok", "precio": precio}
+    cup = cupon_meli(html, precio)
+    if cup:
+        res["extra"] = cup
+    return res
+
+
+def cupon_meli(html, precio):
+    """Lee el bloque "benefits" de la página: el mejor cupón disponible para cualquiera y el precio que queda."""
+    i = html.find('"coupons":[')
+    if i < 0:
+        return None
+    try:
+        lista, _ = json.JSONDecoder().raw_decode(html[i + len('"coupons":'):])
+    except Exception:
+        return None
+    mejor = None
+    for c in lista if isinstance(lista, list) else []:
+        if c.get("status") != "available" or c.get("restrictions"):
+            continue
+        d = c.get("discount") or {}
+        base = num((c.get("base_price") or {}).get("value")) or precio
+        valor = float(d.get("value") or 0)
+        rebaja = base * valor / 100 if d.get("mode") in ("percentage", "percent") else valor
+        tope = num(((d.get("cap") or {}).get("value")))
+        if tope:
+            rebaja = min(rebaja, tope)
+        final = int(round(base - rebaja))
+        if rebaja >= 500 and final < precio and (mejor is None or final < mejor["precio"]):
+            etiqueta = re.sub(r"^\$ ?[\d.]+ con ", "", str(c.get("label") or "cupón")).strip()
+            mejor = {"precio": final, "texto": ("con " + etiqueta[:60].lower()) if etiqueta.lower().startswith("cup") else f"con cupón ({etiqueta[:50]})"}
+    return mejor
 
 
 # ---------- GitHub ----------
@@ -617,6 +651,8 @@ def buscar_nuevas(quedan):
         if abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01:
             para_revisar.append(f"{nombre[:45]}: precio tienda {pesos(st['precio'])} ≠ Knasta {pesos(r['hoy'])}")
             continue
+        if st.get("extra"):
+            r["extra"] = st["extra"]
         nombres.add(base)
         por_cat[cat] = por_cat.get(cat, 0) + 1
         por_tienda[r.get("tienda")] = por_tienda.get(r.get("tienda"), 0) + 1
@@ -677,6 +713,8 @@ def armar_oferta(sku, cat, nombre, r, link):
          "verificado": AHORA.strftime(FMT), "vence": (AHORA + timedelta(hours=horas)).strftime(FMT)}
     if cat == "Juguetes y niños":
         o["colecciones"] = ["Regalos para niños"]
+    if r.get("extra"):
+        o["extra"] = r["extra"]
     return o
 
 
@@ -901,6 +939,11 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             r = revisar_falabella(sku, o.get("tiendaUrl"))
         time.sleep(PAUSA)
         nombre = o.get("nombre", o["id"])[:50]
+        if r["estado"] == "ok":
+            if r.get("extra"):
+                o["extra"] = r["extra"]
+            else:
+                o.pop("extra", None)
         if r["estado"] == "error":
             errores.append((o, r["motivo"]))
             quedan.append(o)

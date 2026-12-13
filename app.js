@@ -61,7 +61,8 @@
         nombre: r.nombre, categoria: r.categoria, precio: +r.precio, minimo: +r.minimo, habitual: +r.habitual,
         fechaMinimo: r.fechaMinimo, veredicto: r.veredicto === "espera" ? "espera" : (/^(buen|ok)/.test(String(r.veredicto || "")) ? "buen" : "compra"),
         porque: r.porque || "", link: safeUrl(r.link), foto: safeUrl(r.foto), verificado: r.verificado,
-        vence: r.vence, pedidos: +r.pedidos || 0, tiendaDice: r.tiendaDice || "", colecciones: r.colecciones || []
+        vence: r.vence, pedidos: +r.pedidos || 0, tiendaDice: r.tiendaDice || "", colecciones: r.colecciones || [],
+        extra: r.extra && +r.extra.precio > 0 && +r.extra.precio < +r.precio ? { precio: +r.extra.precio, texto: String(r.extra.texto || "") } : null
       };
       o.ahorro = o.habitual - o.precio;
       o.horas = (now - (Date.parse(o.verificado) || now)) / 3600000;
@@ -106,13 +107,16 @@
       ". Revisado a mano en el historial público de precios. <a href=\"#pedidos\">¿Ya no está a este precio? Avísanos</a></div></details>";
   }
 
+  function extraTxt(o) {
+    return o.extra ? '<div class="extra">🎟️ Queda en <b>' + fmt(o.extra.precio) + '</b> ' + esc(o.extra.texto) + '</div>' : "";
+  }
   function card(o) {
     return '<article class="card" id="o-' + o.id + '">' +
       '<div class="card-img">' + img(o) + '<span class="tag ' + o.tag[1] + '">' + esc(o.tag[0]) + '</span></div>' +
       '<div class="card-body">' +
         '<div class="head"><div class="meta"><b>' + esc(o.categoria) + '</b><span>' + (o.verificado ? "Verificado " + hace(o.verificado) : "") + '</span></div>' +
         '<h3 class="name">' + esc(o.nombre) + '</h3>' +
-        '<div><div class="price">' + fmt(o.precio) + '</div><div class="save">' + (o.ahorro > 0 ? "Ahorras " + fmt(o.ahorro) + " vs. su precio habitual" : "Está en su precio habitual") + '</div></div></div>' +
+        '<div><div class="price">' + fmt(o.precio) + '</div><div class="save">' + (o.ahorro > 0 ? "Ahorras " + fmt(o.ahorro) + " vs. su precio habitual" : "Está en su precio habitual") + '</div>' + extraTxt(o) + '</div></div>' +
         thermo(o) +
         (o.veredicto === "buen"
           ? '<div class="verdict v-ok">' + ICON_THUMB + '<span><strong>Buen precio.</strong> ' + esc(o.porque) + '</span></div>'
@@ -140,6 +144,7 @@
     deals.forEach(function (o) { o.colecciones.forEach(function (c) { custom[c] = (custom[c] || 0) + 1; }); });
     Object.keys(custom).forEach(function (c) { list.push({ id: "c:" + c, name: c, n: custom[c], cls: "coll-dark", test: function (o) { return o.colecciones.indexOf(c) >= 0; } }); });
     var defs = [
+      { id: "cupones", name: "Bajan más con cupón o tarjeta", cls: "coll-dark", test: function (o) { return !!o.extra; } },
       { id: "regalos", name: "Regalos bajo $20.000", cls: "coll-pink", test: function (o) { return o.precio < 20000; } },
       { id: "minimos", name: "Mínimos de 90 días", cls: "coll-green", test: function (o) { return o.veredicto === "compra" && o.precio <= o.minimo; } },
       { id: "pedidos", name: "Lo pidió la comunidad", cls: "coll-blue", test: function (o) { return o.pedidos > 1; } }

@@ -80,6 +80,9 @@ def texto(o):
         f"💰 <b>{pesos(precio)}</b>" + (f" · Ahorras {pesos(ahorro)} vs. su precio habitual ({pesos(habitual)})" if ahorro > 0 else ""),
         f"✅ <b>Compra.</b> {esc(o.get('porque', ''))}",
     ]
+    ex = o.get("extra") or {}
+    if ex.get("precio") and ex["precio"] < precio:
+        lineas.insert(4, f"🎟️ Queda en <b>{pesos(ex['precio'])}</b> {esc(ex.get('texto', ''))}")
     vt = vence_texto(o)
     if vt:
         lineas.append(vt)
