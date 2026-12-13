@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var CFG = window.LAPILLE || {};
-  var CATS = ["Moda y accesorios", "Zapatillas y deporte", "Belleza", "Juguetes y niños", "Hogar y cocina", "Electrohogar", "Tecnología", "Gamer"];
+  var CATS = ["Niños y juguetes", "Moda y accesorios", "Calzado", "Belleza y perfumes", "Deporte y aire libre", "Hogar y cocina", "Tecnología y gamer"];
   var PRECIOS = [
     { id: "p1", label: "Bajo $20 mil", min: 0, max: 19999 },
     { id: "p2", label: "$20 – 50 mil", min: 20000, max: 50000 },

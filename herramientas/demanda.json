@@ -21,7 +21,7 @@
  "busquedas": [
   {
    "q": "zapatillas adidas",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Calzado",
    "prioridad": "A",
    "comision": "15-16%",
    "por_que": "calzado: alta demanda en Navidad y máxima comisión; medido como 'zapatillas'; vs año pasado fuerte por Black Friday",
@@ -33,42 +33,42 @@
   },
   {
    "q": "zapatillas nike",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Calzado",
    "prioridad": "A",
    "comision": "15-16%",
    "por_que": "calzado"
   },
   {
    "q": "zapatillas new balance",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Calzado",
    "prioridad": "A",
    "comision": "15-16%",
    "por_que": "calzado"
   },
   {
    "q": "zapatillas puma",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Calzado",
    "prioridad": "B",
    "comision": "15-16%",
    "por_que": "calzado"
   },
   {
    "q": "sandalias",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Calzado",
    "prioridad": "B",
    "comision": "15-16%",
    "por_que": "verano"
   },
   {
    "q": "camiseta seleccion chilena",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Deporte y aire libre",
    "prioridad": "A",
    "comision": "15%",
    "por_que": "camisetas de fútbol entre lo más regalado"
   },
   {
    "q": "camiseta futbol",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Deporte y aire libre",
    "prioridad": "B",
    "comision": "15%",
    "por_que": "deporte; medido como 'camiseta'",
@@ -80,7 +80,7 @@
   },
   {
    "q": "bicicleta",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Deporte y aire libre",
    "prioridad": "A",
    "comision": "15%",
    "por_que": "regalo deportivo, ticket alto",
@@ -92,14 +92,14 @@
   },
   {
    "q": "mancuernas",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Deporte y aire libre",
    "prioridad": "C",
    "comision": "15%",
    "por_que": "deporte en casa"
   },
   {
    "q": "botella termica",
-   "categoria": "Zapatillas y deporte",
+   "categoria": "Deporte y aire libre",
    "prioridad": "B",
    "comision": "15%",
    "por_que": "regalo bajo $20 mil"
@@ -182,7 +182,7 @@
   },
   {
    "q": "perfume mujer",
-   "categoria": "Belleza",
+   "categoria": "Belleza y perfumes",
    "prioridad": "A",
    "comision": "10-11%",
    "por_que": "perfumes entre lo más regalado; medido como 'perfume'",
@@ -194,7 +194,7 @@
   },
   {
    "q": "perfume hombre",
-   "categoria": "Belleza",
+   "categoria": "Belleza y perfumes",
    "prioridad": "A",
    "comision": "10-11%",
    "por_que": "perfumes; medido como 'perfume'",
@@ -206,7 +206,7 @@
   },
   {
    "q": "set de regalo",
-   "categoria": "Belleza",
+   "categoria": "Belleza y perfumes",
    "prioridad": "A",
    "comision": "10-11%",
    "por_que": "sets de belleza para Navidad",
@@ -218,28 +218,28 @@
   },
   {
    "q": "secador de pelo",
-   "categoria": "Belleza",
+   "categoria": "Belleza y perfumes",
    "prioridad": "B",
    "comision": "10-11%",
    "por_que": "cuidado personal"
   },
   {
    "q": "plancha de pelo",
-   "categoria": "Belleza",
+   "categoria": "Belleza y perfumes",
    "prioridad": "B",
    "comision": "10-11%",
    "por_que": "cuidado personal"
   },
   {
    "q": "maquillaje",
-   "categoria": "Belleza",
+   "categoria": "Belleza y perfumes",
    "prioridad": "C",
    "comision": "10-11%",
    "por_que": "belleza"
   },
   {
    "q": "lego",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "A",
    "comision": "15%",
    "por_que": "juguetes: 3.ª categoría en Navidad",
@@ -251,49 +251,49 @@
   },
   {
    "q": "barbie",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "A",
    "comision": "15%",
    "por_que": "juguetes"
   },
   {
    "q": "hot wheels",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "A",
    "comision": "15%",
    "por_que": "juguetes bajo $20 mil"
   },
   {
    "q": "juego de mesa",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "A",
    "comision": "15%",
    "por_que": "regalo familiar"
   },
   {
    "q": "auto control remoto",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "B",
    "comision": "15%",
    "por_que": "juguetes"
   },
   {
    "q": "scooter niño",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "B",
    "comision": "15%",
    "por_que": "juguetes, ticket medio"
   },
   {
    "q": "muñeca",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "B",
    "comision": "15%",
    "por_que": "juguetes"
   },
   {
    "q": "piscina inflable",
-   "categoria": "Hogar y cocina",
+   "categoria": "Deporte y aire libre",
    "prioridad": "A",
    "comision": "10-11%",
    "por_que": "verano: sube fuerte en diciembre; dura hasta enero (ene 297)",
@@ -305,7 +305,7 @@
   },
   {
    "q": "quitasol",
-   "categoria": "Hogar y cocina",
+   "categoria": "Deporte y aire libre",
    "prioridad": "A",
    "comision": "10-11%",
    "por_que": "verano; pico en enero",
@@ -317,7 +317,7 @@
   },
   {
    "q": "cooler",
-   "categoria": "Hogar y cocina",
+   "categoria": "Deporte y aire libre",
    "prioridad": "B",
    "comision": "10-11%",
    "por_que": "verano"
@@ -350,7 +350,7 @@
   },
   {
    "q": "ventilador",
-   "categoria": "Electrohogar",
+   "categoria": "Hogar y cocina",
    "prioridad": "A",
    "comision": "6-7%",
    "por_que": "verano: demanda alta aunque comisión menor; este año se busca el doble que el año pasado",
@@ -362,7 +362,7 @@
   },
   {
    "q": "freidora de aire",
-   "categoria": "Electrohogar",
+   "categoria": "Hogar y cocina",
    "prioridad": "C",
    "comision": "6-7%",
    "por_que": "muy buscada todo el año; en diciembre se busca menos que un mes normal",
@@ -374,14 +374,14 @@
   },
   {
    "q": "cafetera",
-   "categoria": "Electrohogar",
+   "categoria": "Hogar y cocina",
    "prioridad": "C",
    "comision": "6-7%",
    "por_que": "regalo de hogar"
   },
   {
    "q": "smartwatch",
-   "categoria": "Tecnología",
+   "categoria": "Tecnología y gamer",
    "prioridad": "A",
    "comision": "7%",
    "por_que": "tecnología para regalar; fuerte en diciembre, aunque menos que el año pasado",
@@ -393,7 +393,7 @@
   },
   {
    "q": "audifonos bluetooth",
-   "categoria": "Tecnología",
+   "categoria": "Tecnología y gamer",
    "prioridad": "B",
    "comision": "7%",
    "por_que": "regalo frecuente, varios precios; medido como 'audifonos'",
@@ -405,21 +405,21 @@
   },
   {
    "q": "parlante bluetooth",
-   "categoria": "Tecnología",
+   "categoria": "Tecnología y gamer",
    "prioridad": "B",
    "comision": "7%",
    "por_que": "regalo + verano"
   },
   {
    "q": "tablet",
-   "categoria": "Tecnología",
+   "categoria": "Tecnología y gamer",
    "prioridad": "C",
    "comision": "7%",
    "por_que": "ticket alto"
   },
   {
    "q": "juegos nintendo switch",
-   "categoria": "Gamer",
+   "categoria": "Tecnología y gamer",
    "prioridad": "A",
    "comision": "7%",
    "por_que": "consolas y juegos para adolescentes; medido como 'nintendo switch'",
@@ -431,21 +431,21 @@
   },
   {
    "q": "juegos ps5",
-   "categoria": "Gamer",
+   "categoria": "Tecnología y gamer",
    "prioridad": "B",
    "comision": "7%",
    "por_que": "gamer"
   },
   {
    "q": "control ps5",
-   "categoria": "Gamer",
+   "categoria": "Tecnología y gamer",
    "prioridad": "C",
    "comision": "7%",
    "por_que": "gamer"
   },
   {
    "q": "regalos mujer",
-   "categoria": "Belleza",
+   "categoria": "Belleza y perfumes",
    "prioridad": "A",
    "comision": "10-15%",
    "por_que": "crece fuerte esta semana",
@@ -453,7 +453,7 @@
   },
   {
    "q": "calendario adviento",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "A",
    "comision": "10-15%",
    "por_que": "n.º 1 en crecimiento esta semana; vence el 1 de diciembre, publicar ya; se desploma después del 1 de diciembre: publicar solo hasta el 5 y luego sacar del mapa",
@@ -466,7 +466,7 @@
   },
   {
    "q": "harry potter",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "B",
    "comision": "15%",
    "por_que": "en alza: juguetes, ropa y coleccionables",
@@ -474,7 +474,7 @@
   },
   {
    "q": "hello kitty",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "B",
    "comision": "15%",
    "por_que": "en alza",
@@ -498,7 +498,7 @@
   },
   {
    "q": "consola nintendo switch",
-   "categoria": "Gamer",
+   "categoria": "Tecnología y gamer",
    "prioridad": "A",
    "comision": "7%",
    "por_que": "tendencia más popular de la semana",
@@ -511,7 +511,7 @@
   },
   {
    "q": "silla gamer",
-   "categoria": "Gamer",
+   "categoria": "Tecnología y gamer",
    "prioridad": "B",
    "comision": "7%",
    "por_que": "popular",
@@ -519,7 +519,7 @@
   },
   {
    "q": "kindle",
-   "categoria": "Tecnología",
+   "categoria": "Tecnología y gamer",
    "prioridad": "B",
    "comision": "7%",
    "por_que": "muy deseado",
@@ -527,7 +527,7 @@
   },
   {
    "q": "alexa",
-   "categoria": "Tecnología",
+   "categoria": "Tecnología y gamer",
    "prioridad": "C",
    "comision": "7%",
    "por_que": "popular",
@@ -535,7 +535,7 @@
   },
   {
    "q": "iphone",
-   "categoria": "Tecnología",
+   "categoria": "Tecnología y gamer",
    "prioridad": "C",
    "comision": "7%",
    "por_que": "el más deseado, pero baja comisión: solo nuevos, nunca reacondicionados",
@@ -543,7 +543,7 @@
   },
   {
    "q": "juguetes",
-   "categoria": "Juguetes y niños",
+   "categoria": "Niños y juguetes",
    "prioridad": "A",
    "comision": "15%",
    "por_que": "búsqueda genérica de Navidad",

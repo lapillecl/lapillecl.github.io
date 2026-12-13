@@ -433,16 +433,20 @@ MAX_NUEVAS = 60
 # Comisión aproximada (%) por tienda y categoría (Creators F y panel de afiliados de Mercado Libre de Lucas).
 # A calidad parecida gana la de mayor comisión; la comisión nunca cambia un veredicto.
 COMISION = {
-    "falabella": {"Moda y accesorios": 15, "Zapatillas y deporte": 15, "Juguetes y niños": 15, "Belleza": 10,
-                  "Hogar y cocina": 10, "Electrohogar": 6, "Tecnología": 5, "Gamer": 5},
-    "mercadolibre": {"Moda y accesorios": 16, "Zapatillas y deporte": 16, "Juguetes y niños": 11, "Belleza": 11,
-                     "Hogar y cocina": 11, "Electrohogar": 7, "Tecnología": 7, "Gamer": 7},
+    "falabella": {"Moda y accesorios": 15, "Calzado": 15, "Deporte y aire libre": 15, "Niños y juguetes": 15,
+                  "Belleza y perfumes": 10, "Hogar y cocina": 9, "Tecnología y gamer": 5},
+    "mercadolibre": {"Moda y accesorios": 16, "Calzado": 16, "Deporte y aire libre": 11, "Niños y juguetes": 11,
+                     "Belleza y perfumes": 11, "Hogar y cocina": 11, "Tecnología y gamer": 7},
 }
 TOPE_TIENDA = 0.65   # ninguna tienda se lleva más del 65% de las nuevas de una corrida (si hay de ambas)
-# Meta 200 (decidido por Lucas el 13 dic): ~50% en categorías de 15-16% y máx. 25% Tecnología+Gamer+Electrohogar
-OBJETIVO_CAT = {"Moda y accesorios": 34, "Zapatillas y deporte": 33, "Juguetes y niños": 33, "Belleza": 25,
-                "Hogar y cocina": 25, "Electrohogar": 20, "Tecnología": 15, "Gamer": 15}
-EXCLUIR = re.compile(r"pistola tra|réplica|replica|umarex|shilajit|reacondicionad|usado|al azar|surtido|aleatori", re.I)
+# Meta 200 con 7 categorías (Lucas, 13 dic): ~60% en categorías de 15-16% y Tecnología y gamer ≤ 12,5%.
+# La categoría final la pone scripts/categorias.py (según el producto) en la Mantención del sitio.
+OBJETIVO_CAT = {"Moda y accesorios": 30, "Calzado": 30, "Niños y juguetes": 35, "Belleza y perfumes": 25,
+                "Hogar y cocina": 30, "Deporte y aire libre": 25, "Tecnología y gamer": 25}
+EXCLUIR = re.compile(r"pistola tra|réplica|replica|umarex|shilajit|reacondicionad|usado|al azar|surtido|aleatori|"
+                     r"repuesto|rodamiento|bater[ií]a (para |de )?(notebook|laptop)|cartucho|t[oó]ner|recambio|toallas h[uú]medas|"
+                     r"pa[ñn]ales|\bcable\b|\bfunda\b|carcasa|\bmica\b|adaptador", re.I)
+JUEGO_VIEJO = re.compile(r"\b(?:nba 2k|2k|fifa|fc|madden|pes)\s?(\d{2})\b", re.I)  # juegos de hace años: sin valor
 CREATORS = "https://creators.falabella.com/publisher/campaign/16240/deeplink_generator"
 
 
@@ -596,6 +600,9 @@ def buscar_nuevas(quedan):
                 continue
             if EXCLUIR.search(it.get("title") or ""):
                 continue
+            jv = JUEGO_VIEJO.search(it.get("title") or "")
+            if jv and int(jv.group(1)) < AHORA.year % 100 - 1:
+                continue
             vistos.add(pid)
             cand.append(dict(it, _q=q, _cat=cat))
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
@@ -711,7 +718,7 @@ def armar_oferta(sku, cat, nombre, r, link):
          "knasta": f"https://knasta.cl/detail/{r.get('tienda') or 'falabella'}/{sku}/x",
          "foto": r["foto"] or f"https://media.falabella.com/falabellaCL/{sku}_1/w=400,h=400,fit=pad",
          "verificado": AHORA.strftime(FMT), "vence": (AHORA + timedelta(hours=horas)).strftime(FMT)}
-    if cat == "Juguetes y niños":
+    if cat == "Niños y juguetes":
         o["colecciones"] = ["Regalos para niños"]
     if r.get("extra"):
         o["extra"] = r["extra"]

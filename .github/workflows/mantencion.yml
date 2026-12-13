@@ -28,6 +28,7 @@ jobs:
         run: python3 scripts/sitio.py vigilar
       - name: Páginas para compartir, mapa del sitio y robots
         run: |
+          python3 scripts/categorias.py
           python3 scripts/sitio.py paginas
           python3 scripts/guias.py
           python3 scripts/portada.py
