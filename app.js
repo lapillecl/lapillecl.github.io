@@ -12,6 +12,22 @@
   var deals = [], traps = [];
   var $ = function (id) { return document.getElementById(id); };
 
+  // ---------- Lista de deseos (sin cuentas: se guarda en el navegador y se comparte por link) ----------
+  var LKEY = "lapille_lista";
+  function getLista() { try { var v = JSON.parse(localStorage.getItem(LKEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function setLista(v) { try { localStorage.setItem(LKEY, JSON.stringify(v.slice(0, 40))); } catch (e) {} }
+  function enLista(id) { return getLista().indexOf(id) >= 0; }
+  var ICON_HEART = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.3 3.2 5 6.5 5c2 0 3.3 1.1 4.1 2.3h2.8C14.2 6.1 15.5 5 17.5 5c3.3 0 5.2 3.3 3.7 6.4C19 15.6 12 20 12 20z"/></svg>';
+  function toast(msg) {
+    var el = $("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove("on"); }, 2200);
+  }
+  function pillLista() {
+    var n = getLista().length, el = $("mi-lista");
+    if (!el) { el = document.createElement("a"); el.id = "mi-lista"; el.className = "wish-pill"; el.href = "lista.html"; document.body.appendChild(el); }
+    el.innerHTML = "🎁 Mi lista <b>" + n + "</b>"; el.hidden = n === 0;
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -123,6 +139,7 @@
           : '<div class="verdict v-buy">' + ICON_CHECK + '<span><strong>Compra.</strong> ' + esc(o.porque) + '</span></div>') +
         (o.pedidos > 1 ? '<span class="pill">Lo pidieron ' + o.pedidos + ' personas</span>' : "") +
         '<div class="actions"><a class="btn ' + (o.veredicto === "buen" ? "btn-ink" : "btn-accent") + '" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener">Ver oferta ' + ICON_OUT + '</a>' +
+        '<button type="button" class="icon-btn wish" data-wish="' + esc(o.id) + '" aria-pressed="' + enLista(o.id) + '" aria-label="Agregar a mi lista de deseos" title="Lo quiero">' + ICON_HEART + '</button>' +
         '<a class="icon-btn" href="' + esc(shareHref(o)) + '" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp">' + ICON_SHARE + '</a></div>' +
         why(o) +
       '</div></article>';
@@ -234,6 +251,14 @@
         if (o) medir("clic/" + slug(o.categoria) + "/" + o.veredicto + "/" + o.id, o.nombre);
         return;
       }
+      var w = e.target.closest("[data-wish]");
+      if (w) {
+        var wid = w.getAttribute("data-wish"), l = getLista(), i = l.indexOf(wid);
+        if (i >= 0) { l.splice(i, 1); toast("Lo sacaste de tu lista"); }
+        else { l.push(wid); toast("Agregado a tu lista de deseos 🎁"); medir("lista/agregar/" + wid, "Lista: agregar"); }
+        setLista(l); w.setAttribute("aria-pressed", String(i < 0)); pillLista();
+        return;
+      }
       var b = e.target.closest("[data-cat],[data-precio],[data-coll],[data-solo],#limpiar");
       if (!b) return;
       if (b.id === "limpiar") { state.cat = state.precio = state.coleccion = state.q = ""; state.solo = false; $("q").value = ""; }
@@ -276,7 +301,7 @@
     var all = prep(Array.isArray(raw) ? raw : []);
     deals = all.filter(function (o) { return o.veredicto !== "espera"; });
     traps = all.filter(function (o) { return o.veredicto === "espera"; });
-    renderControls(); renderGrid(); renderTraps();
+    renderControls(); renderGrid(); renderTraps(); pillLista();
     if (location.hash.indexOf("#o-") === 0) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   }
 

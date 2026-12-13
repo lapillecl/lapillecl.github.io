@@ -98,9 +98,39 @@ def normalizar(ofertas):
     return out, cambios
 
 
+def codigo(i):
+    """Mismo código corto que usa lista.js (djb2 en base 36, 6 caracteres)."""
+    h = 5381
+    for ch in i:
+        h = ((h * 33) ^ ord(ch)) & 0xFFFFFFFF
+    n, s = h, ""
+    while n:
+        n, r = divmod(n, 36)
+        s = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + s
+    return ("000000" + (s or "0"))[-6:]
+
+
+def registrar_vistas(ofertas, ruta="ofertas-vistas.json", dias=60):
+    """Guarda nombre y foto de cada oferta publicada (60 días) para las listas de deseos compartidas."""
+    from datetime import datetime, timedelta, timezone
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    try:
+        vistas = json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        vistas = {}
+    for o in ofertas:
+        vistas[codigo(str(o.get("id", "")))] = {"id": o.get("id"), "n": o.get("nombre", "")[:90], "f": o.get("foto", ""), "v": hoy}
+    corte = (datetime.now(timezone.utc) - timedelta(days=dias)).strftime("%Y-%m-%d")
+    vistas = {k: v for k, v in vistas.items() if v.get("v", hoy) >= corte}
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(vistas, f, ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
     ofertas = json.load(open("ofertas.json", encoding="utf-8"))
     nuevas, cambios = normalizar(ofertas)
+    if "--ver" not in sys.argv:
+        registrar_vistas(nuevas)
     print("\n".join(cambios) or "Sin cambios de categoría.")
     if "--ver" not in sys.argv:
         with open("ofertas.json", "w", encoding="utf-8") as f:

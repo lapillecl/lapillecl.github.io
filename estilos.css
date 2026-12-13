@@ -204,3 +204,14 @@ details a{color:var(--muted)}
   .canal h2{font-size:24px}
   .canal .btn,.card-form .btn{width:100%}
 }
+
+/* Lista de deseos */
+.icon-btn.wish{color:#C9CFDB}.icon-btn.wish[aria-pressed="true"]{color:#E0245E;border-color:#F4B6C8;background:#FFF2F6}
+.wish-pill{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.wish-pill:hover{color:#fff;background:#000}.wish-pill b{background:#E0245E;border-radius:999px;padding:1px 8px;margin-left:4px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-weight:600;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.lista-head{padding:28px 0 8px}.lista-head h1{margin:0 0 6px}.lista-head p{margin:0;color:var(--muted,#555)}
+.lista-share{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.lista-share input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line-2);border-radius:10px;font:inherit}
+.card.terminada{opacity:.55}.quitar{background:none;border:0;color:#888;text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+.lista-cta{margin:28px 0;padding:20px;border-radius:14px;background:var(--hero);text-align:center}

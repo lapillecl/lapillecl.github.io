@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de deseos · La Pillé</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Una lista de deseos con ofertas reales, verificadas con su historial de precios.">
+<meta property="og:title" content="🎁 Mi lista de deseos en La Pillé">
+<meta property="og:description" content="Todas son ofertas reales, verificadas con su historial de precios. Así que no hay excusa 😉">
+<meta property="og:image" content="https://lapille.cl/compartir.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icono-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-row"><a href="./" class="brand"><span class="brand-name">La Pillé</span><span class="brand-tag">Descuentos reales, sin inflar</span></a></div></header>
+<main class="wrap">
+<div class="lista-head" id="cabeza"><h1>🎁 Lista de deseos</h1><p>Cargando…</p></div>
+<div class="lista-share" id="compartir" hidden>
+  <input id="nombre" maxlength="30" placeholder="Tu nombre (aparece en el link)" aria-label="Tu nombre">
+  <button type="button" class="btn btn-accent" id="wa">Enviar por WhatsApp</button>
+  <button type="button" class="btn btn-line" id="copiar">Copiar link</button>
+</div>
+<section class="grid" id="grid" aria-live="polite"></section>
+<div class="lista-cta" id="cta"></div>
+</main>
+<footer class="foot"><div class="wrap foot-row"><div><span class="brand-name brand-sm">La Pillé</span><p>La Pillé es un sitio independiente y no representa a ninguna tienda.</p></div><nav class="foot-nav" aria-label="Pie de página"><a href="tendencias.html">Tendencias</a><a href="guias.html">Guías</a><a href="como-saber-si-un-descuento-es-real.html">¿Descuento real?</a><a href="como-verificamos.html">Cómo verificamos</a><a href="terminos.html">Términos</a></nav></div></footer>
+<script src="config.js"></script>
+<script src="lista.js"></script>
+</body>
+</html>
