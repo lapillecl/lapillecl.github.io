@@ -1,5 +1,248 @@
 [
  {
+  "id": "botella-termica-1000ml-zola-verde-menta--16990",
+  "nombre": "Botella Termica 1000ml Zola Verde Menta Zola Outdoors",
+  "categoria": "Zapatillas y deporte",
+  "precio": 16990,
+  "minimo": 29990,
+  "habitual": 29990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 83 días era $29.990.",
+  "link": "https://creators.falabella.com/-6ixT",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/132063721",
+  "knasta": "https://knasta.cl/detail/falabella/132063721/x",
+  "foto": "https://media.falabella.com/falabellaCL/132063722_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z"
+ },
+ {
+  "id": "bicicleta-equilibrio-sin-pedales-de-apre-19900",
+  "nombre": "Bicicleta Equilibrio Sin Pedales De Aprendizaje Negro",
+  "categoria": "Zapatillas y deporte",
+  "precio": 19900,
+  "minimo": 33990,
+  "habitual": 33990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $33.990.",
+  "link": "https://creators.falabella.com/-6ixU",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/122869943",
+  "knasta": "https://knasta.cl/detail/falabella/122869943/x",
+  "foto": "https://media.falabella.com/falabellaCL/122869944_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z"
+ },
+ {
+  "id": "zapatilla-mujer-zapatillas-handball-spez-59990",
+  "nombre": "Zapatilla Mujer Zapatillas Handball Spezial Amarillo Adidas",
+  "categoria": "Zapatillas y deporte",
+  "precio": 59990,
+  "minimo": 99990,
+  "habitual": 99990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 53 días era $99.990.",
+  "link": "https://creators.falabella.com/-6ixV",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/156548849",
+  "knasta": "https://knasta.cl/detail/falabella/156548849/x",
+  "foto": "https://media.falabella.com/falabellaCL/156548849_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z"
+ },
+ {
+  "id": "zapatillas-gazelle-indoor-adidas-69990",
+  "nombre": "Zapatillas Gazelle Indoor Adidas",
+  "categoria": "Zapatillas y deporte",
+  "precio": 69990,
+  "minimo": 99990,
+  "habitual": 99990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 53 días era $99.990.",
+  "link": "https://creators.falabella.com/-6ixW",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143890260",
+  "knasta": "https://knasta.cl/detail/falabella/143890260/x",
+  "foto": "https://media.falabella.com/falabellaCL/143890260_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z"
+ },
+ {
+  "id": "bicicleta-infantil-barbie-16-blanco-bian-99900",
+  "nombre": "Bicicleta Infantil Barbie 16 Blanco Bianchi",
+  "categoria": "Juguetes y niños",
+  "precio": 99900,
+  "minimo": 99900,
+  "habitual": 139900,
+  "veredicto": "compra",
+  "porque": "En su precio más bajo de los últimos 53 días y 29% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6ixX",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17525133",
+  "knasta": "https://knasta.cl/detail/falabella/17525133/x",
+  "foto": "https://media.falabella.com/falabellaCL/17525133_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
+ },
+ {
+  "id": "mochila-mujer-xtrem-16990",
+  "nombre": "Mochila Mujer Xtrem",
+  "categoria": "Moda y accesorios",
+  "precio": 16990,
+  "minimo": 18990,
+  "habitual": 21990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 83 días era $18.990.",
+  "link": "https://creators.falabella.com/-6ixY",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147086796",
+  "knasta": "https://knasta.cl/detail/falabella/147086796/x",
+  "foto": "https://media.falabella.com/falabellaCL/147086797_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z"
+ },
+ {
+  "id": "lentes-de-sol-nomad-green-mauram-34990",
+  "nombre": "Lentes de sol Nomad Green Mauram",
+  "categoria": "Moda y accesorios",
+  "precio": 34990,
+  "minimo": 29990,
+  "habitual": 79990,
+  "veredicto": "buen-precio",
+  "porque": "56% bajo su precio habitual de $79.990.",
+  "link": "https://creators.falabella.com/-6ixZ",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/150422361",
+  "knasta": "https://knasta.cl/detail/falabella/150422361/x",
+  "foto": "https://media.falabella.com/falabellaCL/150422362_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "mi-mochila-de-aventura-dora-20990",
+  "nombre": "Mi Mochila De Aventura Dora",
+  "categoria": "Moda y accesorios",
+  "precio": 20990,
+  "minimo": 17490,
+  "habitual": 34990,
+  "veredicto": "buen-precio",
+  "porque": "40% bajo su precio habitual de $34.990.",
+  "link": "https://creators.falabella.com/-6iy0",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80615153",
+  "knasta": "https://knasta.cl/detail/falabella/80615153/x",
+  "foto": "https://media.falabella.com/falabellaCL/80615153_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "bicicleta-de-balance-2way-next-kinderkra-39990",
+  "nombre": "Bicicleta de Balance 2way Next Kinderkraft",
+  "categoria": "Zapatillas y deporte",
+  "precio": 39990,
+  "minimo": 36990,
+  "habitual": 49990,
+  "veredicto": "buen-precio",
+  "porque": "20% bajo su precio habitual de $49.990.",
+  "link": "https://creators.falabella.com/-6iy2",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151579853",
+  "knasta": "https://knasta.cl/detail/falabella/151579853/x",
+  "foto": "https://media.falabella.com/falabellaCL/151579854_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "zapatillas-dropset-base-adidas-47990",
+  "nombre": "Zapatillas Dropset Base Adidas",
+  "categoria": "Zapatillas y deporte",
+  "precio": 47990,
+  "minimo": 38990,
+  "habitual": 59990,
+  "veredicto": "buen-precio",
+  "porque": "20% bajo su precio habitual de $59.990.",
+  "link": "https://creators.falabella.com/-6iy1",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/144699003",
+  "knasta": "https://knasta.cl/detail/falabella/144699003/x",
+  "foto": "https://media.falabella.com/falabellaCL/144699003_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "lentes-de-sol-havana-polarizados-skecher-29990",
+  "nombre": "Lentes de Sol Havana Polarizados Skechers",
+  "categoria": "Moda y accesorios",
+  "precio": 29990,
+  "minimo": 29990,
+  "habitual": 36990,
+  "veredicto": "buen-precio",
+  "porque": "19% bajo su precio habitual de $36.990.",
+  "link": "https://creators.falabella.com/-6iy3",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/154569427",
+  "knasta": "https://knasta.cl/detail/falabella/154569427/x",
+  "foto": "https://media.falabella.com/falabellaCL/154569428_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "mochila-bridge-2sx-negro-saxoline-21990",
+  "nombre": "Mochila Bridge 2Sx Negro Saxoline",
+  "categoria": "Moda y accesorios",
+  "precio": 21990,
+  "minimo": 21990,
+  "habitual": 26990,
+  "veredicto": "buen-precio",
+  "porque": "19% bajo su precio habitual de $26.990.",
+  "link": "https://creators.falabella.com/-6iy4",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17104390",
+  "knasta": "https://knasta.cl/detail/falabella/17104390/x",
+  "foto": "https://media.falabella.com/falabellaCL/17104390_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "billetera-de-cuero-clasica-27990",
+  "nombre": "Billetera de Cuero Clásica",
+  "categoria": "Moda y accesorios",
+  "precio": 27990,
+  "minimo": 27990,
+  "habitual": 33990,
+  "veredicto": "buen-precio",
+  "porque": "18% bajo su precio habitual de $33.990.",
+  "link": "https://creators.falabella.com/-6iy5",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147880369",
+  "knasta": "https://knasta.cl/detail/falabella/147880369/x",
+  "foto": "https://media.falabella.com/falabellaCL/147880370_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "zapatilla-urbanas-hombre-suede-xl-verde--75590",
+  "nombre": "Zapatilla Urbanas Hombre Suede Xl Verde Puma",
+  "categoria": "Zapatillas y deporte",
+  "precio": 75590,
+  "minimo": 75590,
+  "habitual": 89990,
+  "veredicto": "buen-precio",
+  "porque": "16% bajo su precio habitual de $89.990.",
+  "link": "https://creators.falabella.com/-6iy6",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153454443",
+  "knasta": "https://knasta.cl/detail/falabella/153454443/x",
+  "foto": "https://media.falabella.com/falabellaCL/153454443_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
+  "id": "lentes-de-sol-unisex-adulto-york-35990",
+  "nombre": "Lentes de Sol Unisex Adulto York",
+  "categoria": "Moda y accesorios",
+  "precio": 35990,
+  "minimo": 35990,
+  "habitual": 41990,
+  "veredicto": "buen-precio",
+  "porque": "14% bajo su precio habitual de $41.990.",
+  "link": "https://creators.falabella.com/-6iy7",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/136098177",
+  "knasta": "https://knasta.cl/detail/falabella/136098177/x",
+  "foto": "https://media.falabella.com/falabellaCL/136098178_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-17T16:11:22Z"
+ },
+ {
   "id": "perfume-lancome-idole-85990",
   "nombre": "Perfume mujer Lancôme Idôle EDP 100 ml",
   "categoria": "Belleza",
@@ -31,29 +274,10 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80644009/Familia-De-Thestr-Lego/80644009",
   "knasta": "https://knasta.cl/detail/falabella/80644009/x",
   "foto": "https://media.falabella.com/falabellaCL/80644009_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z",
   "colecciones": [
    "Regalos para niños"
-  ]
- },
- {
-  "id": "short-macron-mujer-17990",
-  "nombre": "Short deportivo con calza Macron mujer",
-  "categoria": "Zapatillas y deporte",
-  "precio": 17990,
-  "minimo": 20990,
-  "habitual": 20990,
-  "veredicto": "buen-precio",
-  "porque": "El precio más bajo en 90 días: 14% bajo su precio habitual.",
-  "link": "https://creators.falabella.com/-6fdN",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/129635347/Short-Macron-Con-Calza-Mujer-Gris-Celeste/129635348",
-  "knasta": "https://knasta.cl/detail/falabella/129635347/x",
-  "foto": "https://media.falabella.com/falabellaCL/129635348_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
-  "colecciones": [
-   "Regalos para ella"
   ]
  },
  {
@@ -69,8 +293,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17526205/Alisador-De-Peloelegance-3D-Blue-Gama-Generador-De%20-ones/17526205",
   "knasta": "https://knasta.cl/detail/falabella/17526205/x",
   "foto": "https://media.falabella.com/falabellaCL/17526205_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -88,8 +312,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/158607922/audifonos-bluetooth-sony-wh-ch530-negro/158607923",
   "knasta": "https://knasta.cl/detail/falabella/158607922/x",
   "foto": "https://media.falabella.com/falabellaCL/158607923_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z"
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z"
  },
  {
   "id": "cafetera-oster-espresso-69990",
@@ -104,8 +328,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17324050",
   "knasta": "https://knasta.cl/detail/falabella/17324050/x",
   "foto": "https://media.falabella.com/falabellaCL/17324050_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-14T23:00:03Z"
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z"
  },
  {
   "id": "mancuernas-sportime-30kg-32990",
@@ -120,8 +344,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/127092343",
   "knasta": "https://knasta.cl/detail/falabella/127092343/x",
   "foto": "https://media.falabella.com/falabellaCL/127092344_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-14T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -139,8 +363,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/14972105",
   "knasta": "https://knasta.cl/detail/falabella/14972105/x",
   "foto": "https://media.falabella.com/falabellaCL/14972105_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -177,8 +401,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/146053671",
   "knasta": "https://knasta.cl/detail/falabella/146053671/x",
   "foto": "https://media.falabella.com/falabellaCL/146053672_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-14T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-15T16:11:22Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -213,8 +437,8 @@
   "porque": "Más barata que en los últimos 90 días: 13% bajo su precio habitual.",
   "link": "https://creators.falabella.com/-6efh",
   "foto": "https://media.falabella.com/falabellaCL/6061479_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z",
   "pedidos": 0
  },
  {
@@ -228,8 +452,8 @@
   "porque": "20% bajo su precio habitual de 90 días.",
   "link": "https://creators.falabella.com/-6egC",
   "foto": "https://media.falabella.com/falabellaCL/144332424_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z",
   "pedidos": 0
  },
  {
@@ -243,8 +467,8 @@
   "porque": "Más barato que su mínimo de 90 días: 13% bajo su precio habitual.",
   "link": "https://creators.falabella.com/-6egE",
   "foto": "https://media.falabella.com/falabellaCL/113953764_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z",
   "pedidos": 0
  },
  {
@@ -258,8 +482,8 @@
   "porque": "Bajó a $72.990: 19% bajo su precio habitual de $89.990.",
   "link": "https://creators.falabella.com/-6egH",
   "foto": "https://media.falabella.com/falabellaCL/115660684_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-12T23:00:03Z",
-  "vence": "2026-12-19T23:00:03Z",
+  "verificado": "2026-12-13T16:11:22Z",
+  "vence": "2026-12-20T16:11:22Z",
   "pedidos": 0,
   "colecciones": [
    "Regalos para niños"
