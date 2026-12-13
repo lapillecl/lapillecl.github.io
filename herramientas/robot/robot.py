@@ -494,6 +494,184 @@ def tg_avisar(cfg, texto):
 
 
 # =====================================================================
+# Historias de Instagram (sin Claude): imágenes 1080x1920 con el estilo de la web, enviadas a Lucas por Telegram
+# =====================================================================
+SITIO_WEB = "https://lapille.cl"
+HASHTAGS_FAL = "#Publicidad #CreatorsF #EnlaceReferido #OpiniónPersonal"
+TEMA_DIA = {0: "tendencias", 2: "bajo20", 4: "lista", 5: "bajo20", 6: "lista"}  # lunes, miércoles, viernes, sábado, domingo
+H_CSS = """<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#141B2D;color:#fff;font-family:Inter,system-ui,sans-serif}
+.pad{position:absolute;inset:0;padding:200px 80px 340px;display:flex;flex-direction:column}.marca{display:flex;align-items:center;gap:18px;font-size:44px;font-weight:900;letter-spacing:-.03em}
+.logo{width:72px;height:72px;border-radius:18px;background:#22304D;display:flex;align-items:center;justify-content:center}
+.logo i{width:42px;height:14px;border-radius:7px;background:#8FD0A6;position:relative;display:block}
+.logo i:before{content:"";position:absolute;left:-4px;top:-7px;width:28px;height:28px;border-radius:50%;background:#fff}
+.kick{margin-top:48px;font-size:34px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8FD0A6}
+h1{margin:14px 0 0;font-size:84px;line-height:1.02;font-weight:900;letter-spacing:-.04em}
+.card{margin-top:44px;background:#fff;color:#141B2D;border-radius:40px;overflow:hidden}
+.foto{height:540px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative}
+.foto img{max-width:88%;max-height:500px;object-fit:contain}
+.tag{position:absolute;left:32px;top:32px;background:#141B2D;color:#8FD0A6;font-weight:900;font-size:36px;padding:12px 26px;border-radius:999px}
+.info{padding:34px 44px 44px;border-top:2px solid #EEF0F4}.nombre{font-size:42px;font-weight:700;line-height:1.2}
+.precios{margin-top:18px;display:flex;align-items:baseline;gap:22px}.precio{font-size:104px;font-weight:900;letter-spacing:-.04em}
+.hab{font-size:44px;color:#8A93A6;text-decoration:line-through}.ahorro{margin-top:6px;font-size:38px;font-weight:800;color:#1F7A4D}
+.cupon{margin-top:18px;background:#FFF4E4;color:#7A3D00;border-radius:22px;padding:18px 26px;font-size:36px;font-weight:800}
+.pie{margin-top:auto;padding-top:30px;font-size:38px;font-weight:700;color:#C3CAD6}
+.pie b{color:#fff}.hash{margin-top:14px;font-size:26px;color:#8A93A6}
+.lista{margin-top:40px;display:flex;flex-direction:column;gap:22px}
+.fila{background:#1E2740;border-radius:28px;padding:26px 30px;display:flex;align-items:center;gap:26px}
+.fila img{width:140px;height:140px;border-radius:20px;background:#fff;object-fit:contain;flex:none}
+.fila .t{font-size:38px;font-weight:800;line-height:1.15}.fila .s{margin-top:6px;font-size:30px;font-weight:600;color:#C3CAD6}
+.pill{display:inline-block;margin-top:10px;font-size:28px;font-weight:800;padding:6px 16px;border-radius:999px}
+.p-buy{background:#E4F4EA;color:#0B5A2E}.p-ok{background:#E8EEFA;color:#1E3A78}.p-none{background:#2B3654;color:#C3CAD6}
+.grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.g{background:#fff;color:#141B2D;border-radius:30px;overflow:hidden}
+.g .im{height:290px;display:flex;align-items:center;justify-content:center}.g img{max-width:86%;max-height:260px;object-fit:contain}
+.g .tx{padding:18px 24px 24px;border-top:2px solid #EEF0F4}.g .p{font-size:52px;font-weight:900;letter-spacing:-.03em}.g .n{font-size:26px;font-weight:600;line-height:1.25;height:64px;overflow:hidden}
+.corazon{margin-top:60px;font-size:240px;line-height:1;color:#E0245E}.big{font-size:44px;line-height:1.35;color:#C3CAD6;margin-top:30px}.big b{color:#fff}
+</style>"""
+
+
+def _h(s):
+    return (str(s or "")).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _marca():
+    return '<div class="marca"><span class="logo"><i></i></span>La Pillé</div>'
+
+
+def _es_fal(o):
+    return "falabella" in (o.get("tiendaUrl", "") + o.get("link", ""))
+
+
+def historia_producto(o, n, total):
+    ahorro = (o.get("habitual") or 0) - o["precio"]
+    ex = o.get("extra") or {}
+    cupon = f'<div class="cupon">Queda en {pesos(ex["precio"])} {_h(ex.get("texto", ""))}</div>' if ex.get("precio") and ex["precio"] < o["precio"] else ""
+    pille = o.get("veredicto") == "compra"
+    return f"""<!doctype html><html><head><meta charset="utf-8">{H_CSS}</head><body><div class="pad">{_marca()}
+<div class="kick">{'Pillé del día' if pille else 'Buen precio verificado'} · {n}/{total}</div>
+<div class="card"><div class="foto"><img src="{_h(o.get('foto'))}"><span class="tag">{'🔥 Pillé' if pille else 'Buen precio'}</span></div>
+<div class="info"><div class="nombre">{_h(o['nombre'][:80])}</div>
+<div class="precios"><span class="precio">{pesos(o['precio'])}</span>{f'<span class="hab">{pesos(o["habitual"])}</span>' if ahorro > 0 else ''}</div>
+{f'<div class="ahorro">Ahorras {pesos(ahorro)} vs. su precio habitual</div>' if ahorro > 0 else ''}{cupon}</div></div>
+<div class="pie">Verificado con su historial de 90 días · <b>Toca el link 👇</b></div>
+{f'<div class="hash">{HASHTAGS_FAL}</div>' if _es_fal(o) else ''}</div></body></html>"""
+
+
+def historia_tendencias(terminos, ofertas):
+    filas = []
+    for t in terminos:
+        ps = [w.lower() for w in t.get("palabras", [t["termino"]])]
+        cand = [o for o in ofertas if any(w in o.get("nombre", "").lower() for w in ps)]
+        cand.sort(key=lambda o: (o.get("veredicto") != "compra", o["precio"] / max(o.get("habitual") or o["precio"], 1)))
+        if cand:
+            o = cand[0]
+            pill = f'<span class="pill {"p-buy" if o.get("veredicto") == "compra" else "p-ok"}">{"🔥 Hoy a buen precio" if o.get("veredicto") == "compra" else "👍 Buen precio"} · {pesos(o["precio"])}</span>'
+            img = f'<img src="{_h(o.get("foto"))}">'
+        else:
+            pill, img = '<span class="pill p-none">Sin oferta real hoy</span>', ""
+        filas.append(f'<div class="fila">{img}<div><div class="t">{_h(t["termino"])}</div><div class="s">{_h(t.get("detalle", ""))}</div>{pill}</div></div>')
+        if len(filas) == 4:
+            break
+    return f"""<!doctype html><html><head><meta charset="utf-8">{H_CSS}</head><body><div class="pad">{_marca()}
+<div class="kick">Lo más buscado esta semana</div><h1>¿Conviene comprarlo hoy?</h1><div class="lista">{''.join(filas)}</div>
+<div class="pie">Todo el ranking con su veredicto · <b>Toca el link 👇</b></div></div></body></html>"""
+
+
+def historia_bajo20(ofertas):
+    xs = sorted([o for o in ofertas if o["precio"] < 20000 and o.get("foto")],
+                key=lambda o: (o.get("veredicto") != "compra", o["precio"] / max(o.get("habitual") or o["precio"], 1)))[:4]
+    if len(xs) < 4:
+        return None
+    gs = "".join(f'<div class="g"><div class="im"><img src="{_h(o.get("foto"))}"></div><div class="tx"><div class="p">{pesos(o["precio"])}</div>'
+                 f'<div class="n">{_h(o["nombre"][:60])}</div></div></div>' for o in xs)
+    return f"""<!doctype html><html><head><meta charset="utf-8">{H_CSS}</head><body><div class="pad">{_marca()}
+<div class="kick">Regalos con presupuesto</div><h1>Bajo $20.000 y con descuento real</h1><div class="grid">{gs}</div>
+<div class="pie">Más regalos bajo $20 mil · <b>Toca el link 👇</b></div></div></body></html>"""
+
+
+def historia_lista():
+    return f"""<!doctype html><html><head><meta charset="utf-8">{H_CSS}</head><body><div class="pad">{_marca()}
+<div class="kick">Nuevo en La Pillé</div><h1>Arma tu lista de deseos y compártela.</h1><div class="corazon">♥</div>
+<div class="big">Marca con ♥ lo que te gusta y mándale el link a quien te va a regalar.<br><br><b>Son todas ofertas reales, verificadas con su historial de precios. Así que no hay excusa 😉</b></div>
+<div class="pie">Arma la tuya · <b>Toca el link 👇</b></div></div></body></html>"""
+
+
+def tg_foto(cfg, ruta, caption):
+    tok, chat = cfg.get("TELEGRAM_BOT_TOKEN"), tg_chat(cfg)
+    if not tok or not chat:
+        return False
+    limite = "----lapille" + str(int(time.time()))
+    partes = []
+    for k, v in (("chat_id", str(chat)), ("caption", caption[:1000])):
+        partes.append(f'--{limite}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    partes.append(f'--{limite}\r\nContent-Disposition: form-data; name="document"; filename="{os.path.basename(ruta)}"\r\n'
+                  f'Content-Type: image/png\r\n\r\n'.encode() + open(ruta, "rb").read() + b"\r\n")
+    partes.append(f"--{limite}--\r\n".encode())
+    st, _, _ = pedir(f"https://api.telegram.org/bot{tok}/sendDocument", {"Content-Type": f"multipart/form-data; boundary={limite}"},
+                     b"".join(partes), "POST", 60)
+    return st == 200
+
+
+def generar_historias(ofertas, cfg, enviar=True):
+    """Arma 3 historias de producto (Pillé del día, sin repetir en 7 días) + 1 temática según el día, y se las manda a Lucas."""
+    if not NAV or not NAV.ctx:
+        return
+    hoy = datetime.now()
+    carpeta = os.path.join(CARPETA, "historias", hoy.strftime("%Y-%m-%d"))
+    os.makedirs(carpeta, exist_ok=True)
+    reg_ruta = os.path.join(CARPETA, "historias", "registro.json")
+    try:
+        registro = json.load(open(reg_ruta, encoding="utf-8"))
+    except Exception:
+        registro = {}
+    corte = (hoy - timedelta(days=7)).strftime("%Y-%m-%d")
+    registro = {k: v for k, v in registro.items() if v >= corte}
+    vig = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") != "espera" and o.get("foto")]
+    cand = [o for o in vig if o["id"] not in registro]
+    cand.sort(key=lambda o: (o.get("veredicto") != "compra", not o.get("extra"), o["precio"] / max(o.get("habitual") or o["precio"], 1)))
+    productos = cand[:3]
+    piezas = [(f"{i + 1:02d}-oferta.png", historia_producto(o, i + 1, len(productos)), o["link"], o) for i, o in enumerate(productos)]
+    tema = TEMA_DIA.get(hoy.weekday())
+    if tema == "tendencias":
+        terminos = (gh_json("herramientas/tendencias.json") or {}).get("terminos", [])
+        if terminos:
+            piezas.append(("04-tendencias.png", historia_tendencias(terminos, vig), f"{SITIO_WEB}/tendencias.html", None))
+    elif tema == "bajo20":
+        h = historia_bajo20(vig)
+        if h:
+            piezas.append(("04-bajo-20-mil.png", h, f"{SITIO_WEB}/guias/regalos-navidad-bajo-20000.html", None))
+    elif tema == "lista":
+        piezas.append(("04-lista-de-deseos.png", historia_lista(), f"{SITIO_WEB}/#ofertas", None))
+    pg = NAV.ctx.new_page()
+    hechas = []
+    try:
+        pg.set_viewport_size({"width": 1080, "height": 1920})
+        for nombre, html, link, o in piezas:
+            pg.set_content(html, wait_until="networkidle", timeout=60000)
+            pg.wait_for_timeout(800)
+            ruta = os.path.join(carpeta, nombre)
+            pg.screenshot(path=ruta, clip={"x": 0, "y": 0, "width": 1080, "height": 1920})
+            hechas.append((ruta, link, o))
+    except Exception as e:
+        print("Historias: no pude generar las imágenes:", e)
+    finally:
+        pg.close()
+    if not hechas:
+        return
+    print(f"Historias de Instagram: {len(hechas)} en {carpeta}")
+    if enviar:
+        tg_avisar(cfg, f"📲 Historias de hoy ({len(hechas)}). Súbelas en orden a Instagram y en cada una pon el sticker de link con el link que va abajo de la imagen.")
+        for ruta, link, o in hechas:
+            nota = f"\n{HASHTAGS_FAL} (ya van en la imagen)" if o and _es_fal(o) else ""
+            tg_foto(cfg, ruta, f"Link para el sticker:\n{link}{nota}")
+    for _, _, o in hechas:
+        if o:
+            registro[o["id"]] = hoy.strftime("%Y-%m-%d")
+    with open(reg_ruta, "w", encoding="utf-8") as f:
+        json.dump(registro, f)
+
+
+# =====================================================================
 # Parte 2 y 3: buscar ofertas nuevas en Knasta, revisar stock y generar links en Creators F
 # =====================================================================
 META_VIGENTES = 200
@@ -1037,6 +1215,7 @@ def fecha(s):
 
 
 def main():
+    global NAV
     if "--configurar" in sys.argv:
         configurar()
         return
@@ -1048,11 +1227,18 @@ def main():
         return
     prueba = "--prueba" in sys.argv
     cfg = leer_env()
+    if "--historias" in sys.argv:  # solo arma las historias con las ofertas publicadas (sin revisar tiendas)
+        NAV = Navegador()
+        try:
+            ofertas, _ = gh_bajar(cfg.get("GITHUB_TOKEN"))
+            generar_historias(ofertas, cfg, enviar="--no-enviar" not in sys.argv)
+        finally:
+            NAV.cerrar()
+        return
     if not cfg.get("GITHUB_TOKEN") and not prueba:
         raise SystemExit("Falta GITHUB_TOKEN en robot.env (ver instrucciones al inicio de este archivo).")
     ofertas, sha = gh_bajar(cfg["GITHUB_TOKEN"])
     print(f"{len(ofertas)} ofertas en el archivo. Revisando en las tiendas...\n")
-    global NAV
     NAV = Navegador()
     try:
         revisar_todo(ofertas, sha, cfg, prueba)
@@ -1212,6 +1398,11 @@ def revisar_todo(ofertas, sha, cfg, prueba):
         gh_subir(cfg["GITHUB_TOKEN"], quedan, sha, f"Rotación automática del {datetime.now().strftime('%d-%m-%Y')}")
         print("\nSubido a GitHub.")
     tg_avisar(cfg, texto)
+    if not freno and "--sin-historias" not in sys.argv:
+        try:
+            generar_historias(quedan, cfg)
+        except Exception as e:
+            print("Historias: falló", e)
 
 
 if __name__ == "__main__":
