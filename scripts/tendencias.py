@@ -5,7 +5,7 @@ Corre en "Mantención del sitio" después de las guías.
 """
 import json, os, sys, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
-from guias import e, pesos, vigente, ver, pct, analitica, SITIO, HOY_CL, MESES  # noqa: E402
+from guias import e, pesos, vigente, ver, pct, analitica, SITIO, HOY_CL, MESES, HEADER, FOOTER  # noqa: E402
 
 
 def norm(s):
@@ -72,13 +72,13 @@ def main():
 <meta property="og:url" content="{SITIO}/tendencias.html"><meta property="og:image" content="{SITIO}/compartir.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="{SITIO}/icono-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="{SITIO}/estilos.css">
 <style>.trends{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}}.trend{{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}}.trend-head{{display:flex;flex-direction:column;gap:2px}}.trend .muted{{font-size:13px}}.v-none{{background:#F3F4F6;color:var(--ink-2)}}</style>
 {script_gc}
 </head>
 <body>
-<header class="top"><div class="wrap top-row"><a href="{SITIO}/" class="brand"><span class="brand-name">La Pillé</span><span class="brand-tag">Descuentos reales, sin inflar</span></a><a href="https://t.me/lapillecl" class="btn btn-ink btn-canal" style="margin-left:auto" target="_blank" rel="noopener"><span>Únete al canal</span></a></div></header>
+{HEADER}
 <main><section class="wrap block">
 <nav class="muted" aria-label="Ruta"><a href="{SITIO}/">Inicio</a> › Tendencias</nav>
 <h1 class="h2 h2-lg">Lo más buscado en Chile esta semana</h1>
@@ -89,7 +89,7 @@ def main():
 </div>
 <p style="margin-top:8px"><a class="btn btn-accent" href="{SITIO}/">Ver todas las ofertas</a> <a class="btn btn-line" href="{SITIO}/guias.html">Guías de regalo</a></p>
 </section></main>
-<footer class="foot"><div class="wrap foot-row"><div><span class="brand-name brand-sm">La Pillé</span><p>La Pillé es un sitio independiente y no representa a ninguna tienda.</p></div><nav class="foot-nav" aria-label="Pie de página"><a href="{SITIO}/tendencias.html">Tendencias</a><a href="{SITIO}/guias.html">Guías</a><a href="{SITIO}/como-saber-si-un-descuento-es-real.html">¿Descuento real?</a><a href="{SITIO}/como-verificamos.html">Cómo verificamos</a><a href="{SITIO}/terminos.html">Términos</a></nav></div></footer>
+{FOOTER}
 </body></html>
 """
     open("tendencias.html", "w", encoding="utf-8").write(html)

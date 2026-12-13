@@ -191,7 +191,8 @@ details a{color:var(--muted)}
   .wrap{padding:0 16px}
   .top{position:static}
   .top-row{gap:12px;padding-top:12px;padding-bottom:12px}
-  .brand{flex-direction:column;gap:2px;flex:1}
+  .brand{flex-direction:row;gap:8px;flex:1}
+  .logo{width:36px;height:36px}
   .brand-name{font-size:26px}
   .brand-tag{font-size:12px}
   .btn-canal{height:40px;padding:0 12px;font-size:14px}

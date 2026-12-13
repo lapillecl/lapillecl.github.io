@@ -2,6 +2,49 @@
  "nota": "Guías permanentes: se llenan solas con las ofertas vigentes que cumplen el filtro (scripts/guias.py). El texto es fijo; las ofertas cambian cada día. Para agregar una guía, sumar un objeto a 'guias'.",
  "guias": [
   {
+   "slug": "regalos-amigo-secreto",
+   "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real",
+   "h1": "Regalos para amigo secreto",
+   "descripcion": "Ideas de regalo para amigo secreto bajo $10.000 y $15.000 en Chile, con su historial de precios revisado: solo descuentos reales.",
+   "intro": "El amigo secreto casi siempre tiene un tope de $10.000 o $15.000, y en ese rango un descuento inflado se nota mucho. Aquí juntamos los regalos bajo $15.000 que revisamos con su historial de precios de 90 días: si el descuento es real, aparece; si no, no.",
+   "filtro": {
+    "precioMax": 15000
+   },
+   "secciones": [
+    {
+     "h2": "Ideas según a quién te tocó",
+     "p": [
+      "<strong>Si no lo conoces mucho:</strong> algo útil y neutro funciona mejor que algo personal. Un termo, un set de belleza unisex, un parlante pequeño o un juego de mesa para compartir.",
+      "<strong>Si es de la oficina:</strong> piensa en el escritorio o en la hora de almuerzo: tazas, organizadores, audífonos o un accesorio para el celular.",
+      "<strong>Si es un niño o niña:</strong> juegos de mesa, sets para pintar o juguetes de baño son apuestas seguras en este rango.",
+      "<strong>Si te tocó alguien de tu familia:</strong> pregúntale por su <a href=\"https://lapille.cl/lista.html\">lista de deseos</a>. Así le das justo lo que quiere, y a buen precio."
+     ]
+    },
+    {
+     "h2": "Cómo estirar el presupuesto",
+     "p": [
+      "Fíjate en el precio final, no en el porcentaje. Un «-50%» sobre un precio inflado puede salir más caro que un «-15%» real.",
+      "Considera el despacho: en compras pequeñas puede costar casi lo mismo que el regalo. Si puedes, junta tu compra con otra cosa o elige retiro en tienda.",
+      "Compra con tiempo: en las últimas semanas antes de Navidad los plazos de entrega se alargan y las ofertas buenas se agotan."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Cuánto se gasta normalmente en un amigo secreto?",
+     "r": "Lo más común es fijar un tope de $10.000 o $15.000. Lo importante es que todos respeten el mismo monto."
+    },
+    {
+     "p": "¿Qué regalar si no conozco a la persona?",
+     "r": "Algo útil y fácil de usar: un termo, un set de cuidado personal, un juego de mesa o un accesorio tecnológico pequeño. Evita tallas y perfumes muy específicos."
+    },
+    {
+     "p": "¿Cómo sé si el descuento de un regalo es real?",
+     "r": "Compara el precio de hoy con lo que costó los últimos 90 días, no con el «precio antes» de la tienda. En esta guía ya lo revisamos por ti. Más detalles en <a href=\"https://lapille.cl/como-saber-si-un-descuento-es-real.html\">cómo saber si un descuento es real</a>."
+    }
+   ]
+  },
+  {
    "slug": "regalos-navidad-bajo-20000",
    "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado",
    "h1": "Regalos de Navidad bajo $20.000",
@@ -9,7 +52,31 @@
    "intro": "El regalo promedio en Chile ronda los $18.000, así que esta es la franja donde más se compra en diciembre. Aquí juntamos los regalos bajo $20.000 que revisamos con su historial de precios de los últimos 90 días: si el descuento es real, aparece; si el «precio de antes» está inflado, no.",
    "filtro": {
     "precioMax": 19999
-   }
+   },
+   "secciones": [
+    {
+     "h2": "Cómo elegir un buen regalo bajo $20.000",
+     "p": [
+      "Piensa primero en la persona y después en la oferta: un regalo barato que no se usa no es un ahorro.",
+      "Las categorías que mejor rinden en este rango son belleza y cuidado personal, juguetes y juegos de mesa, hogar y accesorios de tecnología.",
+      "Revisa el precio final con despacho incluido y la fecha estimada de entrega antes de pagar, sobre todo en la semana antes de Navidad."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Cuándo conviene comprar los regalos de Navidad?",
+     "r": "Mientras antes, mejor: las ofertas que pasan nuestra revisión se agotan rápido y los despachos se alargan en diciembre. Revisa nuestro <a href=\"https://lapille.cl/calendario-de-ofertas.html\">calendario de ofertas</a> para planificar el próximo año."
+    },
+    {
+     "p": "¿Los precios suben antes de Navidad?",
+     "r": "En muchos productos sí, sobre todo juguetes. Por eso comparamos cada precio con su historial de 90 días y no con el «precio antes» de la tienda."
+    },
+    {
+     "p": "¿Qué pasa si una oferta ya no está?",
+     "r": "Las ofertas cambian todos los días. Esta guía se actualiza sola: si una oferta termina, desaparece de la lista."
+    }
+   ]
   },
   {
    "slug": "regalos-para-ninos",
@@ -24,7 +91,27 @@
     "categorias": [
      "Niños y juguetes"
     ]
-   }
+   },
+   "secciones": [
+    {
+     "h2": "Antes de comprar un juguete",
+     "p": [
+      "Revisa la edad recomendada en la caja: es una guía de seguridad, no solo de dificultad.",
+      "Fíjate si necesita pilas o accesorios que se venden aparte.",
+      "Los juguetes son de lo que más sube antes de Navidad. Si el precio de hoy está sobre su precio habitual, te lo decimos."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Cuándo bajan los juguetes?",
+     "r": "Suelen estar más baratos en eventos como el CyberDay o el CyberMonday y en liquidaciones después de Navidad. Cerca del 24 de diciembre y del Día del Niño los precios tienden a subir."
+    },
+    {
+     "p": "¿Qué juguetes regalar si no sé qué le gusta?",
+     "r": "Los juegos de mesa familiares, los sets de bloques y los de arte o manualidades funcionan para casi todas las edades."
+    }
+   ]
   },
   {
    "slug": "regalos-para-el",
@@ -36,7 +123,27 @@
     "colecciones": [
      "Regalos para él"
     ]
-   }
+   },
+   "secciones": [
+    {
+     "h2": "Ideas que casi nunca fallan",
+     "p": [
+      "Zapatillas o ropa deportiva, si sabes su talla. Si no, mejor algo sin talla.",
+      "Tecnología del día a día: audífonos, parlantes, cargadores o accesorios gamer.",
+      "Algo para su panorama favorito: el asado, el deporte, el auto o el escritorio."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Qué regalarle a un hombre que tiene de todo?",
+     "r": "Algo que se gaste o se renueve: un perfume, ropa deportiva, accesorios para su hobby o una mejora de algo que ya usa, como unos audífonos mejores."
+    },
+    {
+     "p": "¿Sirve esta guía para el Día del Padre?",
+     "r": "Sí. Se actualiza todos los días con las ofertas vigentes que pasan nuestra revisión."
+    }
+   ]
   },
   {
    "slug": "regalos-para-ella",
@@ -48,7 +155,27 @@
     "colecciones": [
      "Regalos para ella"
     ]
-   }
+   },
+   "secciones": [
+    {
+     "h2": "Ideas que casi nunca fallan",
+     "p": [
+      "Belleza y cuidado personal: perfumes, sets de regalo y herramientas para el pelo.",
+      "Zapatillas o ropa, si conoces su talla y su estilo.",
+      "Algo para la casa o su rutina: termos, accesorios de cocina o deporte."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Qué regalarle a una mujer que tiene de todo?",
+     "r": "Algo que se renueve o una versión mejor de algo que ya usa: un perfume, un set de cuidado personal o un accesorio para su deporte o su hobby. Si puedes, pídele su <a href=\"https://lapille.cl/lista.html\">lista de deseos</a>."
+    },
+    {
+     "p": "¿Sirve esta guía para el Día de la Madre?",
+     "r": "Sí. Se actualiza todos los días con las ofertas vigentes que pasan nuestra revisión."
+    }
+   ]
   },
   {
    "slug": "zapatillas-en-oferta",
@@ -63,7 +190,27 @@
     "palabras": [
      "zapatilla"
     ]
-   }
+   },
+   "secciones": [
+    {
+     "h2": "Cómo no equivocarte al comprar zapatillas online",
+     "p": [
+      "Revisa la tabla de tallas del modelo: cada marca calza distinto.",
+      "Confirma que quede tu talla antes de enamorarte de la oferta. Nosotros solo publicamos zapatillas con buena disponibilidad de tallas.",
+      "Revisa la política de cambio: en zapatillas es clave por si no te queda."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Cuándo están más baratas las zapatillas?",
+     "r": "Suelen bajar en eventos como el CyberDay, el CyberMonday y el Black Friday, y en liquidaciones de cambio de temporada. Mira el <a href=\"https://lapille.cl/calendario-de-ofertas.html\">calendario de ofertas</a>."
+    },
+    {
+     "p": "¿Por qué hay tantos descuentos inflados en zapatillas?",
+     "r": "Porque el «precio antes» suele ser el precio de lista del modelo, que muchas veces casi no se cobra. Por eso comparamos con lo que costaron de verdad los últimos 90 días."
+    }
+   ]
   },
   {
    "slug": "para-el-calor",
@@ -84,7 +231,22 @@
      "toldo",
      "climatizador"
     ]
-   }
+   },
+   "secciones": [
+    {
+     "h2": "Compra antes de que llegue la ola de calor",
+     "p": [
+      "Ventiladores, piscinas y climatizadores suben de precio y se agotan apenas llegan los días de calor fuerte.",
+      "Revisa el tamaño y el consumo antes de comprar: un ventilador muy chico para la pieza no sirve, aunque esté barato."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Cuándo conviene comprar un ventilador?",
+     "r": "Antes del verano o al final de la temporada, en liquidaciones. En pleno calor la demanda sube y los descuentos son menores."
+    }
+   ]
   }
  ],
  "categorias": {

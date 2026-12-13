@@ -89,7 +89,8 @@ def tarjeta(o, origen):
 </div></article>"""
 
 
-def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra=""):
+def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra="", g=None):
+    contenido, faq_ld = contenido_guia(g or {})
     fecha = f"{HOY_CL.day} de {MESES[HOY_CL.month - 1]} de {HOY_CL.year}"
     gc = analitica()
     script_gc = f'<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
@@ -116,13 +117,13 @@ def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra=""):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141B2D'/%3E%3Cpath d='M14 40h36' stroke='%239FD6B3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='40' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="{SITIO}/estilos.css">
-<script type="application/ld+json">{json.dumps(lista_ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(lista_ld, ensure_ascii=False)}</script>{faq_ld}
 {script_gc}
 </head>
 <body>
-<header class="top"><div class="wrap top-row"><a href="{SITIO}/" class="brand"><span class="brand-name">La Pillé</span><span class="brand-tag">Descuentos reales, sin inflar</span></a><a href="https://t.me/lapillecl" class="btn btn-ink btn-canal" style="margin-left:auto" target="_blank" rel="noopener"><span>Únete al canal</span></a></div></header>
+{HEADER}
 <main>
 <section class="wrap block">
 <nav class="muted" aria-label="Ruta"><a href="{SITIO}/">Inicio</a> › {('<a href="' + SITIO + '/guias.html">Guías</a> › ' + e(h1)) if ruta != "guias.html" else "Guías"}</nav>
@@ -130,15 +131,43 @@ def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra=""):
 <p style="max-width:70ch;color:var(--ink-2);font-size:17px;margin:0">{e(intro)}</p>
 <p class="muted" style="margin:0">Cómo lo hacemos: comparamos el precio de hoy con su historial de 90 días. <strong>Pillé</strong> = el mejor momento para comprar; <strong>Buen precio</strong> = conviene si lo necesitas. <a href="{SITIO}/como-verificamos.html">Cómo verificamos</a>.</p>
 {cuerpo}
+{contenido}
 {extra}
 <p style="margin-top:8px"><a class="btn btn-line" href="{SITIO}/">Ver todas las ofertas</a></p>
 </section>
 </main>
-<footer class="foot"><div class="wrap foot-row"><div><span class="brand-name brand-sm">La Pillé</span><p>La Pillé es un sitio independiente y no representa a ninguna tienda. Los precios pueden cambiar en la tienda en cualquier momento.</p></div><nav class="foot-nav" aria-label="Pie de página"><a href="{SITIO}/tendencias.html">Tendencias</a><a href="{SITIO}/guias.html">Guías</a><a href="{SITIO}/como-saber-si-un-descuento-es-real.html">¿Descuento real?</a><a href="{SITIO}/como-verificamos.html">Cómo verificamos</a><a href="{SITIO}/terminos.html">Términos</a></nav></div></footer>
+{FOOTER}
 <script>document.addEventListener("click",function(ev){{var a=ev.target.closest("a[data-clic]");if(a&&window.goatcounter&&window.goatcounter.count){{window.goatcounter.count({{path:"clic/"+a.getAttribute("data-clic"),title:a.closest("article").querySelector(".name").textContent,event:true}});}}}});</script>
 </body>
 </html>
 """
+
+
+HEADER = f"""<header class="top"><div class="wrap top-row">
+<a href="{SITIO}/" class="brand" aria-label="La Pillé, inicio"><span class="logo" aria-hidden="true"><i></i></span><span class="brand-name">La Pillé</span></a>
+<nav class="nav" aria-label="Principal"><a href="{SITIO}/#ofertas">Ofertas de hoy</a><a href="{SITIO}/guias.html">Guías de regalo</a><a href="{SITIO}/tendencias.html">Lo más buscado</a></nav>
+<a href="{SITIO}/lista.html" class="btn-lista" style="margin-left:auto"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#E0245E"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.3 3.2 5 6.5 5c2 0 3.3 1.1 4.1 2.3h2.8C14.2 6.1 15.5 5 17.5 5c3.3 0 5.2 3.3 3.7 6.4C19 15.6 12 20 12 20z"/></svg>Mi lista</a>
+<a href="https://t.me/lapillecl" class="btn btn-ink btn-canal" target="_blank" rel="noopener"><span>Únete al canal</span></a>
+</div></header>"""
+
+FOOTER = f"""<footer class="foot"><div class="wrap foot-row"><div><span class="brand-name brand-sm">La Pillé</span><p>La Pillé es un sitio independiente y no representa a ninguna tienda. Los precios pueden cambiar en la tienda en cualquier momento.</p></div><nav class="foot-nav" aria-label="Pie de página"><a href="{SITIO}/tendencias.html">Tendencias</a><a href="{SITIO}/guias.html">Guías</a><a href="{SITIO}/calendario-de-ofertas.html">Calendario de ofertas</a><a href="{SITIO}/cyberday.html">CyberDay</a><a href="{SITIO}/como-saber-si-un-descuento-es-real.html">¿Descuento real?</a><a href="{SITIO}/como-verificamos.html">Cómo verificamos</a><a href="{SITIO}/terminos.html">Términos</a></nav></div></footer>
+<nav class="tabbar" aria-label="Secciones"><a href="{SITIO}/#ofertas"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Ofertas</a><a href="{SITIO}/guias.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Guías</a><a href="{SITIO}/tendencias.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>Lo más buscado</a><a href="{SITIO}/lista.html" class="lista"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#E0245E"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.3 3.2 5 6.5 5c2 0 3.3 1.1 4.1 2.3h2.8C14.2 6.1 15.5 5 17.5 5c3.3 0 5.2 3.3 3.7 6.4C19 15.6 12 20 12 20z"/></svg>Mi lista</a></nav>"""
+
+
+def contenido_guia(g):
+    """Texto fijo de la guía (secciones + preguntas frecuentes), para que la página no dependa solo de las ofertas."""
+    partes = []
+    for sec in g.get("secciones", []):
+        partes.append(f'<h2 class="h2" style="margin-top:20px">{e(sec["h2"])}</h2>' + "".join(f'<p style="max-width:70ch;color:var(--ink-2);font-size:16px;margin:8px 0 0">{p}</p>' for p in sec["p"]))
+    faq = g.get("faq", [])
+    if faq:
+        partes.append('<h2 class="h2" style="margin-top:20px">Preguntas frecuentes</h2>' + "".join(
+            f'<details class="faq" style="max-width:70ch;border-bottom:1px solid var(--line, #E6E8EE);padding:12px 0"><summary style="font-weight:700;cursor:pointer;font-size:16px">{e(q["p"])}</summary><p style="color:var(--ink-2);margin:8px 0 0">{q["r"]}</p></details>' for q in faq))
+    ld = ""
+    if faq:
+        ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q["p"], "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", q["r"])}} for q in faq]}, ensure_ascii=False) + "</script>"
+    return "\n".join(partes), ld
 
 
 def otras_guias(cfg, actual):
@@ -159,7 +188,7 @@ def main():
         lista = orden([o for o in ofertas if coincide(o, g["filtro"])])
         ruta = f"guias/{g['slug']}.html"
         with open(ruta, "w", encoding="utf-8") as f:
-            f.write(pagina(g["titulo"], g["h1"], g["descripcion"], g["intro"], lista, ruta, "guia/" + g["slug"], otras_guias(cfg, g["slug"])))
+            f.write(pagina(g["titulo"], g["h1"], g["descripcion"], g["intro"], lista, ruta, "guia/" + g["slug"], otras_guias(cfg, g["slug"]), g))
         rutas.append(ruta)
         resumen.append((g["h1"], ruta, len(lista)))
     cats = []
