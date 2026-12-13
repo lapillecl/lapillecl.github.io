@@ -257,5 +257,35 @@
   "Deporte y aire libre": "Bicicletas, coolers, piscinas, camping y deporte con descuento real, revisados con su historial de precios.",
   "Hogar y cocina": "Cafeteras, freidoras, aspiradoras, decoración y cocina con descuento real, revisados con su historial de precios.",
   "Tecnología y gamer": "Audífonos, parlantes, smartwatch, consolas y juegos con descuento real, revisados con su historial de precios."
+ },
+ "titulosCategoria": {
+  "Niños y juguetes": [
+   "Juguetes en oferta en Chile, con descuento real",
+   "Juguetes y regalos para niños en oferta"
+  ],
+  "Moda y accesorios": [
+   "Ropa y accesorios en oferta en Chile, con descuento real",
+   "Ropa y accesorios en oferta"
+  ],
+  "Calzado": [
+   "Zapatillas y zapatos en oferta en Chile, con descuento real",
+   "Zapatillas y zapatos en oferta"
+  ],
+  "Belleza y perfumes": [
+   "Perfumes y belleza en oferta en Chile, con descuento real",
+   "Perfumes y belleza en oferta"
+  ],
+  "Deporte y aire libre": [
+   "Artículos deportivos y outdoor en oferta en Chile",
+   "Deporte y aire libre en oferta"
+  ],
+  "Hogar y cocina": [
+   "Hogar, cocina y electrodomésticos en oferta en Chile",
+   "Hogar, cocina y electro en oferta"
+  ],
+  "Tecnología y gamer": [
+   "Tecnología y gamer en oferta en Chile, con descuento real",
+   "Tecnología y gamer en oferta"
+  ]
  }
 }

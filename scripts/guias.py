@@ -196,7 +196,8 @@ def main():
         lista = orden([o for o in ofertas if o.get("categoria") == cat and ver(o) != "espera"])
         ruta = f"categoria/{slug(cat)}.html"
         with open(ruta, "w", encoding="utf-8") as f:
-            f.write(pagina(f"{cat} en oferta real", cat, desc, desc + " Revisamos cada precio contra lo que costó los últimos 90 días: si el descuento es real, aparece; si no, no.", lista, ruta, "categoria/" + slug(cat)))
+            titulo, h1 = cfg.get("titulosCategoria", {}).get(cat, [f"{cat} en oferta real", cat])
+            f.write(pagina(titulo, h1, desc, desc + " Revisamos cada precio contra lo que costó los últimos 90 días: si el descuento es real, aparece; si no, no.", lista, ruta, "categoria/" + slug(cat)))
         rutas.append(ruta)
         cats.append((cat, ruta, len(lista)))
 
