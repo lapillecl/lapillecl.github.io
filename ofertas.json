@@ -2,7 +2,7 @@
  {
   "id": "zapatos-hedgehog-3-mid-wp-mujer-rosado-t-101990",
   "nombre": "Zapatos Hedgehog 3 Mid Wp Mujer Rosado The North Face",
-  "categoria": "Moda y accesorios",
+  "categoria": "Calzado",
   "precio": 101990,
   "minimo": 99990,
   "habitual": 169990,
@@ -13,7 +13,10 @@
   "knasta": "https://knasta.cl/detail/falabella/147930908/x",
   "foto": "https://media.falabella.com/falabellaCL/147930908_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T20:04:34Z",
-  "vence": "2026-12-15T20:04:34Z"
+  "vence": "2026-12-15T20:04:34Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "collar-amatista-con-circones-plata-925-m-24990",
@@ -29,7 +32,10 @@
   "knasta": "https://knasta.cl/detail/falabella/111819054/x",
   "foto": "https://media.falabella.com/falabellaCL/111819056_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T20:04:34Z",
-  "vence": "2026-12-15T20:04:34Z"
+  "vence": "2026-12-15T20:04:34Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "french-avenue-vulcan-feu-extrait-eau-de--28090",
