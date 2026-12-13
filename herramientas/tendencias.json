@@ -1,25 +1,198 @@
 {
- "semana": "2026-11-30",
- "nota": "Lo más BUSCADO en Chile (no lo más comprado). Lo actualiza la pasada diaria los lunes con Google Trends (herramientas/tendencias-google.js) y tendencias.mercadolibre.cl. 'palabras' sirve para encontrar nuestras ofertas de ese producto.",
+ "semana": "2026-12-13",
+ "nota": "Lo más BUSCADO en Mercado Libre Chile esta semana (no lo más comprado). Lo actualiza el robot los lunes desde tendencias.mercadolibre.cl. 'palabras' sirve para encontrar nuestras ofertas de ese producto.",
  "terminos": [
-  {"termino": "Set de regalo", "fuente": "google", "indice": 512, "vsAnio": 1.22, "palabras": ["set de regalo", "set regalo", "estuche"]},
-  {"termino": "Piscina inflable", "fuente": "google", "indice": 438, "vsAnio": 1.69, "palabras": ["piscina"]},
-  {"termino": "Calendario de adviento", "fuente": "ml", "detalle": "la búsqueda que más creció esta semana", "palabras": ["adviento"]},
-  {"termino": "Traje de baño", "fuente": "google", "indice": 243, "vsAnio": 1.43, "palabras": ["traje de baño", "bikini"]},
-  {"termino": "Quitasol", "fuente": "google", "indice": 232, "vsAnio": 2.0, "palabras": ["quitasol", "parasol"]},
-  {"termino": "Ventilador", "fuente": "google", "indice": 208, "vsAnio": 2.0, "palabras": ["ventilador"]},
-  {"termino": "Smartwatch", "fuente": "google", "indice": 186, "vsAnio": 0.75, "palabras": ["smartwatch", "reloj inteligente", "smart band"]},
-  {"termino": "Lego", "fuente": "google", "indice": 175, "vsAnio": 1.04, "palabras": ["lego"]},
-  {"termino": "Nintendo Switch", "fuente": "google", "indice": 174, "vsAnio": 1.25, "palabras": ["switch", "nintendo"]},
-  {"termino": "Perfume", "fuente": "google", "indice": 164, "vsAnio": 1.11, "palabras": ["perfume", "eau de"]},
-  {"termino": "Bicicleta", "fuente": "google", "indice": 150, "vsAnio": 1.15, "palabras": ["bicicleta"]},
-  {"termino": "Mesa plegable", "fuente": "ml", "detalle": "entre las que más crecieron esta semana", "palabras": ["mesa plegable"]},
-  {"termino": "Harry Potter", "fuente": "ml", "detalle": "entre las que más crecieron esta semana", "palabras": ["harry potter"]},
-  {"termino": "Silla gamer", "fuente": "ml", "detalle": "entre las más populares", "palabras": ["silla gamer"]},
-  {"termino": "Kindle", "fuente": "ml", "detalle": "entre las más deseadas", "palabras": ["kindle"]},
-  {"termino": "Vestido", "fuente": "google", "indice": 140, "vsAnio": 1.15, "palabras": ["vestido"]},
-  {"termino": "Reloj", "fuente": "google", "indice": 136, "vsAnio": 1.11, "palabras": ["reloj"]},
-  {"termino": "Audífonos", "fuente": "google", "indice": 130, "vsAnio": 0.94, "palabras": ["audífono", "audifono"]},
-  {"termino": "Zapatillas", "fuente": "google", "indice": 120, "vsAnio": 1.43, "palabras": ["zapatilla"]}
+  {
+   "termino": "Ventilador portatil",
+   "fuente": "ml",
+   "detalle": "1ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "ventilador portatil"
+   ]
+  },
+  {
+   "termino": "Harry potter",
+   "fuente": "ml",
+   "detalle": "2ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "harry potter"
+   ]
+  },
+  {
+   "termino": "Katseye",
+   "fuente": "ml",
+   "detalle": "3ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "katseye"
+   ]
+  },
+  {
+   "termino": "Snoopy",
+   "fuente": "ml",
+   "detalle": "4ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "snoopy"
+   ]
+  },
+  {
+   "termino": "Regalos mujer",
+   "fuente": "ml",
+   "detalle": "5ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "regalos mujer"
+   ]
+  },
+  {
+   "termino": "One piece",
+   "fuente": "ml",
+   "detalle": "7ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "one piece"
+   ]
+  },
+  {
+   "termino": "Mochila hombre",
+   "fuente": "ml",
+   "detalle": "8ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "mochila hombre"
+   ]
+  },
+  {
+   "termino": "Regalo hombre",
+   "fuente": "ml",
+   "detalle": "9ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "regalo hombre"
+   ]
+  },
+  {
+   "termino": "Hello kitty",
+   "fuente": "ml",
+   "detalle": "10ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "hello kitty"
+   ]
+  },
+  {
+   "termino": "Iphone 15 plus",
+   "fuente": "ml",
+   "detalle": "1ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "iphone 15 plus"
+   ]
+  },
+  {
+   "termino": "Iphone 13",
+   "fuente": "ml",
+   "detalle": "3ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "iphone 13"
+   ]
+  },
+  {
+   "termino": "Iphone 11",
+   "fuente": "ml",
+   "detalle": "4ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "iphone 11"
+   ]
+  },
+  {
+   "termino": "Album del mundial",
+   "fuente": "ml",
+   "detalle": "5ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "album del mundial"
+   ]
+  },
+  {
+   "termino": "Iphone 11 128 gb",
+   "fuente": "ml",
+   "detalle": "6ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "iphone 11 128 gb"
+   ]
+  },
+  {
+   "termino": "Album del mundial 2026 tapa dura",
+   "fuente": "ml",
+   "detalle": "7ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "album del mundial 2026 tapa dura"
+   ]
+  },
+  {
+   "termino": "Iphone 15 pro",
+   "fuente": "ml",
+   "detalle": "8ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "iphone 15 pro"
+   ]
+  },
+  {
+   "termino": "Iphone 15 pro max",
+   "fuente": "ml",
+   "detalle": "9ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "iphone 15 pro max"
+   ]
+  },
+  {
+   "termino": "Playstation 5",
+   "fuente": "ml",
+   "detalle": "12ª búsqueda más deseada de la semana en Mercado Libre",
+   "palabras": [
+    "playstation 5"
+   ]
+  },
+  {
+   "termino": "Kindle",
+   "fuente": "ml",
+   "detalle": "1ª búsqueda más popular de la semana en Mercado Libre",
+   "palabras": [
+    "kindle"
+   ]
+  },
+  {
+   "termino": "Consola nintendo switch",
+   "fuente": "ml",
+   "detalle": "2ª búsqueda más popular de la semana en Mercado Libre",
+   "palabras": [
+    "consola nintendo switch"
+   ]
+  },
+  {
+   "termino": "Macbook air m1",
+   "fuente": "ml",
+   "detalle": "4ª búsqueda más popular de la semana en Mercado Libre",
+   "palabras": [
+    "macbook air m1"
+   ]
+  },
+  {
+   "termino": "Notebook gamer msi",
+   "fuente": "ml",
+   "detalle": "5ª búsqueda más popular de la semana en Mercado Libre",
+   "palabras": [
+    "notebook gamer msi"
+   ]
+  },
+  {
+   "termino": "Alexa",
+   "fuente": "ml",
+   "detalle": "6ª búsqueda más popular de la semana en Mercado Libre",
+   "palabras": [
+    "alexa"
+   ]
+  },
+  {
+   "termino": "Album mundial 2026",
+   "fuente": "ml",
+   "detalle": "7ª búsqueda más popular de la semana en Mercado Libre",
+   "palabras": [
+    "album mundial 2026"
+   ]
+  }
  ]
 }
