@@ -13,7 +13,10 @@
   "knasta": "https://knasta.cl/detail/falabella/116858828/x",
   "foto": "https://media.falabella.com/falabellaCL/116858829_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "organizador-de-cubiertos-cuchillos-exten-10990",
@@ -34,7 +37,7 @@
  {
   "id": "bicicleta-sin-pedales-balance-casco-apre-49990",
   "nombre": "Bicicleta sin pedales balance + Casco aprendizaje Equilibrio Verde Freebe",
-  "categoria": "Deporte y aire libre",
+  "categoria": "Niños y juguetes",
   "precio": 49990,
   "minimo": 59990,
   "habitual": 89990,
@@ -45,12 +48,15 @@
   "knasta": "https://knasta.cl/detail/falabella/147515986/x",
   "foto": "https://media.falabella.com/falabellaCL/147515987_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
  },
  {
   "id": "bicicleta-balance-sin-pedales-casco-apre-49990",
   "nombre": "Bicicleta balance sin pedales + Casco aprendizaje Equilibrio Rosado Freebe",
-  "categoria": "Deporte y aire libre",
+  "categoria": "Niños y juguetes",
   "precio": 49990,
   "minimo": 59990,
   "habitual": 89990,
@@ -61,7 +67,10 @@
   "knasta": "https://knasta.cl/detail/falabella/147516064/x",
   "foto": "https://media.falabella.com/falabellaCL/147516065_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
  },
  {
   "id": "zapatilla-mujer-zapatillas-handball-spez-59990",
@@ -77,7 +86,10 @@
   "knasta": "https://knasta.cl/detail/falabella/156548846/x",
   "foto": "https://media.falabella.com/falabellaCL/156548846_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "polera-deportiva-basic-hombre-adidas-27990",
@@ -93,7 +105,10 @@
   "knasta": "https://knasta.cl/detail/falabella/154827682/x",
   "foto": "https://media.falabella.com/falabellaCL/154827682_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "zapatillas-tenis-barricade-mujer-adidas-89990",
@@ -109,7 +124,10 @@
   "knasta": "https://knasta.cl/detail/falabella/152594651/x",
   "foto": "https://media.falabella.com/falabellaCL/152594651_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "balsamo-labial-vaseline-6090",
@@ -125,7 +143,10 @@
   "knasta": "https://knasta.cl/detail/falabella/147723287/x",
   "foto": "https://media.falabella.com/falabellaCL/147723288_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "sandalia-mujer-negras-sybilla-16990",
@@ -141,7 +162,11 @@
   "knasta": "https://knasta.cl/detail/falabella/883211017/x",
   "foto": "https://media.falabella.com/falabellaCL/883211017_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella",
+   "Para el calor"
+  ]
  },
  {
   "id": "batidora-de-inmersion-con-vaso-2609-oste-12990",
@@ -189,103 +214,10 @@
   "knasta": "https://knasta.cl/detail/falabella/145508819/x",
   "foto": "https://media.falabella.com/falabellaCL/145509745_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
- },
- {
-  "id": "burbuja-10x15-cm-bola-de-nieve-adorno-de-9990",
-  "nombre": "Burbuja 10X15 cm Bola de Nieve Adorno Decoración Navidad Mica",
-  "categoria": "Hogar y cocina",
-  "precio": 9990,
-  "minimo": 11990,
-  "habitual": 13990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 39 días era $11.990.",
-  "link": "https://creators.falabella.com/-6kUF",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883831027",
-  "knasta": "https://knasta.cl/detail/falabella/883831027/x",
-  "foto": "https://media.falabella.com/falabellaCL/883831027_005/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
- },
- {
-  "id": "pesebre-5-figuras-adorno-navidad-11x8-cm-9990",
-  "nombre": "Pesebre 5 Figuras Adorno Navidad 11x8 cm Decoración Mica",
-  "categoria": "Hogar y cocina",
-  "precio": 9990,
-  "minimo": 11990,
-  "habitual": 13990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 59 días era $11.990.",
-  "link": "https://creators.falabella.com/-6kUG",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883831306",
-  "knasta": "https://knasta.cl/detail/falabella/883831306/x",
-  "foto": "https://media.falabella.com/falabellaCL/883831306_005/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
- },
- {
-  "id": "pesebre-5-figuras-adorno-navidad-decorac-9990",
-  "nombre": "Pesebre 5 Figuras Adorno Navidad Decoración Mica",
-  "categoria": "Hogar y cocina",
-  "precio": 9990,
-  "minimo": 11990,
-  "habitual": 13990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 42 días era $11.990.",
-  "link": "https://creators.falabella.com/-6kUH",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883831089",
-  "knasta": "https://knasta.cl/detail/falabella/883831089/x",
-  "foto": "https://media.falabella.com/falabellaCL/883831089_005/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
- },
- {
-  "id": "muneco-osa-28x25-cm-peluche-navidad-ador-9990",
-  "nombre": "Muñeco Osa 28X25 cm Peluche Navidad Adorno Decoración Mica",
-  "categoria": "Hogar y cocina",
-  "precio": 9990,
-  "minimo": 11990,
-  "habitual": 13990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 44 días era $11.990.",
-  "link": "https://creators.falabella.com/-6kUI",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883831564",
-  "knasta": "https://knasta.cl/detail/falabella/883831564/x",
-  "foto": "https://media.falabella.com/falabellaCL/883831564_005/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
- },
- {
-  "id": "muneco-oso-34x23-cm-peluche-navidad-ador-9990",
-  "nombre": "Muñeco Oso 34X23 cm Peluche Navidad Adorno Decoración Mica",
-  "categoria": "Hogar y cocina",
-  "precio": 9990,
-  "minimo": 11990,
-  "habitual": 13990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 53 días era $11.990.",
-  "link": "https://creators.falabella.com/-6kUJ",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883831545",
-  "knasta": "https://knasta.cl/detail/falabella/883831545/x",
-  "foto": "https://media.falabella.com/falabellaCL/883831545_005/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
- },
- {
-  "id": "tambor-toy-34x26-5-cm-adorno-navidad-dec-14990",
-  "nombre": "Tambor Toy 34x26,5 cm Adorno Navidad Decoración Mica",
-  "categoria": "Hogar y cocina",
-  "precio": 14990,
-  "minimo": 17990,
-  "habitual": 20990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 39 días era $17.990.",
-  "link": "https://creators.falabella.com/-6kUK",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883831277",
-  "knasta": "https://knasta.cl/detail/falabella/883831277/x",
-  "foto": "https://media.falabella.com/falabellaCL/883831277_005/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "sandalia-tipo-chala-casual-eva-confort-m-11990",
@@ -301,7 +233,11 @@
   "knasta": "https://knasta.cl/detail/falabella/151588274/x",
   "foto": "https://media.falabella.com/falabellaCL/151588274_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella",
+   "Para el calor"
+  ]
  },
  {
   "id": "quitasol-parasol-parabrisas-auto-tipo-so-9990",
@@ -317,7 +253,10 @@
   "knasta": "https://knasta.cl/detail/falabella/144934182/x",
   "foto": "https://media.falabella.com/falabellaCL/144934183_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "sandalia-mujer-aldo-39900",
@@ -333,7 +272,11 @@
   "knasta": "https://knasta.cl/detail/falabella/17467247/x",
   "foto": "https://media.falabella.com/falabellaCL/17467247_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella",
+   "Para el calor"
+  ]
  },
  {
   "id": "sandalia-mujer-negro-aldo-39900",
@@ -349,7 +292,11 @@
   "knasta": "https://knasta.cl/detail/falabella/17466087/x",
   "foto": "https://media.falabella.com/falabellaCL/17466087_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-15T19:24:11Z"
+  "vence": "2026-12-15T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella",
+   "Para el calor"
+  ]
  },
  {
   "id": "pijama-nina-hello-kitty-11990",
@@ -416,7 +363,10 @@
   "knasta": "https://knasta.cl/detail/falabella/126544471/x",
   "foto": "https://media.falabella.com/falabellaCL/126544472_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "secador-de-pelo-sg-3140-2200-w-siegen-35990",
@@ -432,7 +382,10 @@
   "knasta": "https://knasta.cl/detail/falabella/5667191/x",
   "foto": "https://media.falabella.com/falabellaCL/5667191_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "hervidor-ut-hoch18w-ursus-trotter-29990",
@@ -464,7 +417,10 @@
   "knasta": "https://knasta.cl/detail/falabella/15491724/x",
   "foto": "https://media.falabella.com/falabellaCL/15491724_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "organizador-de-platos-extraible-con-riel-22990",
@@ -496,7 +452,10 @@
   "knasta": "https://knasta.cl/detail/falabella/17313055/x",
   "foto": "https://media.falabella.com/falabellaCL/17313056_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "mochila-viaje-excursion-trekking-de-40-l-23900",
@@ -528,7 +487,10 @@
   "knasta": "https://knasta.cl/detail/falabella/15491700/x",
   "foto": "https://media.falabella.com/falabellaCL/15491700_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "patinete-para-ninos-scooter-de-3-ruedas--19890",
@@ -550,22 +512,6 @@
   ]
  },
  {
-  "id": "centro-de-mesa-45-cm-para-4-velas-adorno-9990",
-  "nombre": "Centro de Mesa 45 cm para 4 Velas Adorno Navidad Decoración Mica",
-  "categoria": "Hogar y cocina",
-  "precio": 9990,
-  "minimo": 11990,
-  "habitual": 11990,
-  "veredicto": "buen-precio",
-  "porque": "17% bajo su precio habitual de $11.990.",
-  "link": "https://creators.falabella.com/-6kV2",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883490691",
-  "knasta": "https://knasta.cl/detail/falabella/883490691/x",
-  "foto": "https://media.falabella.com/falabellaCL/883490691_005/w=400,h=400,fit=pad",
-  "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
- },
- {
   "id": "camisa-franela-askim-hombre-gnomo-24990",
   "nombre": "Camisa Franela Askim Hombre Gnomo",
   "categoria": "Moda y accesorios",
@@ -579,7 +525,10 @@
   "knasta": "https://knasta.cl/detail/falabella/142021787/x",
   "foto": "https://media.falabella.com/falabellaCL/142021787_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "batidora-planetary-th-915pnd-thomas-74990",
@@ -611,7 +560,10 @@
   "knasta": "https://knasta.cl/detail/falabella/50010375/x",
   "foto": "https://media.falabella.com/falabellaCL/50010375_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "cooler-49-litros-coleman-54990",
@@ -627,7 +579,10 @@
   "knasta": "https://knasta.cl/detail/falabella/17224389/x",
   "foto": "https://media.falabella.com/falabellaCL/17224389_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T19:24:11Z",
-  "vence": "2026-12-17T19:24:11Z"
+  "vence": "2026-12-17T19:24:11Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "zapatilla-nino-loa-verde-hush-puppies-17390",
