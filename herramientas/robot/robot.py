@@ -396,6 +396,15 @@ def tg_avisar(cfg, texto):
 # =====================================================================
 META_VIGENTES = 120
 MAX_NUEVAS = 45
+# Comisión aproximada (%) por tienda y categoría (Creators F y panel de afiliados de Mercado Libre de Lucas).
+# A calidad parecida gana la de mayor comisión; la comisión nunca cambia un veredicto.
+COMISION = {
+    "falabella": {"Moda y accesorios": 15, "Zapatillas y deporte": 15, "Juguetes y niños": 15, "Belleza": 10,
+                  "Hogar y cocina": 10, "Electrohogar": 6, "Tecnología": 5, "Gamer": 5},
+    "mercadolibre": {"Moda y accesorios": 16, "Zapatillas y deporte": 16, "Juguetes y niños": 11, "Belleza": 11,
+                     "Hogar y cocina": 11, "Electrohogar": 7, "Tecnología": 7, "Gamer": 7},
+}
+TOPE_TIENDA = 0.65   # ninguna tienda se lleva más del 65% de las nuevas de una corrida (si hay de ambas)
 OBJETIVO_CAT = {"Moda y accesorios": 20, "Zapatillas y deporte": 20, "Juguetes y niños": 20, "Belleza": 15,
                 "Hogar y cocina": 15, "Electrohogar": 12, "Tecnología": 9, "Gamer": 9}
 EXCLUIR = re.compile(r"pistola tra|réplica|replica|umarex|shilajit|reacondicionad|usado|al azar|surtido|aleatori", re.I)
@@ -497,7 +506,7 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40]
 
 
-def elegir_busquedas(quedan):
+def elegir_busquedas(quedan, maximo=18):
     dem = gh_json("herramientas/demanda.json")
     med = gh_json("herramientas/medicion-semanal.json")
     vig = [o for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA]
@@ -511,7 +520,7 @@ def elegir_busquedas(quedan):
     dia = AHORA.timetuple().tm_yday
     busq.sort(key=lambda b: (-falta.get(b.get("categoria"), 0), (hash(b["q"]) + dia) % 7))
     for b in busq:
-        if falta.get(b.get("categoria"), 0) > 0 and len(qs) < 18:
+        if falta.get(b.get("categoria"), 0) > 0 and len(qs) < maximo:
             qs.append((b["q"], b.get("categoria")))
     return qs, falta
 
@@ -522,7 +531,8 @@ def buscar_nuevas(quedan):
     if cupo <= 0:
         return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas."
     ya = {sku_falabella(o) for o in quedan} | {re.sub(r".*/mercadolibre/([^/]+).*", r"\1", o.get("knasta", "")) for o in quedan}
-    qs, falta = elegir_busquedas(quedan)
+    reponer = vig < 60  # modo reposición: con poco catálogo busca más fuerte
+    qs, falta = elegir_busquedas(quedan, 30 if reponer else 18)
     print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
     cand, vistos = [], set()
     for q, cat in qs:
@@ -540,9 +550,9 @@ def buscar_nuevas(quedan):
             vistos.add(pid)
             cand.append(dict(it, _q=q, _cat=cat))
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
-    print(f"{len(cand)} candidatas; analizo historial de hasta 90...")
+    print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {150 if reponer else 90}...")
     finalistas = []
-    for it in cand[:90]:
+    for it in cand[:150 if reponer else 90]:
         r = analizar_knasta(it)
         time.sleep(1.2)
         if not r or r["veredicto"] == "descartar":
@@ -552,7 +562,12 @@ def buscar_nuevas(quedan):
         if r["opiniones"] < 3 and r["dias"] < 60:
             continue
         finalistas.append((it, r))
-    finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -x[1]["ahorroPct"]))
+    def comision(x):
+        return COMISION.get(x[1].get("tienda"), {}).get(x[0]["_cat"] or "Hogar y cocina", 8)
+    finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -(x[1]["ahorroPct"] + comision(x))))
+    tiendas = {x[1].get("tienda") for x in finalistas}
+    tope = max(1, round(cupo * TOPE_TIENDA)) if len(tiendas) > 1 else cupo
+    por_tienda = {}
     print(f"{len(finalistas)} pasan el historial; reviso stock en la tienda...")
     elegidas, para_revisar, por_cat, nombres = [], [], {}, set()
     for it, r in finalistas:
@@ -560,6 +575,8 @@ def buscar_nuevas(quedan):
             break
         cat = it["_cat"] or "Hogar y cocina"
         if por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + 3:
+            continue
+        if por_tienda.get(r.get("tienda"), 0) >= tope:
             continue
         nombre = limpiar_nombre(r["nombre"], r["marca"])
         base = re.sub(r"\b(negro|negra|blanco|blanca|azul|rojo|gris|rosado|verde|beige)\b", "", nombre.lower())
@@ -584,6 +601,7 @@ def buscar_nuevas(quedan):
             continue
         nombres.add(base)
         por_cat[cat] = por_cat.get(cat, 0) + 1
+        por_tienda[r.get("tienda")] = por_tienda.get(r.get("tienda"), 0) + 1
         elegidas.append((sku, cat, nombre, r))
     return elegidas, para_revisar, None
 
