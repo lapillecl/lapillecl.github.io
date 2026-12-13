@@ -91,7 +91,7 @@
   function thermo(o) {
     var label = "Precio de hoy " + fmt(o.precio) + ". Mínimo de 90 días " + fmt(o.minimo) + ". Precio habitual " + fmt(o.habitual) + ".";
     return '<div class="thermo" role="img" aria-label="' + esc(label) + '"><div class="thermo-bar"><span class="thermo-dot" style="left:' + dotLeft(o) + '"></span></div>' +
-      '<div class="thermo-labels"><span>Mín. 90 días ' + fmt(o.minimo) + '</span><span>Habitual ' + fmt(o.habitual) + '</span></div></div>';
+      '<div class="thermo-labels"><span>' + (o.precio < o.minimo ? 'Mín. anterior ' : 'Mín. 90 días ') + fmt(o.minimo) + '</span><span>Habitual ' + fmt(o.habitual) + '</span></div></div>';
   }
   function img(o, cls) {
     return o.foto ? '<img src="' + esc(o.foto) + '" alt="' + esc(o.nombre) + '" loading="lazy" referrerpolicy="no-referrer" data-ph="' + esc(o.categoria || "Producto") + '">' : '<span class="ph">' + esc(o.categoria || "Producto") + '</span>';
