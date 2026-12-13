@@ -575,6 +575,61 @@ def elegir_busquedas(quedan, maximo=18):
     return qs, falta
 
 
+# Categorías de Mercado Libre Chile -> nuestras categorías (la final la ajusta scripts/categorias.py según el producto)
+MELI_CATS = [("MLC1430", "Moda y accesorios"), ("MLC1430", "Calzado"), ("MLC1574", "Hogar y cocina"), ("MLC5726", "Hogar y cocina"),
+             ("MLC1276", "Deporte y aire libre"), ("MLC1132", "Niños y juguetes"), ("MLC1246", "Belleza y perfumes"),
+             ("MLC1000", "Tecnología y gamer")]
+RE_CALZADO = re.compile(r"zapatill|zapato|bot[ií]n|botas?\b|sandalia|chala|pantufla|crocs", re.I)
+
+
+def ofertas_meli(falta, paginas=2):
+    """Lee las páginas de ofertas de Mercado Libre de las categorías que faltan. Devuelve candidatas con forma de Knasta."""
+    if not NAV or not NAV.ctx:
+        return []
+    out, hechas = [], set()
+    pg = NAV.ctx.new_page()
+    for codigo, cat in MELI_CATS:
+        if falta.get(cat, 0) <= 0 or (codigo, cat) in hechas:
+            continue
+        hechas.add((codigo, cat))
+        for n in range(1, paginas + 1):
+            try:
+                pg.goto(f"https://www.mercadolibre.cl/ofertas?category={codigo}" + (f"&page={n}" if n > 1 else ""),
+                        wait_until="domcontentloaded", timeout=60000)
+                pg.wait_for_timeout(3000)
+                if "account-verification" in pg.url or "/login" in pg.url:
+                    print("Mercado Libre pidió verificación: sin sesión en el navegador del robot (7-iniciar-sesion-meli.bat).")
+                    pg.close()
+                    return out
+                tarjetas = pg.evaluate(r"""() => [...document.querySelectorAll('[class*="poly-card"]')].map(c => {
+                    const a = c.querySelector('a[href*="mercadolibre.cl"]'); if (!a) return null;
+                    const u = a.href.split('?')[0].split('#')[0];
+                    const m = u.match(/\/p\/(MLC\d+)|\/up\/(MLCU\d+)|(MLC-\d+)/); if (!m) return null;
+                    const t = c.innerText; const pc = t.match(/(\d+)% OFF/);
+                    const precios = [...c.querySelectorAll('.andes-money-amount__fraction')].map(e => +e.innerText.replace(/\D/g, ''));
+                    return {id: m[1] || m[2] || m[3], url: u, titulo: (a.innerText || a.title || '').trim(), pct: pc ? +pc[1] : 0,
+                            precio: precios.length > 1 ? precios[1] : precios[0] || 0};
+                }).filter(Boolean)""")
+            except Exception as e:
+                print(f"  ofertas Meli {codigo}: {e}")
+                break
+            for t in tarjetas:
+                es_calzado = bool(RE_CALZADO.search(t["titulo"]))
+                if codigo == "MLC1430" and es_calzado != (cat == "Calzado"):
+                    continue
+                if not (5000 <= (t["precio"] or 0) <= 250000) or t["pct"] < 15:
+                    continue
+                out.append({"product_id": t["id"], "retail": "mercadolibre", "title": t["titulo"], "current_price": t["precio"],
+                            "percent": -t["pct"], "url": t["url"], "seo_title": "x", "_q": f"ofertas Meli {codigo}", "_cat": cat})
+            time.sleep(1.0)
+    try:
+        pg.close()
+    except Exception:
+        pass
+    print(f"  {len(out)} candidatas desde las ofertas de Mercado Libre")
+    return out
+
+
 def buscar_nuevas(quedan):
     vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
     cupo = min(MAX_NUEVAS, META_VIGENTES - vig)
@@ -605,11 +660,18 @@ def buscar_nuevas(quedan):
                 continue
             vistos.add(pid)
             cand.append(dict(it, _q=q, _cat=cat))
+    # Fuente directa de Mercado Libre: sus páginas de ofertas por categoría (con la sesión de Lucas);
+    # el historial lo sigue dando Knasta por el código del producto.
+    for it in ofertas_meli(falta):
+        pid = it["product_id"]
+        if pid not in ya and pid not in vistos and not EXCLUIR.search(it["title"]):
+            vistos.add(pid)
+            cand.append(it)
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
     print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {300 if reponer else 120}...")
     finalistas = []
     tope = 300 if reponer else 120
-    meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.4)]  # Meli se lleva hasta 40% del análisis
+    meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.5)]  # Meli se lleva hasta la mitad del análisis
     cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
     for it in cand:
         r = analizar_knasta(it)
