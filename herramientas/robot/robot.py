@@ -32,7 +32,7 @@ Configuración: archivo robot.env en la misma carpeta (nunca se sube a GitHub):
   TELEGRAM_BOT_TOKEN=...    token del bot de La Pillé (el mismo del secreto de GitHub)
   TELEGRAM_CHAT_ID=...      opcional: si falta, el robot lo busca solo (escríbele /start al bot antes)
 """
-import base64, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, json, os, random, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 try:
@@ -394,8 +394,8 @@ def tg_avisar(cfg, texto):
 # =====================================================================
 # Parte 2 y 3: buscar ofertas nuevas en Knasta, revisar stock y generar links en Creators F
 # =====================================================================
-META_VIGENTES = 120
-MAX_NUEVAS = 45
+META_VIGENTES = 200
+MAX_NUEVAS = 60
 # Comisión aproximada (%) por tienda y categoría (Creators F y panel de afiliados de Mercado Libre de Lucas).
 # A calidad parecida gana la de mayor comisión; la comisión nunca cambia un veredicto.
 COMISION = {
@@ -405,8 +405,9 @@ COMISION = {
                      "Hogar y cocina": 11, "Electrohogar": 7, "Tecnología": 7, "Gamer": 7},
 }
 TOPE_TIENDA = 0.65   # ninguna tienda se lleva más del 65% de las nuevas de una corrida (si hay de ambas)
-OBJETIVO_CAT = {"Moda y accesorios": 20, "Zapatillas y deporte": 20, "Juguetes y niños": 20, "Belleza": 15,
-                "Hogar y cocina": 15, "Electrohogar": 12, "Tecnología": 9, "Gamer": 9}
+# Meta 200 (decidido por Lucas el 13 dic): ~50% en categorías de 15-16% y máx. 25% Tecnología+Gamer+Electrohogar
+OBJETIVO_CAT = {"Moda y accesorios": 34, "Zapatillas y deporte": 33, "Juguetes y niños": 33, "Belleza": 25,
+                "Hogar y cocina": 25, "Electrohogar": 20, "Tecnología": 15, "Gamer": 15}
 EXCLUIR = re.compile(r"pistola tra|réplica|replica|umarex|shilajit|reacondicionad|usado|al azar|surtido|aleatori", re.I)
 CREATORS = "https://creators.falabella.com/publisher/campaign/16240/deeplink_generator"
 
@@ -517,11 +518,22 @@ def elegir_busquedas(quedan, maximo=18):
         if q:
             qs.append((str(q), None))
     busq = [b for b in dem.get("busquedas", []) if b.get("prioridad") in ("A", "B")]
-    dia = AHORA.timetuple().tm_yday
-    busq.sort(key=lambda b: (-falta.get(b.get("categoria"), 0), (hash(b["q"]) + dia) % 7))
-    for b in busq:
-        if falta.get(b.get("categoria"), 0) > 0 and len(qs) < maximo:
-            qs.append((b["q"], b.get("categoria")))
+    busq += (gh_json("herramientas/busquedas-robot.json") or {}).get("busquedas", [])
+    # Reparto por turnos entre las categorías que faltan, proporcional a lo que le falta a cada una;
+    # dentro de cada categoría, orden al azar (cada corrida prueba otras búsquedas).
+    grupos, vistas = {}, {q.lower() for q, _ in qs}
+    for x in busq:
+        c = x.get("categoria")
+        if falta.get(c, 0) > 0 and x["q"].lower() not in vistas:
+            vistas.add(x["q"].lower())
+            grupos.setdefault(c, []).append(x["q"])
+    for g in grupos.values():
+        random.shuffle(g)
+    usadas = {c: 0 for c in grupos}
+    while len(qs) < maximo and any(grupos.values()):
+        c = max((c for c in grupos if grupos[c]), key=lambda c: falta[c] / (usadas[c] + 1))
+        qs.append((grupos[c].pop(), c))
+        usadas[c] += 1
     return qs, falta
 
 
@@ -531,14 +543,15 @@ def buscar_nuevas(quedan):
     if cupo <= 0:
         return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas."
     ya = {sku_falabella(o) for o in quedan} | {re.sub(r".*/mercadolibre/([^/]+).*", r"\1", o.get("knasta", "")) for o in quedan}
-    reponer = vig < 60  # modo reposición: con poco catálogo busca más fuerte
-    qs, falta = elegir_busquedas(quedan, 30 if reponer else 18)
+    reponer = vig < META_VIGENTES * 0.6  # modo reposición: con poco catálogo busca más fuerte
+    qs, falta = elegir_busquedas(quedan, 40 if reponer else 20)
     print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
     cand, vistos = [], set()
     for q, cat in qs:
       # dos pasadas por búsqueda: mezcla de ambas tiendas y solo Mercado Libre (si no, Falabella tapa a Meli en Knasta)
-      for socios in ("falabella%2Cmercadolibre", "mercadolibre"):
-        d = knasta_json("/results?q=" + urllib.parse.quote(q) + "&partners=" + socios)
+      pasadas = [("falabella%2Cmercadolibre", 1), ("mercadolibre", 1)] + ([("falabella%2Cmercadolibre", 2)] if reponer else [])
+      for socios, pagina in pasadas:
+        d = knasta_json("/results?q=" + urllib.parse.quote(q) + "&partners=" + socios + (f"&page={pagina}" if pagina > 1 else ""))
         time.sleep(1.0)
         for it in (d or {}).get("products") or []:
             pid = str(it.get("product_id"))

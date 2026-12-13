@@ -1,0 +1,661 @@
+{
+ "nota": "Búsquedas extra para que el robot reponga hasta la meta (se suman a las A/B de demanda.json). Editar libremente.",
+ "busquedas": [
+  {
+   "q": "polera hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "polera mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "vestido verano",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "short mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "short hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "traje de baño mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "traje de baño hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "jeans mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "jeans hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "camisa hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "blusa mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "polerón",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "chaqueta liviana",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "lentes de sol",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "reloj hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "reloj mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "billetera hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "cartera mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "mochila",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "bolso de viaje",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "sombrero",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "gorro jockey",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "pijama",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "ropa interior hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "calcetines",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "levi's",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "tommy hilfiger",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "lacoste",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "columbia",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "the north face",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "zapatillas puma",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "zapatillas skechers",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "zapatillas converse",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "zapatillas vans",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "zapatillas running",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "zapatillas niño",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "sandalias hombre",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "sandalias mujer",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "chalas",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "zapatos hombre",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "botines",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "bicicleta",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "casco bicicleta",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "mancuernas",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "bicicleta estática",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "colchoneta yoga",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "botella deportiva",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "short deportivo",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "calzas deportivas",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "polera deportiva",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "pelota de fútbol",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "camiseta selección chilena",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "carpa camping",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "saco de dormir",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "cooler",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "mochila trekking",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "patines",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "skateboard",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "raqueta de pádel",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "asics",
+   "categoria": "Zapatillas y deporte"
+  },
+  {
+   "q": "lego",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "barbie",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "hot wheels",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "peluche",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "juego de mesa",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "nerf",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "muñeca",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "play doh",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "pista de autos",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "auto a control remoto",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "dron niños",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "bicicleta niño",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "scooter niño",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "piscina inflable",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "juguetes de playa",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "rompecabezas",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "set de arte niños",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "juguetes bebé",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "cocina de juguete",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "pokemon",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "paw patrol",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "disney",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "marvel",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "fisher price",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "bloques de construcción",
+   "categoria": "Juguetes y niños"
+  },
+  {
+   "q": "perfume mujer",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "perfume hombre",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "set de regalo perfume",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "crema facial",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "protector solar",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "maquillaje",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "paleta de sombras",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "secador de pelo",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "alisador de pelo",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "rizador",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "afeitadora",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "depiladora",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "cepillo eléctrico",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "sérum facial",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "set de skincare",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "labial",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "cuidado del cabello",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "kit manicure",
+   "categoria": "Belleza"
+  },
+  {
+   "q": "freidora de aire",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "cafetera",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "juego de sábanas",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "plumón",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "almohada",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "toallas",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "sartén",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "batería de cocina",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "set de cuchillos",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "termo",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "vasos",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "organizador",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "lámpara",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "ventilador",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "quitasol",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "parrilla",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "set de asado",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "piscina",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "silla de playa",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "decoración navidad",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "árbol de navidad",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "aspiradora robot",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "hervidor",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "licuadora",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "batidora",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "microondas",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "horno eléctrico",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "aspiradora",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "plancha a vapor",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "purificador de aire",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "aire acondicionado portátil",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "sandwichera",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "procesador de alimentos",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "olla arrocera",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "extractor de jugo",
+   "categoria": "Electrohogar"
+  },
+  {
+   "q": "audífonos bluetooth",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "parlante bluetooth",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "smartwatch",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "tablet",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "notebook",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "monitor",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "teclado",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "mouse inalámbrico",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "cargador portátil",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "smart tv",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "chromecast",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "kindle",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "cámara de seguridad",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "router wifi",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "impresora",
+   "categoria": "Tecnología"
+  },
+  {
+   "q": "nintendo switch",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "juegos ps5",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "control ps5",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "control xbox",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "audífonos gamer",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "teclado gamer",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "mouse gamer",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "silla gamer",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "juegos nintendo switch",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "monitor gamer",
+   "categoria": "Gamer"
+  },
+  {
+   "q": "tarjeta de regalo playstation",
+   "categoria": "Gamer"
+  }
+ ]
+}
