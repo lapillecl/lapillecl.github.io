@@ -1,13 +1,13 @@
 {
- "desde": "2026-12-04T11:00:00Z",
- "hasta": "2026-12-11T11:00:00Z",
- "visitas": 10,
+ "desde": "2026-12-06T20:00:00Z",
+ "hasta": "2026-12-13T20:00:00Z",
+ "visitas": 15,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 5
+   "conteo": 15
   }
  ],
  "clicsTotal": 0,
@@ -15,32 +15,11 @@
  "clicsPorVeredicto": {},
  "ofertasConMasClics": [],
  "busquedas": [],
- "busquedasSinResultado": [
-  {
-   "termino": "Xiaomi watch s5",
-   "veces": 1
-  },
-  {
-   "termino": "Xiaomi watch",
-   "veces": 1
-  },
-  {
-   "termino": "Xiaomi wha",
-   "veces": 1
-  },
-  {
-   "termino": "Xiaomi ",
-   "veces": 1
-  },
-  {
-   "termino": "Xia",
-   "veces": 1
-  }
- ],
+ "busquedasSinResultado": [],
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 10
+   "conteo": 15
   }
  ]
 }
