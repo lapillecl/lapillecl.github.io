@@ -30,7 +30,10 @@ def main():
         yo = get("/me")
         print("Conectado a GoatCounter como:", (yo.get("user") or {}).get("email", "?"))
     except urllib.error.HTTPError as e:
-        sys.exit(f"La clave no funciona (GoatCounter respondió {e.code}): {e.read().decode()[:200]}")
+        # /me a veces responde 404 aunque la clave sirva: solo es fatal si la clave no tiene permiso (401/403)
+        if e.code in (401, 403):
+            sys.exit(f"La clave no funciona (GoatCounter respondió {e.code}): {e.read().decode()[:200]}")
+        print(f"Aviso: /me respondió {e.code}; sigo con las estadísticas.")
 
     rutas = []
     params = dict(rango, limit=100)
