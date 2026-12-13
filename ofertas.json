@@ -2,7 +2,7 @@
  {
   "id": "bicicleta-sin-pedales-balance-casco-apre-49990",
   "nombre": "Bicicleta sin pedales balance + Casco aprendizaje Equilibrio Rosado Freebe",
-  "categoria": "Deporte y aire libre",
+  "categoria": "Niños y juguetes",
   "precio": 49990,
   "minimo": 59990,
   "habitual": 89990,
@@ -13,7 +13,10 @@
   "knasta": "https://knasta.cl/detail/falabella/147516078/x",
   "foto": "https://media.falabella.com/falabellaCL/147516079_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T23:06:09Z",
-  "vence": "2026-12-15T23:06:09Z"
+  "vence": "2026-12-15T23:06:09Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
  },
  {
   "id": "wc-one-piece-blanco-descarga-a-piso-doms-99990",
@@ -50,7 +53,7 @@
  {
   "id": "mochila-hombre-impermeable-candado-kolke-12990",
   "nombre": "Mochila Hombre Impermeable Candado Kolke",
-  "categoria": "Hogar y cocina",
+  "categoria": "Moda y accesorios",
   "precio": 12990,
   "minimo": 15990,
   "habitual": 16990,
@@ -61,12 +64,15 @@
   "knasta": "https://knasta.cl/detail/falabella/119091492/x",
   "foto": "https://media.falabella.com/falabellaCL/119091493_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T23:06:09Z",
-  "vence": "2026-12-15T23:06:09Z"
+  "vence": "2026-12-15T23:06:09Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "mochila-hombre-porta-pc-totto-33090",
   "nombre": "Mochila Hombre Porta Pc Totto",
-  "categoria": "Hogar y cocina",
+  "categoria": "Moda y accesorios",
   "precio": 33090,
   "minimo": 30990,
   "habitual": 50990,
@@ -77,7 +83,10 @@
   "knasta": "https://knasta.cl/detail/falabella/152735196/x",
   "foto": "https://media.falabella.com/falabellaCL/152735197_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T23:06:09Z",
-  "vence": "2026-12-17T23:06:09Z"
+  "vence": "2026-12-17T23:06:09Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "soplador-mini-ventilador-turbina-portati-15990",
@@ -93,7 +102,10 @@
   "knasta": "https://knasta.cl/detail/falabella/150957076/x",
   "foto": "https://media.falabella.com/falabellaCL/150957077_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T23:06:09Z",
-  "vence": "2026-12-17T23:06:09Z"
+  "vence": "2026-12-17T23:06:09Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "cafetera-automatica-espresso-oster-prima-99990",
@@ -125,7 +137,10 @@
   "knasta": "https://knasta.cl/detail/falabella/4246708/x",
   "foto": "https://media.falabella.com/falabellaCL/4246708_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-13T23:06:09Z",
-  "vence": "2026-12-17T23:06:09Z"
+  "vence": "2026-12-17T23:06:09Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "zapatos-hedgehog-3-mid-wp-mujer-rosado-t-101990",
