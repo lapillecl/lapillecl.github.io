@@ -22,6 +22,8 @@ Uso:
   py robot.py --configurar pide los tokens (los pegas cuando los pida) y los guarda en robot.env
   py robot.py --prueba     revisa y muestra el resultado, sin subir nada
   py robot.py              revisa, sube y avisa
+  py robot.py --sin-buscar solo revisa lo vigente (parte 1), sin buscar nuevas
+  py robot.py --login-creators abre Edge para iniciar sesión en Creators F (una vez)
   py robot.py --forzar     igual, pero sin el freno de "sacar más de la mitad" (solo si Claude lo revisó)
 
 Configuración: archivo robot.env en la misma carpeta (nunca se sube a GitHub):
@@ -379,6 +381,253 @@ def tg_avisar(cfg, texto):
     pedir(f"https://api.telegram.org/bot{tok}/sendMessage", datos=datos, metodo="POST")
 
 
+# =====================================================================
+# Parte 2 y 3: buscar ofertas nuevas en Knasta, revisar stock y generar links en Creators F
+# =====================================================================
+META_VIGENTES = 120
+MAX_NUEVAS = 45
+OBJETIVO_CAT = {"Moda y accesorios": 20, "Zapatillas y deporte": 20, "Juguetes y niños": 20, "Belleza": 15,
+                "Hogar y cocina": 15, "Electrohogar": 12, "Tecnología": 9, "Gamer": 9}
+EXCLUIR = re.compile(r"pistola tra|réplica|replica|umarex|shilajit|reacondicionad|usado|al azar|surtido|aleatori", re.I)
+CREATORS = "https://creators.falabella.com/publisher/campaign/16240/deeplink_generator"
+
+
+def gh_json(ruta):
+    st, _, txt = pedir(f"https://api.github.com/repos/{REPO}/contents/{ruta}", {"Accept": "application/vnd.github.raw"})
+    try:
+        return json.loads(txt) if st == 200 else {}
+    except Exception:
+        return {}
+
+
+def mediana(xs):
+    s = sorted(xs)
+    n = len(s)
+    return (s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2) if n else None
+
+
+def knasta_json(ruta):
+    st, _, html = NAV.pedir("https://knasta.cl", ruta)
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html or "", re.S)
+    if st != 200 or not m:
+        return None
+    try:
+        return json.loads(m.group(1)).get("props", {}).get("pageProps", {}).get("initialData") or {}
+    except Exception:
+        return None
+
+
+def analizar_knasta(item):
+    """Misma lógica que herramientas/knasta-lote.js: habitual = mediana 90 días; mínimo previo antes del precio actual."""
+    d = knasta_json(f"/detail/falabella/{item['product_id']}/{item.get('seo_title') or 'x'}")
+    p = (d or {}).get("product")
+    if not p:
+        return None
+    crudo = p.get("dprices") or p.get("prices") or []
+    if p.get("current_price") is None or (crudo and isinstance(crudo[-1], dict) and crudo[-1].get("price") is None):
+        return None  # sin stock según Knasta
+    serie = [num(x.get("price") if isinstance(x, dict) else x) for x in crudo]
+    serie = [x for x in serie if x][-90:]
+    hoy = num(p.get("current_price")) or (serie[-1] if serie else None)
+    if not serie or not hoy:
+        return None
+    i = len(serie)
+    while i > 0 and abs(serie[i - 1] - hoy) <= hoy * 0.005:
+        i -= 1
+    antes = serie[:i]
+    habitual = round(mediana(serie))
+    r = {"hoy": hoy, "habitual": habitual, "minimoPrevio": min(antes) if antes else None, "dias": len(serie),
+         "rating": p.get("rating_average"), "opiniones": p.get("rating_total") or 0,
+         "foto": p.get("image") if isinstance(p.get("image"), str) else item.get("image", ""),
+         "nombre": p.get("title") or item.get("title", ""), "marca": p.get("brand") or item.get("brand", "")}
+    r["ahorroPct"] = round((habitual - hoy) / habitual * 100, 1) if habitual else 0
+    umbral = 15 if hoy > 100000 else 20
+    if r["dias"] < 30 or r["minimoPrevio"] is None or hoy < 5000:
+        r["veredicto"] = "descartar"
+    elif hoy <= r["minimoPrevio"] * 1.03 and r["ahorroPct"] >= umbral:
+        r["veredicto"] = "compra"
+    elif r["ahorroPct"] >= 10:
+        r["veredicto"] = "buen-precio"
+    else:
+        r["veredicto"] = "descartar"
+    return r
+
+
+def limpiar_nombre(t, marca):
+    t = re.sub(r"\s+", " ", t or "").strip()
+    for _ in range(3):
+        t = re.sub(r"\s+(XXS|XS|S|M|L|XL|XXL|XXXL|\d{1,2}(\.5)?( CL)?|\d+/\d+|Talla \S+)$", "", t, flags=re.I)
+    if marca and marca.lower() not in t.lower():
+        t = f"{t} {marca}"
+    return t[:90]
+
+
+def slug(t):
+    t = t.lower()
+    for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), ("ñ", "n")):
+        t = t.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40]
+
+
+def elegir_busquedas(quedan):
+    dem = gh_json("herramientas/demanda.json")
+    med = gh_json("herramientas/medicion-semanal.json")
+    vig = [o for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA]
+    falta = {c: OBJETIVO_CAT[c] - sum(1 for o in vig if o.get("categoria") == c) for c in OBJETIVO_CAT}
+    qs = []
+    for b in (med.get("busquedasSinResultado") or [])[:5]:
+        q = b.get("q") if isinstance(b, dict) else b
+        if q:
+            qs.append((str(q), None))
+    busq = [b for b in dem.get("busquedas", []) if b.get("prioridad") in ("A", "B")]
+    dia = AHORA.timetuple().tm_yday
+    busq.sort(key=lambda b: (-falta.get(b.get("categoria"), 0), (hash(b["q"]) + dia) % 7))
+    for b in busq:
+        if falta.get(b.get("categoria"), 0) > 0 and len(qs) < 18:
+            qs.append((b["q"], b.get("categoria")))
+    return qs, falta
+
+
+def buscar_nuevas(quedan):
+    vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
+    cupo = min(MAX_NUEVAS, META_VIGENTES - vig)
+    if cupo <= 0:
+        return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas."
+    ya = {sku_falabella(o) for o in quedan}
+    qs, falta = elegir_busquedas(quedan)
+    print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
+    cand, vistos = [], set()
+    for q, cat in qs:
+        d = knasta_json("/results?q=" + urllib.parse.quote(q) + "&partners=falabella%2Cmercadolibre")
+        time.sleep(1.0)
+        for it in (d or {}).get("products") or []:
+            pid = str(it.get("product_id"))
+            if it.get("retail") != "falabella" or pid in ya or pid in vistos:
+                continue
+            precio = it.get("current_price") or 0
+            if not (5000 <= precio <= 250000) or not ((it.get("percent") or 0) <= -15 or it.get("is_best_price")):
+                continue
+            if EXCLUIR.search(it.get("title") or ""):
+                continue
+            vistos.add(pid)
+            cand.append(dict(it, _q=q, _cat=cat))
+    cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
+    print(f"{len(cand)} candidatas; analizo historial de hasta 90...")
+    finalistas = []
+    for it in cand[:90]:
+        r = analizar_knasta(it)
+        time.sleep(1.2)
+        if not r or r["veredicto"] == "descartar":
+            continue
+        if r["opiniones"] and (r["rating"] or 0) < 4.0:
+            continue
+        if r["opiniones"] < 3 and r["dias"] < 60:
+            continue
+        finalistas.append((it, r))
+    finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -x[1]["ahorroPct"]))
+    print(f"{len(finalistas)} pasan el historial; reviso stock en la tienda...")
+    elegidas, para_revisar, por_cat, nombres = [], [], {}, set()
+    for it, r in finalistas:
+        if len(elegidas) >= cupo:
+            break
+        cat = it["_cat"] or "Hogar y cocina"
+        if por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + 3:
+            continue
+        nombre = limpiar_nombre(r["nombre"], r["marca"])
+        base = re.sub(r"\b(negro|negra|blanco|blanca|azul|rojo|gris|rosado|verde|beige)\b", "", nombre.lower())
+        if base in nombres:
+            continue
+        sku = str(it["product_id"])
+        st = revisar_falabella(sku)
+        time.sleep(PAUSA)
+        if st["estado"] != "ok":
+            continue
+        a, b = (st.get("variantes") or "1/1").split("/")
+        if int(b) >= 4 and int(a) / int(b) < 0.40:
+            para_revisar.append(f"{nombre[:45]}: pocas tallas ({a} de {b})")
+            continue
+        if abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01:
+            para_revisar.append(f"{nombre[:45]}: precio tienda {pesos(st['precio'])} ≠ Knasta {pesos(r['hoy'])}")
+            continue
+        nombres.add(base)
+        por_cat[cat] = por_cat.get(cat, 0) + 1
+        elegidas.append((sku, cat, nombre, r))
+    return elegidas, para_revisar, None
+
+
+def creators_links(skus):
+    """Genera links en Creators F con la sesión de Lucas guardada en el navegador del robot. Devuelve {sku: link}."""
+    if not NAV.ctx or not skus:
+        return {}
+    pg = NAV.ctx.new_page()
+    try:
+        pg.goto(CREATORS, wait_until="domcontentloaded", timeout=60000)
+        pg.wait_for_timeout(4000)
+        caja = pg.locator('textarea[placeholder*="una por l"]').first
+        if "login" in pg.url or caja.count() == 0:
+            print("Creators F: la sesión no está iniciada en el navegador del robot (usa 5-iniciar-sesion-creators.bat).")
+            return {}
+        caja.fill("\n".join(f"https://www.falabella.com/falabella-cl/product/{s}" for s in skus))
+        pg.get_by_role("button", name=re.compile("Generar links", re.I)).first.click()
+        pg.wait_for_timeout(8000)
+        links = {}
+        for pagina in range(1, 6):
+            pg.goto(f"{CREATORS}?page={pagina}", wait_until="domcontentloaded", timeout=60000)
+            pg.wait_for_timeout(2500)
+            filas = pg.evaluate("""() => [...document.querySelectorAll('table tr')].map(tr => {
+                const a = tr.querySelector('a.tracking-url');
+                const p = tr.querySelector('td a[href*="falabella.com/falabella-cl"]');
+                return a && p ? [p.href.split('/').pop(), a.href] : null; }).filter(Boolean)""")
+            for sku, link in filas:
+                if sku in skus and sku not in links:
+                    links[sku] = link
+            if len(links) == len(skus):
+                break
+        return links
+    except Exception as e:
+        print("Creators F falló:", e)
+        return {}
+    finally:
+        pg.close()
+
+
+def armar_oferta(sku, cat, nombre, r, link):
+    hoy, hab, mp = r["hoy"], r["habitual"], r["minimoPrevio"]
+    pct = round((1 - hoy / hab) * 100)
+    if r["veredicto"] == "compra":
+        porque = (f"Nunca lo habíamos visto tan barato: su mínimo anterior en {min(r['dias'], 90)} días era {pesos(mp)}."
+                  if hoy < mp else f"En su precio más bajo de los últimos {min(r['dias'], 90)} días y {pct}% bajo su precio habitual.")
+        horas = 48
+    else:
+        porque, horas = f"{pct}% bajo su precio habitual de {pesos(hab)}.", 96
+    o = {"id": f"{slug(nombre)}-{hoy}", "nombre": nombre, "categoria": cat, "precio": hoy, "minimo": mp, "habitual": hab,
+         "veredicto": r["veredicto"], "porque": porque, "link": link,
+         "tiendaUrl": f"https://www.falabella.com/falabella-cl/product/{sku}",
+         "knasta": f"https://knasta.cl/detail/falabella/{sku}/x",
+         "foto": r["foto"] or f"https://media.falabella.com/falabellaCL/{sku}_1/w=400,h=400,fit=pad",
+         "verificado": AHORA.strftime(FMT), "vence": (AHORA + timedelta(hours=horas)).strftime(FMT)}
+    if cat == "Juguetes y niños":
+        o["colecciones"] = ["Regalos para niños"]
+    return o
+
+
+def login_creators():
+    global NAV
+    os.environ["ROBOT_VISIBLE"] = "1"
+    NAV = Navegador()
+    if not NAV.ctx:
+        return
+    pg = NAV.ctx.new_page()
+    pg.goto("https://creators.falabella.com/publisher/dashboard")
+    print("Inicia sesión en Creators F en la ventana de Edge que se abrió. Cuando veas tu panel, cierra esa ventana.")
+    try:
+        pg.wait_for_event("close", timeout=0)
+    except Exception:
+        pass
+    NAV.cerrar()
+    print("Listo: la sesión quedó guardada en el navegador del robot.")
+
+
 # ---------- reglas ----------
 def fecha(s):
     try:
@@ -390,6 +639,9 @@ def fecha(s):
 def main():
     if "--configurar" in sys.argv:
         configurar()
+        return
+    if "--login-creators" in sys.argv:
+        login_creators()
         return
     prueba = "--prueba" in sys.argv
     cfg = leer_env()
@@ -491,12 +743,39 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     if freno:
         resumen.insert(1, f"⛔ FRENO DE SEGURIDAD: {freno} No subí nada. Revisar con Claude.")
 
+    nuevas = []
+    if not freno and "--sin-buscar" not in sys.argv:
+        try:
+            elegidas, para_revisar, nota = buscar_nuevas(quedan)
+            if nota:
+                resumen.append("\n" + nota)
+            if elegidas and not prueba:
+                links = creators_links([e[0] for e in elegidas])
+                nuevas = [armar_oferta(sku, cat, nom, r, links[sku]) for sku, cat, nom, r in elegidas if sku in links]
+                if len(nuevas) < len(elegidas):
+                    resumen.append(f"\n⚠ {len(elegidas) - len(nuevas)} nuevas sin link de Creators F (¿sesión cerrada?): no se publicaron.")
+            elif elegidas:
+                nuevas = [armar_oferta(sku, cat, nom, r, "(prueba)") for sku, cat, nom, r in elegidas]
+            nuevas.sort(key=lambda o: (o["veredicto"] != "compra", o["precio"] / o["habitual"]))
+            if nuevas:
+                resumen.append(f"\nNuevas ({len(nuevas)}):")
+                resumen += [f"- {'🔥' if o['veredicto'] == 'compra' else '·'} {o['nombre'][:45]}: {pesos(o['precio'])} "
+                            f"({round((1 - o['precio'] / o['habitual']) * 100)}% bajo habitual)" for o in nuevas]
+            if para_revisar:
+                resumen.append("\nPara revisar (no entraron solas):")
+                resumen += [f"- {x}" for x in para_revisar[:10]]
+        except Exception as e:
+            resumen.append(f"\n⚠ La búsqueda de nuevas falló: {e}")
+        quedan = nuevas + quedan
+        vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
+        resumen.insert(2, f"Vigentes al final: {vig} (meta {META_VIGENTES})")
+
     texto = "\n".join(resumen)
     print("\n" + texto)
     if prueba:
         print("\n(Modo prueba: no subí nada ni avisé por Telegram.)")
         return
-    if not freno and (salen or bajaron or extendidas):
+    if not freno and (salen or bajaron or extendidas or nuevas):
         gh_subir(cfg["GITHUB_TOKEN"], quedan, sha, f"Rotación automática del {datetime.now().strftime('%d-%m-%Y')}")
         print("\nSubido a GitHub.")
     tg_avisar(cfg, texto)
