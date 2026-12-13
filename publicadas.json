@@ -453,7 +453,7 @@
  "mancuernas-sportime-30kg-32990": {
   "nombre": "Set de mancuernas Sportime 30 kg con unión",
   "precio": 32990,
-  "vence": "2026-12-14T23:00:03Z",
+  "vence": "2026-12-15T16:11:22Z",
   "estado": "activa",
   "publicada": "2026-12-10T01:37:23Z",
   "message_id": 52,
@@ -472,10 +472,64 @@
  "casa-gaby-sonidos-125990": {
   "nombre": "Casa de muñecas de Gaby con sonidos",
   "precio": 125990,
-  "vence": "2026-12-14T23:00:03Z",
+  "vence": "2026-12-15T16:11:22Z",
   "estado": "activa",
   "publicada": "2026-12-10T01:37:32Z",
   "message_id": 54,
+  "foto": true
+ },
+ "botella-termica-1000ml-zola-verde-menta--16990": {
+  "nombre": "Botella Termica 1000ml Zola Verde Menta Zola Outdoors",
+  "precio": 16990,
+  "vence": "2026-12-15T16:11:22Z",
+  "estado": "activa",
+  "publicada": "2026-12-13T16:26:00Z",
+  "message_id": 56,
+  "foto": true
+ },
+ "bicicleta-equilibrio-sin-pedales-de-apre-19900": {
+  "nombre": "Bicicleta Equilibrio Sin Pedales De Aprendizaje Negro",
+  "precio": 19900,
+  "vence": "2026-12-15T16:11:22Z",
+  "estado": "activa",
+  "publicada": "2026-12-13T16:26:04Z",
+  "message_id": 57,
+  "foto": true
+ },
+ "zapatilla-mujer-zapatillas-handball-spez-59990": {
+  "nombre": "Zapatilla Mujer Zapatillas Handball Spezial Amarillo Adidas",
+  "precio": 59990,
+  "vence": "2026-12-15T16:11:22Z",
+  "estado": "activa",
+  "publicada": "2026-12-13T16:26:11Z",
+  "message_id": 58,
+  "foto": true
+ },
+ "zapatillas-gazelle-indoor-adidas-69990": {
+  "nombre": "Zapatillas Gazelle Indoor Adidas",
+  "precio": 69990,
+  "vence": "2026-12-15T16:11:22Z",
+  "estado": "activa",
+  "publicada": "2026-12-13T16:26:16Z",
+  "message_id": 59,
+  "foto": true
+ },
+ "bicicleta-infantil-barbie-16-blanco-bian-99900": {
+  "nombre": "Bicicleta Infantil Barbie 16 Blanco Bianchi",
+  "precio": 99900,
+  "vence": "2026-12-15T16:11:22Z",
+  "estado": "activa",
+  "publicada": "2026-12-13T16:26:20Z",
+  "message_id": 60,
+  "foto": true
+ },
+ "mochila-mujer-xtrem-16990": {
+  "nombre": "Mochila Mujer Xtrem",
+  "precio": 16990,
+  "vence": "2026-12-15T16:11:22Z",
+  "estado": "activa",
+  "publicada": "2026-12-13T16:26:25Z",
+  "message_id": 61,
   "foto": true
  }
 }
