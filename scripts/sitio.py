@@ -5,12 +5,12 @@
                                        finalizada/pausada) y escribe herramientas/vigilante.json con el detalle.
   python scripts/sitio.py paginas   -> genera o/<id>.html (vista previa al compartir: foto, precio, veredicto),
                                        sitemap.xml y robots.txt.
-Variables: SITIO (por defecto https://lapillecl.github.io).
+Variables: SITIO (por defecto https://lapille.cl).
 """
 import html, json, os, re, shutil, sys, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 
-SITIO = os.environ.get("SITIO", "https://lapillecl.github.io").rstrip("/")
+SITIO = os.environ.get("SITIO", "https://lapille.cl").rstrip("/")
 AHORA = datetime.now(timezone.utc)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 SENALES_CAIDA = [

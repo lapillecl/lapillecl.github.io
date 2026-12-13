@@ -3,4 +3,4 @@ Allow: /
 Disallow: /herramientas/
 Disallow: /scripts/
 
-Sitemap: https://lapillecl.github.io/sitemap.xml
+Sitemap: https://lapille.cl/sitemap.xml

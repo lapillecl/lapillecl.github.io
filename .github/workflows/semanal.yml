@@ -21,6 +21,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: "@lapillecl"
-          SITIO: "https://lapillecl.github.io"
+          SITIO: "https://lapille.cl"
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.prueba) && '1' || '0' }}
         run: python3 scripts/semanal.py

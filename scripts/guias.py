@@ -8,7 +8,7 @@ ofertas.json y una vez al día (flujo "Mantención del sitio"). Configuración: 
 import html, json, os, re, shutil, unicodedata
 from datetime import datetime, timedelta, timezone
 
-SITIO = os.environ.get("SITIO", "https://lapillecl.github.io").rstrip("/")
+SITIO = os.environ.get("SITIO", "https://lapille.cl").rstrip("/")
 AHORA = datetime.now(timezone.utc)
 HOY_CL = (AHORA - timedelta(hours=3))
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]

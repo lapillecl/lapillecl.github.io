@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT = os.environ.get("TELEGRAM_CHAT", "@lapillecl")
-SITIO = os.environ.get("SITIO", "https://lapillecl.github.io").rstrip("/")
+SITIO = os.environ.get("SITIO", "https://lapille.cl").rstrip("/")
 DRY = os.environ.get("DRY_RUN") == "1"
 AHORA = datetime.now(timezone.utc)
 

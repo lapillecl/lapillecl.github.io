@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT = os.environ.get("TELEGRAM_CHAT", "@lapillecl")
-SITIO = os.environ.get("SITIO", "https://lapillecl.github.io")
+SITIO = os.environ.get("SITIO", "https://lapille.cl")
 DRY = os.environ.get("DRY_RUN") == "1"
 MAX_POR_ENVIO = 10
 MAX_POR_DIA = 10  # Pillé nuevas por día (hora de Chile); las que sobran salen al día siguiente
