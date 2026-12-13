@@ -168,6 +168,35 @@ class Navegador:
                 continue
         if not self.ctx:
             print("Aviso: no pude abrir un navegador; uso consultas simples.\n")
+            return
+        self.reponer_sesiones()
+
+    SESIONES = os.path.join(CARPETA, "sesiones.json")
+    DOMINIOS_SESION = ("creators.falabella.com", "mercadolibre.cl", "mercadolibre.com")
+
+    def reponer_sesiones(self):
+        """Repone las cookies de sesión de Creators F y Meli que el navegador pierde al cerrarse (solo las que faltan)."""
+        try:
+            guardadas = json.load(open(self.SESIONES, encoding="utf-8"))
+        except Exception:
+            return
+        actuales = {(c["domain"], c["name"], c["path"]) for c in self.ctx.cookies()}
+        faltan = [c for c in guardadas if (c["domain"], c["name"], c["path"]) not in actuales
+                  and (c.get("expires", -1) in (-1, None) or c["expires"] > time.time())]
+        if faltan:
+            try:
+                self.ctx.add_cookies(faltan)
+            except Exception as e:
+                print("Aviso: no pude reponer la sesión guardada:", e)
+
+    def guardar_sesiones(self):
+        try:
+            cs = [c for c in self.ctx.cookies() if any(d in c["domain"] for d in self.DOMINIOS_SESION)]
+            if cs:
+                with open(self.SESIONES, "w", encoding="utf-8") as fh:
+                    json.dump(cs, fh)
+        except Exception:
+            pass
 
     def pedir(self, origen, ruta):
         if not self.ctx:
@@ -220,6 +249,7 @@ class Navegador:
 
     def cerrar(self):
         if self.ctx:
+            self.guardar_sesiones()
             try:
                 self.ctx.close()
                 self.pw.stop()
@@ -1072,13 +1102,13 @@ def ofertas_meli(falta, paginas=2):
     return out
 
 
-def buscar_nuevas(quedan, tendencias=()):
+def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
     cupo = min(MAX_NUEVAS, META_VIGENTES - vig)
     if cupo <= 0:
         return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas."
     ya = {sku_falabella(o) for o in quedan} | {re.sub(r".*/mercadolibre/([^/]+).*", r"\1", o.get("knasta", "")) for o in quedan}
-    reponer = vig < META_VIGENTES * 0.6  # modo reposición: con poco catálogo busca más fuerte
+    reponer = vig < META_VIGENTES - 30  # modo reposición: mientras falten más de 30 para la meta, busca más fuerte
     qs, falta = elegir_busquedas(quedan, 40 if reponer else 20, tendencias)
     print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
     cand, vistos = [], set()
@@ -1110,11 +1140,15 @@ def buscar_nuevas(quedan, tendencias=()):
             vistos.add(pid)
             cand.append(it)
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
-    print(f"{len(cand)} candidatas ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre); analizo historial de hasta {300 if reponer else 200}...")
+    tope = 500 if reponer else 250
+    if sin_falabella:  # sesión de Creators F cerrada: todo el análisis para Mercado Libre
+        cand = [c for c in cand if c.get("retail") == "mercadolibre"][:tope]
+    else:
+        meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.5)]  # Meli se lleva hasta la mitad del análisis
+        cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
+    print(f"{len(cand)} candidatas a analizar ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre)"
+          + (" · solo Mercado Libre porque la sesión de Creators F está cerrada" if sin_falabella else "") + "...")
     finalistas = []
-    tope = 300 if reponer else 200
-    meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.5)]  # Meli se lleva hasta la mitad del análisis
-    cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
     for it in cand:
         r = analizar_knasta(it)
         time.sleep(1.2)
@@ -1129,7 +1163,7 @@ def buscar_nuevas(quedan, tendencias=()):
         return COMISION.get(x[1].get("tienda"), {}).get(x[0]["_cat"] or "Hogar y cocina", 8)
     finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -(x[1]["ahorroPct"] + comision(x))))
     tiendas = {x[1].get("tienda") for x in finalistas}
-    tope = max(1, round(cupo * TOPE_TIENDA)) if len(tiendas) > 1 else cupo
+    tope = max(1, round(cupo * TOPE_TIENDA)) if len(tiendas) > 1 and not sin_falabella else cupo
     por_tienda = {}
     print(f"{len(finalistas)} pasan el historial; reviso stock en la tienda...")
     elegidas, para_revisar, por_cat, nombres = [], [], {}, set()
@@ -1181,10 +1215,55 @@ def _ruta(u):
     return urllib.parse.unquote(urllib.parse.urlparse(u).path).rstrip("/").lower()
 
 
+CREATORS_OK = True
+
+
+def _creators_abierta(pg):
+    return "login" not in pg.url and pg.locator('textarea[placeholder*="una por l"]').count() > 0
+
+
+def asegurar_creators(cfg, espera=600):
+    """Revisa la sesión de Creators F al empezar. Si está cerrada, avisa por Telegram, abre el inicio de sesión
+    en la ventana del robot y espera a Lucas hasta 10 minutos. Devuelve True si quedó abierta."""
+    if not NAV or not NAV.ctx:
+        return False
+    pg = NAV.ctx.new_page()
+    try:
+        pg.goto(CREATORS, wait_until="domcontentloaded", timeout=60000)
+        pg.wait_for_timeout(4000)
+        if _creators_abierta(pg):
+            return True
+        print("Creators F: la sesión está cerrada. Esperando que Lucas inicie sesión en la ventana del robot (10 min)...")
+        tg_avisar(cfg, "🔑 Se cerró la sesión de Creators F. Inicia sesión en la ventana de Edge del robot que está abierta en tu PC "
+                       "(no uses el bat 5 mientras corre). Te espero 10 minutos; si no alcanzas, hoy sigo solo con Mercado Libre.")
+        fin = time.time() + espera
+        while time.time() < fin:
+            pg.wait_for_timeout(15000)
+            try:
+                if "creators.falabella.com" in pg.url and "login" not in pg.url:
+                    pg.goto(CREATORS, wait_until="domcontentloaded", timeout=60000)
+                    pg.wait_for_timeout(4000)
+                    if _creators_abierta(pg):
+                        NAV.guardar_sesiones()
+                        tg_avisar(cfg, "✅ Sesión de Creators F lista. Sigo con la corrida.")
+                        return True
+            except Exception:
+                pass
+        return False
+    except Exception as e:
+        print("Creators F: no pude revisar la sesión:", e)
+        return False
+    finally:
+        try:
+            pg.close()
+        except Exception:
+            pass
+
+
 def creators_links(pares):
     """Genera links en Creators F con la sesión de Lucas guardada en el navegador del robot.
     pares: [(código, url de la tienda)]. Devuelve {código: link}."""
-    if not NAV.ctx or not pares:
+    if not NAV.ctx or not pares or not CREATORS_OK:
         return {}
     por_ruta = {_ruta(u): sku for sku, u in pares}
     skus = [sku for sku, _ in pares]
@@ -1450,6 +1529,8 @@ def main():
 
 
 def revisar_todo(ofertas, sha, cfg, prueba):
+    global CREATORS_OK
+    CREATORS_OK = prueba or asegurar_creators(cfg)
 
     quedan, salen, bajaron, extendidas, errores = [], [], [], [], []
     reparar = []
@@ -1521,7 +1602,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
         quedan.append(o)
 
     reparados = 0
-    if reparar and not prueba:
+    if reparar and not prueba and CREATORS_OK:
         nuevos = creators_links([(sku_falabella(o), u) for o, u in reparar])
         for o, u in reparar:
             lk = nuevos.get(sku_falabella(o))
@@ -1535,6 +1616,10 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                f"Revisadas {revisadas} · quedan {len(quedan)} ({vigentes} vigentes)",
                f"✓ siguen {len(extendidas)} · ↓ bajaron {len(bajaron)} · ✗ salen {len(salen)} · ? sin revisar {len(errores)}"
                + (f" · 🔗 links reparados {reparados}" if reparados else "")]
+    if not CREATORS_OK and not prueba:
+        resumen.insert(1, "🔑 SESIÓN DE CREATORS F CERRADA: hoy busqué y publiqué solo de Mercado Libre"
+                       + (f" y quedaron {len(reparar)} links de Falabella por reparar" if reparar else "")
+                       + ". Doble clic en 5-iniciar-sesion-creators.bat (con el robot cerrado) e inicia sesión; mañana sigue normal.")
     if salen:
         resumen.append("\nSalen:")
         resumen += [f"- {o.get('nombre', o['id'])[:45]}: {m}" for o, m in salen[:25]]
@@ -1558,7 +1643,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     if not freno and "--sin-buscar" not in sys.argv:
         try:
             tend = tendencias_meli(cfg.get("GITHUB_TOKEN"), prueba)
-            elegidas, para_revisar, nota = buscar_nuevas(quedan, tend)
+            elegidas, para_revisar, nota = buscar_nuevas(quedan, tend, sin_falabella=not CREATORS_OK)
             if nota:
                 resumen.append("\n" + nota)
             fal = [e for e in elegidas if e[3].get("tienda") != "mercadolibre"]
