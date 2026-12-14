@@ -42,18 +42,28 @@ except Exception:
 
 
 class _Doble:
-    """Escribe la salida en pantalla y en robot-ultimo.log (para revisar después)."""
-    def __init__(self, a, b):
-        self.a, self.b = a, b
+    """Escribe la salida en pantalla, en robot-ultimo.log y en robot.log, al instante (para ver el avance en vivo)."""
+    def __init__(self, *salidas):
+        self.salidas = [x for x in salidas if x]
     def write(self, t):
-        self.a.write(t); self.b.write(t)
+        for x in self.salidas:
+            try:
+                x.write(t); x.flush()
+            except Exception:
+                pass
     def flush(self):
-        self.a.flush(); self.b.flush()
+        for x in self.salidas:
+            try:
+                x.flush()
+            except Exception:
+                pass
 
 
 try:
-    sys.stdout = _Doble(sys.stdout, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "robot-ultimo.log"),
-                                         "w", encoding="utf-8"))
+    _dir = os.path.dirname(os.path.abspath(__file__))
+    _hist = open(os.path.join(_dir, "robot.log"), "a", encoding="utf-8") if sys.stdout.isatty() or True else None
+    sys.stdout = _Doble(sys.stdout, open(os.path.join(_dir, "robot-ultimo.log"), "w", encoding="utf-8"), _hist)
+    sys.stderr = sys.stdout
 except Exception:
     pass
 
@@ -836,7 +846,7 @@ def armar_carrusel(tipo, ofertas):
         texto = ("⏳ Lista de espera de la semana: productos muy buscados que hoy están a su precio de siempre, y el precio al que vale la pena comprarlos.\n"
                  "Síguenos: cuando lleguen a ese precio, te avisamos 👀\nLista completa: link en el perfil (lapille.cl)")
         texto += f"\n\n{HASH_TT}"
-        return titulo, slides, texto, False
+        return titulo, slides, texto, False, prods
     else:
         terminos = (gh_json("herramientas/tendencias.json") or {}).get("terminos", [])[:5]
         if len(terminos) < 3:
@@ -858,7 +868,7 @@ def armar_carrusel(tipo, ofertas):
     slides.append(("pink", _c_cierre()))
     fal = any(_es_fal(o) for o in prods)
     texto += f"\n\n{HASH_TT}" + (f" {HASHTAGS_FAL}" if fal else "")
-    return titulo, slides, texto, fal
+    return titulo, slides, texto, fal, prods
 
 
 def tg_grupo(cfg, rutas, caption):
@@ -880,6 +890,68 @@ def tg_grupo(cfg, rutas, caption):
     return st == 200
 
 
+def armar_video(imagenes, salida, dur=2.6, trans=0.4):
+    """Convierte las láminas en un video 9:16 con transición de deslizar (MP4 H.264), sin Claude.
+    Usa el ffmpeg que trae el paquete imageio-ffmpeg (bat 11-instalar-video)."""
+    if len(imagenes) < 2:
+        return None
+    try:
+        import imageio_ffmpeg
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        print("Video: falta el paquete imageio-ffmpeg (doble clic en 11-instalar-video.bat). Sigo sin video.")
+        return None
+    import subprocess
+    args, filtros = [ff, "-y", "-loglevel", "error"], []
+    for i, img in enumerate(imagenes):
+        d = dur + (1.2 if i == len(imagenes) - 1 else 0)
+        args += ["-loop", "1", "-t", f"{d:.2f}", "-i", img]
+        filtros.append(f"[{i}:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p[a{i}]")
+    previo, offset = "a0", 0.0
+    for i in range(1, len(imagenes)):
+        offset += dur - trans
+        filtros.append(f"[{previo}][a{i}]xfade=transition=slideleft:duration={trans}:offset={offset:.2f}[v{i}]")
+        previo = f"v{i}"
+    args += ["-filter_complex", ";".join(filtros), "-map", f"[{previo}]", "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "22", "-pix_fmt", "yuv420p", "-movflags", "+faststart", salida]
+    try:
+        subprocess.run(args, check=True, timeout=300)
+        print("Video listo:", salida)
+        return salida
+    except Exception as e:
+        print("Video: no pude armarlo:", e)
+        return None
+
+
+def texto_youtube(titulo, texto, prods):
+    """Descripción para YouTube Shorts: el texto del carrusel + el link de afiliado de cada producto."""
+    lineas = [f"{titulo} · La Pillé", "", texto.split("\n\n")[0], ""]
+    for o in prods:
+        if o.get("link"):
+            lineas.append(f"▸ {o['nombre'][:60]} ({pesos(o['precio'])}): {o['link']}")
+    if any(_es_fal(o) for o in prods):
+        lineas += ["", HASHTAGS_FAL]
+    lineas += ["", "Más ofertas verificadas: https://lapille.cl", "Telegram: https://t.me/lapillecl",
+               "Los links son de afiliado: si compras, La Pillé recibe una comisión sin costo extra para ti.",
+               "", "#Shorts #ofertas #ofertaschile #descuentos"]
+    return "\n".join(lineas)
+
+
+def tg_archivo(cfg, ruta, caption=""):
+    """Manda un archivo (video) a Lucas por Telegram como documento, sin compresión."""
+    tok, chat = cfg.get("TELEGRAM_BOT_TOKEN"), tg_chat(cfg)
+    if not tok or not chat or not os.path.exists(ruta):
+        return False
+    limite = "----lapille" + str(int(time.time() * 1000))
+    cuerpo = (f'--{limite}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{chat}\r\n'
+              f'--{limite}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{caption[:1000]}\r\n'
+              f'--{limite}\r\nContent-Disposition: form-data; name="document"; filename="{os.path.basename(ruta)}"\r\n'
+              f'Content-Type: video/mp4\r\n\r\n').encode() + open(ruta, "rb").read() + f"\r\n--{limite}--\r\n".encode()
+    st, _, _ = pedir(f"https://api.telegram.org/bot{tok}/sendDocument", {"Content-Type": f"multipart/form-data; boundary={limite}"},
+                     cuerpo, "POST", 180)
+    return st == 200
+
+
 def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
     """Arma el carrusel del día (o el tipo pedido) en formato TikTok e Instagram y se lo manda a Lucas por Telegram."""
     if not NAV or not NAV.ctx:
@@ -891,7 +963,7 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
     if not armado:
         print(f"Carrusel {tipo}: no hay suficientes ofertas, no se arma.")
         return
-    titulo, slides, texto, _ = armado
+    titulo, slides, texto, _, prods = armado
     carpeta = os.path.join(CARPETA, "carruseles", datetime.now().strftime("%Y-%m-%d") + "-" + tipo)
     pg = NAV.ctx.new_page()
     hechas = {}
@@ -914,19 +986,27 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
     with open(os.path.join(carpeta, "TEXTO.txt"), "w", encoding="utf-8") as f:
         f.write(texto)
     print(f"Carrusel «{titulo}»: {len(slides)} láminas en {carpeta}")
+    video = armar_video(hechas["tiktok"], os.path.join(carpeta, "video-9x16.mp4"))
+    texto_yt = texto_youtube(titulo, texto, prods)
+    with open(os.path.join(carpeta, "TEXTO-YOUTUBE.txt"), "w", encoding="utf-8") as f:
+        f.write(texto_yt)
     if enviar:
         tg_avisar(cfg, f"🎞️ Carrusel de hoy: «{titulo}» ({len(slides)} imágenes).\n\n"
                        "TikTok: Subir → Foto → elige las imágenes en orden → agrega música → pega el texto.\n"
                        "Instagram: mismo texto, con las imágenes 4:5 que vienen después.")
         tg_grupo(cfg, hechas["tiktok"], "TikTok (9:16) · texto para pegar:\n\n" + texto)
         tg_grupo(cfg, hechas["instagram"], "Instagram (4:5) · mismo texto")
+        if video:
+            tg_archivo(cfg, video, "🎬 Video para TikTok, Reels y YouTube Shorts (agrégale música en la app).\n\n" + texto[:800])
+            tg_avisar(cfg, "▶ Texto para YouTube Shorts (con links):\n\n" + texto_yt[:3500])
 
 
 # =====================================================================
 # Parte 2 y 3: buscar ofertas nuevas en Knasta, revisar stock y generar links en Creators F
 # =====================================================================
-META_VIGENTES = 250
-MAX_NUEVAS = 60
+META_VIGENTES = 300   # tope; el piso es PISO_VIGENTES
+PISO_VIGENTES = 200
+MAX_NUEVAS = 80
 # Comisión aproximada (%) por tienda y categoría (Creators F y panel de afiliados de Mercado Libre de Lucas).
 # A calidad parecida gana la de mayor comisión; la comisión nunca cambia un veredicto.
 COMISION = {
@@ -938,8 +1018,8 @@ COMISION = {
 TOPE_TIENDA = 0.65   # ninguna tienda se lleva más del 65% de las nuevas de una corrida (si hay de ambas)
 # Meta 250 con 7 categorías (Lucas, 13 dic): ~60% en categorías de 15-16%, Tecnología y gamer ~11% (comisión baja)
 # y Hogar con espacio para muebles. La categoría final la pone scripts/categorias.py en la Mantención del sitio.
-OBJETIVO_CAT = {"Moda y accesorios": 38, "Calzado": 38, "Niños y juguetes": 40, "Belleza y perfumes": 32,
-                "Hogar y cocina": 45, "Deporte y aire libre": 30, "Tecnología y gamer": 27}
+OBJETIVO_CAT = {"Moda y accesorios": 45, "Calzado": 45, "Niños y juguetes": 48, "Belleza y perfumes": 38,
+                "Hogar y cocina": 52, "Deporte y aire libre": 36, "Tecnología y gamer": 36}
 # Muebles (dentro de Hogar): Meli paga 11% y Falabella 10% si es marketplace 4-5 estrellas o deco; IKEA solo 5% -> fuera.
 MUEBLE = re.compile(r"\b(escritorio|silla de escritorio|silla ergon[oó]mica|velador|rack|mesa de centro|mesa plegable|estante|"
                     r"estanter[ií]a|zapatero|c[oó]moda|cl[oó]set|sill[oó]n|puff|espejo de pie|mueble|fut[oó]n|repisa)\b", re.I)
@@ -1019,6 +1099,22 @@ def analizar_knasta(item):
     return r
 
 
+def reveredicto(r, precio):
+    """Recalcula el veredicto con el precio real de la tienda. Si sigue siendo oferta, actualiza r y devuelve True."""
+    hab, mp = r.get("habitual") or 0, r.get("minimoPrevio") or 0
+    if not hab or not precio:
+        return False
+    ahorro = (hab - precio) / hab * 100
+    if precio <= mp * 1.03 and ahorro >= (15 if precio > 100000 else 20):
+        ver = "compra"
+    elif ahorro >= 10:
+        ver = "buen-precio"
+    else:
+        return False
+    r.update({"hoy": precio, "ahorroPct": round(ahorro, 1), "veredicto": ver})
+    return True
+
+
 def precio_objetivo(minimo, hoy):
     """Precio al que vale la pena comprar: cerca de su mínimo de 90 días, redondeado a $X.990."""
     x = min(minimo * 1.05, hoy * 0.9)
@@ -1065,12 +1161,9 @@ def palabras_clave(nombre):
 
 
 def es_duplicado(nombre, vistos):
-    """Mismo producto con otro color o título: mismas palabras, o uno contiene al otro (con 3+ palabras)."""
+    """Mismo producto con otro color: mismas palabras sin colores ni relleno (3+ palabras)."""
     k = palabras_clave(nombre)
-    for v in vistos:
-        if k == v or (min(len(k), len(v)) >= 3 and (k <= v or v <= k)):
-            return True
-    return False
+    return len(k) >= 3 and k in vistos
 
 
 def slug(t):
@@ -1207,7 +1300,7 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
             vistos.add(pid)
             cand.append(it)
     cand.sort(key=lambda x: ((x.get("percent") or 0), -(x.get("rating_total") or 0)))
-    tope = 500 if reponer else 250
+    tope = 800 if vig < PISO_VIGENTES else (500 if reponer else 250)
     if sin_falabella:  # sesión de Creators F cerrada: todo el análisis para Mercado Libre
         cand = [c for c in cand if c.get("retail") == "mercadolibre"][:tope]
     else:
@@ -1264,7 +1357,7 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
         if es_mueble and muebles >= MAX_MUEBLES:
             descarte(tienda, "muebles al tope")
             continue
-        if it["_cat"] and por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + 3:
+        if it["_cat"] and por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + (12 if vig < PISO_VIGENTES else 4):
             descarte(tienda, f"categoría llena ({cat})")
             continue
         if por_tienda.get(tienda, 0) >= tope:
@@ -1291,7 +1384,9 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
             descarte(tienda, "pocas tallas")
             para_revisar.append(f"{nombre[:45]}: pocas tallas ({a} de {b})")
             continue
-        if abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01:
+        if abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01 and reveredicto(r, st["precio"]):
+            pass  # el precio cambió, pero con el precio real de la tienda sigue siendo oferta: entra con ese precio
+        elif abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01:
             descarte(tienda, "precio distinto en la tienda")
             para_revisar.append(f"{nombre[:45]}: precio tienda {pesos(st['precio'])} ≠ Knasta {pesos(r['hoy'])}")
             continue
@@ -1869,10 +1964,11 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                     resumen.append(f"\nPrueba de links Mercado Libre: {len(lm)} de {min(len(mel), 3)} generados.")
                 nuevas = [armar_oferta(sku, cat, nom, r, "(prueba)") for sku, cat, nom, r in elegidas]
             nuevas.sort(key=lambda o: (o["veredicto"] != "compra", o["precio"] / o["habitual"]))
-            if nuevas:
-                resumen.append(f"\nNuevas ({len(nuevas)}):")
+            ofertas_n = [o for o in nuevas if o["veredicto"] != "espera"]
+            if ofertas_n:
+                resumen.append(f"\nNuevas ({len(ofertas_n)}):")
                 resumen += [f"- {'🔥' if o['veredicto'] == 'compra' else '·'} {'[ML] ' if 'mercadolibre' in o['tiendaUrl'] else ''}{o['nombre'][:45]}: {pesos(o['precio'])} "
-                            f"({round((1 - o['precio'] / o['habitual']) * 100)}% bajo habitual)" for o in nuevas]
+                            f"({round((1 - o['precio'] / o['habitual']) * 100)}% bajo habitual)" for o in ofertas_n]
             if DIAG.get("busqueda"):
                 resumen.append("\n" + DIAG["busqueda"])
             if para_revisar:
