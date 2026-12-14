@@ -744,6 +744,70 @@
   {
    "q": "joyas plata",
    "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "escritorio",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "silla de escritorio",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "silla ergonómica",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "repisa",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "velador",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "rack tv",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "mesa de centro",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "estante",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "zapatero",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "organizador de clóset",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "cómoda",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "sillón",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "puff",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "espejo de pie",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "lámpara de pie",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "mesa plegable",
+   "categoria": "Hogar y cocina"
   }
  ]
 }

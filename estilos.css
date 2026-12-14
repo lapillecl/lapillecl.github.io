@@ -260,3 +260,16 @@ details a{color:var(--muted)}
   .card-img .wish{width:36px;height:36px;right:4px;top:4px}
   .card-img .wish svg{width:18px;height:18px}
 }
+
+/* Franja de Navidad (se muestra sola hasta el 24 de diciembre) */
+.navidad{margin-top:18px}
+.nav-box{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;background:#141B2D;color:#fff;border-radius:22px;padding:26px 28px;
+  background-image:radial-gradient(circle at 92% 18%,rgba(224,36,94,.35) 0,transparent 38%),radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px);background-size:auto,22px 22px}
+.nav-kick{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#E0245E;color:#fff;padding:6px 12px;border-radius:999px}
+.nav-txt h2{margin:12px 0 0;font-size:clamp(22px,2.6vw,30px);line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.nav-txt p{margin:10px 0 0;color:#C3CAD6;font-size:15px;max-width:52ch}
+.nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nav-links a{display:flex;align-items:center;min-height:46px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.12)}
+.nav-links a:hover{background:rgba(255,255,255,.16)}
+.nav-links .nav-lista{background:#E0245E;border-color:#E0245E}
+@media(max-width:760px){.nav-box{grid-template-columns:1fr;padding:22px 18px}}

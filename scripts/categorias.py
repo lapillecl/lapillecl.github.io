@@ -32,7 +32,9 @@ REGLAS = [
                              r"bodyboard|cana de pescar|casco|guantes de box|calzas deportivas|short deportivo|polera deportiva|camiseta de futbol)\b"),
     ("Hogar y cocina", r"\b(cafetera|freidora|licuadora|batidora|microondas|horno|aspiradora|ventilador|hervidor|sarten|ollas?|cuchillos?|"
                        r"vasos?|tazas?|termo|sabanas?|plumon|almohadas?|toallas?|cortinas?|lamparas?|organizador|decoracion|decorativ[oa]|navidad|"
-                       r"navideno|arbol|parrilla|asado|plancha a vapor|purificador|aire acondicionado|pesa digital|balanza|escalera|repisa|vajilla)\b"),
+                       r"navideno|arbol|parrilla|asado|plancha a vapor|purificador|aire acondicionado|pesa digital|balanza|escalera|repisa|vajilla|"
+                       r"escritorio|silla de escritorio|silla ergonomica|velador|rack|mesa de centro|mesa plegable|estante|estanteria|zapatero|comoda|"
+                       r"closet|sillon|puff|espejo|mueble|futon)\b"),
     ("Moda y accesorios", r"\b(poleras?|poleron(es)?|camisas?|blusas?|vestidos?|jeans|pantalon(es)?|short|falda|chaquetas?|parka|"
                           r"traje de bano|bikini|pijama|calcetin(es)?|ropa interior|boxer|mochilas?|cartera|bolsos?|billetera|lentes de sol|"
                           r"relojes?|gorros?|jockey|sombrero|cinturon|bufanda|joyas?|aros|collar|pulsera)\b"),

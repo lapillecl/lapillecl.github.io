@@ -154,6 +154,16 @@
       '<a class="btn btn-line" href="' + esc(o.link) + '" target="_blank" rel="sponsored noopener" data-clic="espera/' + esc(o.id) + '">Si lo necesitas ya, ver en la tienda ' + ICON_OUT + '</a></article>';
   }
 
+  function navidad() {
+    var el = document.getElementById("navidad");
+    if (!el) return;
+    var h = new Date(), hoy = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+    var d = Math.round((new Date(h.getFullYear(), 11, 25) - hoy) / 864e5);
+    if (h.getMonth() !== 11 || d <= 0) return;
+    document.getElementById("nav-dias").textContent = d === 1 ? "Mañana es Navidad" : "Quedan " + d + " días para Navidad";
+    el.hidden = false;
+  }
+
   function collections() {
     var list = [];
     var custom = {};
@@ -190,6 +200,7 @@
       return '<button type="button" class="chip chip-sq" data-precio="' + p.id + '" aria-pressed="' + (state.precio === p.id) + '">' + p.label + "</button>";
     }).join("");
     COLLS = collections();
+    navidad();
     $("colecciones-wrap").hidden = COLLS.length === 0;
     $("colecciones").innerHTML = COLLS.map(function (c) {
       return '<button type="button" class="coll ' + c.cls + '" data-coll="' + esc(c.id) + '" aria-pressed="' + (state.coleccion === c.id) + '"><span class="coll-kicker">' + esc(c.kicker || "") + '</span><span class="coll-name">' + esc(c.name) + '</span><span class="coll-count">' + c.n + (c.n === 1 ? " oferta" : " ofertas") + "</span></button>";
