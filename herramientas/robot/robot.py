@@ -925,7 +925,7 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
 # =====================================================================
 # Parte 2 y 3: buscar ofertas nuevas en Knasta, revisar stock y generar links en Creators F
 # =====================================================================
-META_VIGENTES = 200
+META_VIGENTES = 250
 MAX_NUEVAS = 60
 # Comisión aproximada (%) por tienda y categoría (Creators F y panel de afiliados de Mercado Libre de Lucas).
 # A calidad parecida gana la de mayor comisión; la comisión nunca cambia un veredicto.
@@ -936,10 +936,14 @@ COMISION = {
                      "Belleza y perfumes": 11, "Hogar y cocina": 11, "Tecnología y gamer": 7},
 }
 TOPE_TIENDA = 0.65   # ninguna tienda se lleva más del 65% de las nuevas de una corrida (si hay de ambas)
-# Meta 200 con 7 categorías (Lucas, 13 dic): ~60% en categorías de 15-16% y Tecnología y gamer ≤ 12,5%.
-# La categoría final la pone scripts/categorias.py (según el producto) en la Mantención del sitio.
-OBJETIVO_CAT = {"Moda y accesorios": 30, "Calzado": 30, "Niños y juguetes": 35, "Belleza y perfumes": 25,
-                "Hogar y cocina": 30, "Deporte y aire libre": 25, "Tecnología y gamer": 25}
+# Meta 250 con 7 categorías (Lucas, 13 dic): ~60% en categorías de 15-16%, Tecnología y gamer ~11% (comisión baja)
+# y Hogar con espacio para muebles. La categoría final la pone scripts/categorias.py en la Mantención del sitio.
+OBJETIVO_CAT = {"Moda y accesorios": 38, "Calzado": 38, "Niños y juguetes": 40, "Belleza y perfumes": 32,
+                "Hogar y cocina": 45, "Deporte y aire libre": 30, "Tecnología y gamer": 27}
+# Muebles (dentro de Hogar): Meli paga 11% y Falabella 10% si es marketplace 4-5 estrellas o deco; IKEA solo 5% -> fuera.
+MUEBLE = re.compile(r"\b(escritorio|silla de escritorio|silla ergon[oó]mica|velador|rack|mesa de centro|mesa plegable|estante|"
+                    r"estanter[ií]a|zapatero|c[oó]moda|cl[oó]set|sill[oó]n|puff|espejo de pie|mueble|fut[oó]n|repisa)\b", re.I)
+MAX_MUEBLES = 15   # tope de muebles vigentes: nutren Hogar sin desplazar categorías que pagan más
 EXCLUIR = re.compile(r"pistola tra|réplica|replica|umarex|shilajit|reacondicionad|usado|al azar|surtido|aleatori|"
                      r"repuesto|rodamiento|bater[ií]a (para |de )?(notebook|laptop)|cartucho|t[oó]ner|recambio|toallas h[uú]medas|"
                      r"pa[ñn]ales|\bcable\b|\bfunda\b|carcasa|\bmica\b|adaptador", re.I)
@@ -1232,7 +1236,10 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
         finalistas.append((it, r))
     guardar_analizados(analizados)
     def comision(x):
+        if MUEBLE.search(x[1].get("nombre") or ""):
+            return 11 if x[1].get("tienda") == "mercadolibre" else 10
         return COMISION.get(x[1].get("tienda"), {}).get(x[0]["_cat"] or "Hogar y cocina", 8)
+    muebles = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA and MUEBLE.search(o.get("nombre", "")))
     finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -(x[1]["ahorroPct"] + comision(x))))
     tiendas = {x[1].get("tienda") for x in finalistas}
     tope = max(1, round(cupo * TOPE_TIENDA)) if len(tiendas) > 1 and not sin_falabella else cupo
@@ -1250,6 +1257,13 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
             break
         cat = it["_cat"] or "Hogar y cocina"  # sin categoría (tendencias, sin resultado): la ajusta la Mantención
         tienda = r.get("tienda")
+        es_mueble = bool(MUEBLE.search(r.get("nombre") or ""))
+        if es_mueble and "ikea" in f'{r.get("nombre", "")} {r.get("marca", "")}'.lower():
+            descarte(tienda, "mueble IKEA (comisión 5%)")
+            continue
+        if es_mueble and muebles >= MAX_MUEBLES:
+            descarte(tienda, "muebles al tope")
+            continue
         if it["_cat"] and por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + 3:
             descarte(tienda, f"categoría llena ({cat})")
             continue
@@ -1286,6 +1300,7 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
         if st.get("url") and r.get("tienda") != "mercadolibre":
             r["url"] = st["url"]
         nombres.append(palabras_clave(nombre))
+        muebles += es_mueble
         por_cat[cat] = por_cat.get(cat, 0) + 1
         por_tienda[r.get("tienda")] = por_tienda.get(r.get("tienda"), 0) + 1
         elegidas.append((sku, cat, nombre, r))
