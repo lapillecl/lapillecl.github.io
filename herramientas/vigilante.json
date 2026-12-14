@@ -1,10 +1,173 @@
 {
- "revisado": "2026-12-13T12:23:23Z",
- "vigentes": 13,
+ "revisado": "2026-12-14T13:04:48Z",
+ "vigentes": 131,
  "linksOk": 0,
- "noVerificablesDesdeGitHub": 13,
- "retiradasPorLinkCaido": [],
- "problemas": [],
- "ultimaVerificacion": "2026-12-12T23:00:03Z",
+ "noVerificablesDesdeGitHub": 131,
+ "retiradasPorLinkCaido": [
+  "freidora-de-aire-digital-oster-diamondfo-56990",
+  "cafetera-automatica-espresso-oster-prima-99990",
+  "french-avenue-vulcan-feu-extrait-eau-de--28090",
+  "patinete-para-ninos-scooter-de-3-ruedas--19890",
+  "smartwatch-reloj-inteligente-hombre-para-39600",
+  "reloj-k8500-8-calypso-hombre-smartwatch-48900",
+  "star-fox-nintendo-switch-50990",
+  "ventilador-sobremesa-mademsa-40w-3-veloc-30990",
+  "mesa-escritorio-portatil-trabajo-noteboo-21990",
+  "silla-gamer-playseat-challenge-negro-224990",
+  "nba-2k26-formato-fisico-nintendo-switch--19990",
+  "reloj-smartwatch-hoco-y39-llamadas-bluet-31990",
+  "parlante-bluetooth-ezra-nl107-80w-portat-53593",
+  "astro-bot-juego-nacional-fisico-ps5-37040",
+  "nba-2k25-nintendo-switch-latam-29990",
+  "edifier-x1-lite-white-audifonos-bluetoot-16650",
+  "parlante-bluetooth-soul-no-box-19992",
+  "reloj-smartwatch-deportivo-redondo-ritmo-23992",
+  "audifonos-bluetooth-shokz-opendots-one-c-149990",
+  "smartwatch-lenovo-s2-1-4-34990",
+  "juego-ps5-the-blood-of-dawnwalker-84999",
+  "parlante-edifier-cx7-con-bluetooth-negra-244900",
+  "reloj-digital-harry-potter-para-ninos-co-41990"
+ ],
+ "problemas": [
+  {
+   "id": "freidora-de-aire-digital-oster-diamondfo-56990",
+   "nombre": "Freidora De Aire Digital Oster, Diamondforce, 6l Ckstaf60wdd",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "cafetera-automatica-espresso-oster-prima-99990",
+   "nombre": "Cafetera Automática Espresso Oster, Primalatte, Bvstem6604bk",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "french-avenue-vulcan-feu-extrait-eau-de--28090",
+   "nombre": "French Avenue Vulcan Feu Extrait Eau de Parfum 100ml",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "patinete-para-ninos-scooter-de-3-ruedas--19890",
+   "nombre": "Patinete Para Niños, Scooter De 3 Ruedas, 4 Altura Ajustable, Inclinado Para Dirigir, Cubi",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "smartwatch-reloj-inteligente-hombre-para-39600",
+   "nombre": "Smartwatch Reloj Inteligente Hombre Para iPhone Y Android",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "reloj-k8500-8-calypso-hombre-smartwatch-48900",
+   "nombre": "Reloj K8500/8 Calypso Hombre Smartwatch",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "star-fox-nintendo-switch-50990",
+   "nombre": "Star Fox Nintendo Switch",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "ventilador-sobremesa-mademsa-40w-3-veloc-30990",
+   "nombre": "Ventilador Sobremesa Mademsa 40w 3 Velocidades 40,6 Cm Dfm16",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "mesa-escritorio-portatil-trabajo-noteboo-21990",
+   "nombre": "Mesa Escritorio Portátil Trabajo Notebook Altura Ajustable Color Marrón Claro",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "silla-gamer-playseat-challenge-negro-224990",
+   "nombre": "Silla Gamer Playseat Challenge Negro",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "nba-2k26-formato-fisico-nintendo-switch--19990",
+   "nombre": "Nba 2k26 Formato Físico Nintendo Switch Nsw",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "reloj-smartwatch-hoco-y39-llamadas-bluet-31990",
+   "nombre": "Reloj Smartwatch Hoco Y39 Llamadas Bluetooth Ip67",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "parlante-bluetooth-ezra-nl107-80w-portat-53593",
+   "nombre": "Parlante Bluetooth Ezra Nl107 80w Portátil Bluetooth 5.3",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "astro-bot-juego-nacional-fisico-ps5-37040",
+   "nombre": "Astro Bot (juego Nacional, Físico) - Ps5",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "nba-2k25-nintendo-switch-latam-29990",
+   "nombre": "Nba 2k25 Nintendo Switch Latam",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "edifier-x1-lite-white-audifonos-bluetoot-16650",
+   "nombre": "Edifier X1 Lite White Audífonos Bluetooth",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "parlante-bluetooth-soul-no-box-19992",
+   "nombre": "Parlante Bluetooth Soul - No Box",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "reloj-smartwatch-deportivo-redondo-ritmo-23992",
+   "nombre": "Reloj Smartwatch Deportivo Redondo Ritmo Cardiaco",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "audifonos-bluetooth-shokz-opendots-one-c-149990",
+   "nombre": "Audífonos bluetooth Shokz Opendots One color negro",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "smartwatch-lenovo-s2-1-4-34990",
+   "nombre": "Smartwatch Lenovo S2 1.4\"\"",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "juego-ps5-the-blood-of-dawnwalker-84999",
+   "nombre": "Juego Ps5 The Blood Of Dawnwalker",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "parlante-edifier-cx7-con-bluetooth-negra-244900",
+   "nombre": "Parlante Edifier Cx7 con bluetooth negra",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "reloj-digital-harry-potter-para-ninos-co-41990",
+   "nombre": "Reloj Digital Harry Potter para Niños con Pantalla Táctil",
+   "link": "caida",
+   "foto": "ok"
+  }
+ ],
+ "ultimaVerificacion": "2026-12-13T23:34:10Z",
  "pasadaDiariaAtrasada": false
 }
