@@ -24,7 +24,7 @@ def pagina(a):
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "inLanguage": "es-CL", "datePublished": a["publicado"],
            "dateModified": HOY, "author": {"@type": "Organization", "name": "La Pillé", "url": f"{SITIO}/"},
            "publisher": {"@type": "Organization", "name": "La Pillé", "logo": {"@type": "ImageObject", "url": f"{SITIO}/icono-512.png"}},
-           "image": f"{SITIO}/compartir.png", "mainEntityOfPage": url},
+           "image": f"{SITIO}/compartir-v2.png", "mainEntityOfPage": url},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", r)}} for q, r in a["faq"]]}]
     return f"""<!doctype html>
@@ -40,7 +40,7 @@ def pagina(a):
 <meta property="og:title" content="{e(a['titulo'])}">
 <meta property="og:description" content="{e(a['descripcion'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITIO}/compartir.png">
+<meta property="og:image" content="{SITIO}/compartir-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="{SITIO}/icono-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141B2D'/%3E%3Cpath d='M14 40h36' stroke='%239FD6B3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='40' r='7' fill='%23fff'/%3E%3C/svg%3E">

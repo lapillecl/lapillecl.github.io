@@ -69,7 +69,7 @@ def main():
 <link rel="canonical" href="{SITIO}/tendencias.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="La Pillé">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{SITIO}/tendencias.html"><meta property="og:image" content="{SITIO}/compartir.png">
+<meta property="og:url" content="{SITIO}/tendencias.html"><meta property="og:image" content="{SITIO}/compartir-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="{SITIO}/icono-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">

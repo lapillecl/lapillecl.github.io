@@ -158,7 +158,7 @@ def pagina_oferta(o):
     titulo = f"{nombre} a {precio}"
     desc = f"{ver}. " + (f"Ahorras {pesos(ahorro)} vs. su precio habitual. " if ahorro > 0 else "") + (o.get("porque") or "")
     destino = f"{SITIO}/#o-{o['id']}"
-    foto = o.get("foto") or SITIO + "/compartir.png"
+    foto = o.get("foto") or SITIO + "/compartir-v2.png"
     if "mlstatic.com" in foto and foto.endswith(".webp"):
         foto = foto[:-5] + ".jpg"  # WhatsApp no siempre muestra webp en la vista previa
     e = lambda s: html.escape(str(s), quote=True)
