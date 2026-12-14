@@ -128,7 +128,10 @@
   "knasta": "https://knasta.cl/detail/falabella/50339454/x",
   "foto": "https://media.falabella.com/falabellaCL/50339454_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-14T23:00:02Z",
-  "vence": "2026-12-16T23:00:02Z"
+  "vence": "2026-12-16T23:00:02Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "speedcat-og-zapatilla-urbana-mujer-rojo--62990",
@@ -144,7 +147,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80537478/x",
   "foto": "https://media.falabella.com/falabellaCL/80537478_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-14T23:00:02Z",
-  "vence": "2026-12-16T23:00:02Z"
+  "vence": "2026-12-16T23:00:02Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "short-mivek-hombre-verde-gnomo-24990",
@@ -160,7 +166,10 @@
   "knasta": "https://knasta.cl/detail/falabella/137222726/x",
   "foto": "https://media.falabella.com/falabellaCL/137222726_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-14T23:00:02Z",
-  "vence": "2026-12-16T23:00:02Z"
+  "vence": "2026-12-16T23:00:02Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "licuadora-mischung-albin-trotter-49990",
@@ -248,7 +257,7 @@
  {
   "id": "reloj-digital-harry-potter-para-ninos-co-41990",
   "nombre": "Reloj Digital Harry Potter para Niños con Pantalla Táctil",
-  "categoria": "Hogar y cocina",
+  "categoria": "Niños y juguetes",
   "precio": 41990,
   "minimo": 48993,
   "habitual": 52493,
@@ -259,7 +268,10 @@
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC41814282/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_964385-MLA82202424946_022025-O.webp",
   "verificado": "2026-12-14T23:00:02Z",
-  "vence": "2026-12-16T23:00:02Z"
+  "vence": "2026-12-16T23:00:02Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
  },
  {
   "id": "cc-park-vulc-zapatilla-urbana-unisex-nin-34990",
@@ -387,7 +399,10 @@
   "knasta": "https://knasta.cl/detail/falabella/145543745/x",
   "foto": "https://media.falabella.com/falabellaCL/145543746_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-14T23:00:02Z",
-  "vence": "2026-12-18T23:00:02Z"
+  "vence": "2026-12-18T23:00:02Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "cafetera-de-capsula-dolce-gusto-genio-s--69990",
@@ -435,7 +450,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80626529/x",
   "foto": "https://media.falabella.com/falabellaCL/80626529_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-14T23:00:02Z",
-  "vence": "2026-12-18T23:00:02Z"
+  "vence": "2026-12-18T23:00:02Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "purificador-de-aire-acquaria-79990",
@@ -472,7 +490,7 @@
  {
   "id": "2nlf-10mp-solar-camara-de-seguridad-wifi-59375",
   "nombre": "2nlf® 10MP Solar Cámara De Seguridad Wifi Exterior Doble Lente IP 360 2 Lantalla FULL HD V",
-  "categoria": "Hogar y cocina",
+  "categoria": "Tecnología y gamer",
   "precio": 59375,
   "minimo": 49026,
   "habitual": 58999,
@@ -489,7 +507,7 @@
  {
   "id": "anran-n30w1548-camara-de-seguridad-wifi--30625",
   "nombre": "Anran N30W1548 Cámara de Seguridad Wifi Ip Exterior Impermeable 5G 2.4G Alarma PTZ Visión ",
-  "categoria": "Hogar y cocina",
+  "categoria": "Tecnología y gamer",
   "precio": 30625,
   "minimo": 25763,
   "habitual": 29671,
@@ -506,7 +524,7 @@
  {
   "id": "2nlf-solar-camara-de-seguridad-wifi-5g-2-68750",
   "nombre": "2nlf Solar Cámara De Seguridad Wifi 5G 2 Lente 2 Lantalla 12MP Full Hd Con Alarma Llamada ",
-  "categoria": "Hogar y cocina",
+  "categoria": "Tecnología y gamer",
   "precio": 68750,
   "minimo": 58651,
   "habitual": 62956,
