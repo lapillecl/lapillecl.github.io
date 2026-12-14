@@ -1046,6 +1046,29 @@ def limpiar_nombre(t, marca):
     return t[:90]
 
 
+COLORES = set("negro negra blanco blanca azul rojo roja gris rosado rosada rosa verde beige cafe oscuro oscura claro clara amarillo amarilla "
+               "morado morada celeste plateado plateada dorado dorada multicolor naranja burdeo calipso lila marino".split())
+RELLENO = set("de del la el los las para con y en 1 unidad un una pack set mujer hombre unisex".split())
+
+
+def palabras_clave(nombre):
+    t = nombre.lower()
+    for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), ("ñ", "n")):
+        t = t.replace(a, b)
+    t = re.sub(r"\bga\s*ma\b", "gama", t)
+    ws = {w for w in re.findall(r"[a-z0-9]+", t) if len(w) > 1 and w not in COLORES and w not in RELLENO}
+    return frozenset(ws)
+
+
+def es_duplicado(nombre, vistos):
+    """Mismo producto con otro color o título: mismas palabras, o uno contiene al otro (con 3+ palabras)."""
+    k = palabras_clave(nombre)
+    for v in vistos:
+        if k == v or (min(len(k), len(v)) >= 3 and (k <= v or v <= k)):
+            return True
+    return False
+
+
 def slug(t):
     t = t.lower()
     for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), ("ñ", "n")):
@@ -1146,7 +1169,8 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     cupo = min(MAX_NUEVAS, META_VIGENTES - vig)
     if cupo <= 0:
         return [], [], f"Ya hay {vig} vigentes (meta {META_VIGENTES}): no busqué nuevas.", []
-    ya = {sku_falabella(o) for o in quedan} | {re.sub(r".*/mercadolibre/([^/]+).*", r"\1", o.get("knasta", "")) for o in quedan}
+    # lo ya publicado, por el código de Knasta (la URL de la tienda puede traer el código de la variante, que es otro)
+    ya = {sku_falabella(o) for o in quedan} | {m.group(1) for o in quedan for m in [re.search(r"/detail/[a-z]+/([^/]+)", o.get("knasta", ""))] if m}
     reponer = vig < META_VIGENTES - 30  # modo reposición: mientras falten más de 30 para la meta, busca más fuerte
     qs, falta = elegir_busquedas(quedan, 40 if reponer else 20, tendencias)
     print(f"\nBuscando nuevas (faltan {cupo} para {META_VIGENTES}) en {len(qs)} búsquedas de Knasta...")
@@ -1214,44 +1238,61 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     tope = max(1, round(cupo * TOPE_TIENDA)) if len(tiendas) > 1 and not sin_falabella else cupo
     por_tienda = {}
     print(f"{len(finalistas)} pasan el historial; reviso stock en la tienda...")
-    elegidas, para_revisar, por_cat, nombres = [], [], {}, set()
+    elegidas, para_revisar, por_cat = [], [], {}
+    nombres = [palabras_clave(o.get("nombre", "")) for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA]
+    motivos = {}
+
+    def descarte(tienda, motivo):
+        k = f"{'Meli' if tienda == 'mercadolibre' else 'Falabella'}: {motivo}"
+        motivos[k] = motivos.get(k, 0) + 1
     for it, r in finalistas:
         if len(elegidas) >= cupo:
             break
         cat = it["_cat"] or "Hogar y cocina"  # sin categoría (tendencias, sin resultado): la ajusta la Mantención
+        tienda = r.get("tienda")
         if it["_cat"] and por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + 3:
+            descarte(tienda, f"categoría llena ({cat})")
             continue
-        if por_tienda.get(r.get("tienda"), 0) >= tope:
+        if por_tienda.get(tienda, 0) >= tope:
+            descarte(tienda, "tope por tienda")
             continue
         nombre = limpiar_nombre(r["nombre"], r["marca"])
-        base = re.sub(r"\b(negro|negra|blanco|blanca|azul|rojo|gris|rosado|verde|beige)\b", "", nombre.lower())
-        if base in nombres:
+        if es_duplicado(nombre, nombres):
+            descarte(tienda, "repetido")
             continue
         sku = str(it["product_id"])
         if r["tienda"] == "mercadolibre":
             if "mercadolibre" not in r["url"]:
+                descarte(tienda, "sin URL de la tienda")
                 continue
             st = revisar_mercadolibre(r["url"])
         else:
             st = revisar_falabella(sku)
         time.sleep(PAUSA)
         if st["estado"] != "ok":
+            descarte(tienda, "sin stock o no disponible")
             continue
         a, b = (st.get("variantes") or "1/1").split("/")
         if int(b) >= 4 and int(a) / int(b) < 0.40:
+            descarte(tienda, "pocas tallas")
             para_revisar.append(f"{nombre[:45]}: pocas tallas ({a} de {b})")
             continue
         if abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01:
+            descarte(tienda, "precio distinto en la tienda")
             para_revisar.append(f"{nombre[:45]}: precio tienda {pesos(st['precio'])} ≠ Knasta {pesos(r['hoy'])}")
             continue
         if st.get("extra"):
             r["extra"] = st["extra"]
         if st.get("url") and r.get("tienda") != "mercadolibre":
             r["url"] = st["url"]
-        nombres.add(base)
+        nombres.append(palabras_clave(nombre))
         por_cat[cat] = por_cat.get(cat, 0) + 1
         por_tienda[r.get("tienda")] = por_tienda.get(r.get("tienda"), 0) + 1
         elegidas.append((sku, cat, nombre, r))
+    fm = sum(1 for _, r in finalistas if r.get("tienda") == "mercadolibre")
+    DIAG["busqueda"] = (f"Pasaron el historial {len(finalistas)} ({fm} de Meli). Descartes: "
+                        + (", ".join(f"{k} {v}" for k, v in sorted(motivos.items(), key=lambda x: -x[1])) or "ninguno"))
+    print(DIAG["busqueda"])
     return elegidas, para_revisar, None, elegir_esperas(esperas, quedan, cupo, nombres)
 
 
@@ -1275,14 +1316,13 @@ def elegir_esperas(esperas, quedan, cupo, nombres):
         if por_cat.get(cat, 0) >= 3:
             continue
         nombre = limpiar_nombre(r["nombre"], r["marca"])
-        base = re.sub(r"\b(negro|negra|blanco|blanca|azul|rojo|gris|rosado|verde|beige)\b", "", nombre.lower())
-        if base in nombres:
+        if es_duplicado(nombre, nombres):
             continue
         st = revisar_mercadolibre(r["url"])
         time.sleep(PAUSA)
         if st["estado"] != "ok" or abs(st["precio"] - r["hoy"]) > r["hoy"] * 0.01:
             continue
-        nombres.add(base)
+        nombres.append(palabras_clave(nombre))
         por_cat[cat] = por_cat.get(cat, 0) + 1
         out.append((str(it["product_id"]), cat, nombre, r))
     return out
@@ -1320,6 +1360,7 @@ def _ruta(u):
 
 
 CREATORS_OK = True
+DIAG = {}
 
 
 def _creators_abierta(pg):
@@ -1378,6 +1419,7 @@ def creators_links(pares):
         caja = pg.locator('textarea[placeholder*="una por l"]').first
         if "login" in pg.url or caja.count() == 0:
             print("Creators F: la sesión no está iniciada en el navegador del robot (usa 5-iniciar-sesion-creators.bat).")
+            DIAG["creators_cerrada"] = True
             return {}
         caja.fill("\n".join(u for _, u in pares))
         pg.get_by_role("button", name=re.compile("Generar links", re.I)).first.click()
@@ -1645,6 +1687,19 @@ def revisar_todo(ofertas, sha, cfg, prueba):
 
     quedan, salen, bajaron, extendidas, errores = [], [], [], [], []
     reparar = []
+    # Repetidos: mismo producto publicado dos veces (mismo código de Knasta, mismo id o mismo nombre sin colores) -> sale el más antiguo
+    vistos_k, vistos_n, unicas = set(), set(), []
+    for o in ofertas:
+        m = re.search(r"/detail/[a-z]+/([^/]+)", o.get("knasta", ""))
+        k = m.group(1) if m else o["id"]
+        n = palabras_clave(o.get("nombre", ""))
+        if k in vistos_k or o["id"] in vistos_k or (len(n) >= 3 and n in vistos_n):
+            salen.append((o, "repetida (ya estaba publicada)"))
+            continue
+        vistos_k.update({k, o["id"]})
+        vistos_n.add(n)
+        unicas.append(o)
+    ofertas = unicas
     muestra = None
     if "--muestra" in sys.argv:
         try:
@@ -1777,8 +1832,10 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             if elegidas and not prueba:
                 links = creators_links([(e[0], url_fal(e[0], e[3].get("url"))) for e in fal]) if fal else {}
                 nuevas = [armar_oferta(sku, cat, nom, r, links[sku]) for sku, cat, nom, r in fal if sku in links]
-                if len(nuevas) < len(fal):
-                    resumen.insert(1, f"🔑 SESIÓN DE CREATORS F CERRADA: {len(fal) - len(nuevas)} nuevas de Falabella no se publicaron. Doble clic en 5-iniciar-sesion-creators.bat, inicia sesión y cierra la ventana.")
+                if len(nuevas) < len(fal) and DIAG.get("creators_cerrada"):
+                    resumen.insert(1, f"🔑 SESIÓN DE CREATORS F CERRADA: {len(fal) - len(nuevas)} nuevas de Falabella no se publicaron. Doble clic en 5-iniciar-sesion-creators.bat (con el robot cerrado), inicia sesión y cierra la ventana.")
+                elif len(nuevas) < len(fal):
+                    resumen.append(f"\n(A {len(fal) - len(nuevas)} de Falabella no les encontré su link en Creators F; se reintentan en la próxima corrida. No es la sesión.)")
                 lm = meli_links([e[3]["url"] for e in mel]) if mel else {}
                 nm = [armar_oferta(sku, cat, nom, r, lm[r["url"]]) for sku, cat, nom, r in mel if r["url"] in lm]
                 if len(nm) < len(mel):
@@ -1801,6 +1858,8 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                 resumen.append(f"\nNuevas ({len(nuevas)}):")
                 resumen += [f"- {'🔥' if o['veredicto'] == 'compra' else '·'} {'[ML] ' if 'mercadolibre' in o['tiendaUrl'] else ''}{o['nombre'][:45]}: {pesos(o['precio'])} "
                             f"({round((1 - o['precio'] / o['habitual']) * 100)}% bajo habitual)" for o in nuevas]
+            if DIAG.get("busqueda"):
+                resumen.append("\n" + DIAG["busqueda"])
             if para_revisar:
                 resumen.append("\nPara revisar (no entraron solas):")
                 resumen += [f"- {x}" for x in para_revisar[:10]]
