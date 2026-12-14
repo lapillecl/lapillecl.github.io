@@ -1,25 +1,125 @@
 {
- "desde": "2026-12-06T20:00:00Z",
- "hasta": "2026-12-13T20:00:00Z",
- "visitas": 15,
+ "desde": "2026-12-07T12:00:00Z",
+ "hasta": "2026-12-14T12:00:00Z",
+ "visitas": 54,
  "paginas": [
   {
    "ruta": "/",
-   "titulo": "La Pillé · Ofertas reales en Chile, con historial de precios",
+   "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 15
+   "conteo": 31
+  },
+  {
+   "ruta": "/guias/regalos-para-el.html",
+   "titulo": "Regalos para él en oferta real (Navidad y cumpleaños) · La Pillé",
+   "evento": false,
+   "conteo": 2
+  },
+  {
+   "ruta": "/tendencias.html",
+   "titulo": "Lo más buscado en Chile esta semana, y si conviene comprarlo · La Pillé",
+   "evento": false,
+   "conteo": 2
+  },
+  {
+   "ruta": "/guias.html",
+   "titulo": "Guías de compra con descuentos reales · La Pillé",
+   "evento": false,
+   "conteo": 2
+  },
+  {
+   "ruta": "/lista.html?de=Lucas&p=174791.rsbzxw.yeas4h.15dkuh",
+   "titulo": "Lista de deseos · La Pillé",
+   "evento": false,
+   "conteo": 1
+  },
+  {
+   "ruta": "/lista.html",
+   "titulo": "Lista de deseos · La Pillé",
+   "evento": false,
+   "conteo": 1
   }
  ],
- "clicsTotal": 0,
- "clicsPorCategoria": {},
- "clicsPorVeredicto": {},
- "ofertasConMasClics": [],
- "busquedas": [],
- "busquedasSinResultado": [],
+ "clicsTotal": 4,
+ "clicsPorCategoria": {
+  "tecnologia-y-gamer": 2,
+  "belleza-y-perfumes": 1,
+  "hogar-y-cocina": 1
+ },
+ "clicsPorVeredicto": {
+  "compra": 3,
+  "buen": 1
+ },
+ "ofertasConMasClics": [
+  {
+   "oferta": "reloj-smartwatch-hoco-y39-llamadas-bluet-31990",
+   "nombre": "Reloj Smartwatch Hoco Y39 Llamadas Bluetooth Ip67",
+   "clics": 1
+  },
+  {
+   "oferta": "afeitadora-1-unidad-sh-986-ga-ma-italy-17490",
+   "nombre": "Afeitadora 1 Unidad SH 986 Ga Ma Italy",
+   "clics": 1
+  },
+  {
+   "oferta": "silla-gamer-playseat-challenge-negro-224990",
+   "nombre": "Silla Gamer Playseat Challenge Negro",
+   "clics": 1
+  },
+  {
+   "oferta": "organizador-de-cubiertos-cuchillos-exten-10990",
+   "nombre": "Organizador De Cubiertos Cuchillos Extensible",
+   "clics": 1
+  }
+ ],
+ "busquedas": [
+  {
+   "termino": "Smar",
+   "veces": 1
+  },
+  {
+   "termino": "navida",
+   "veces": 1
+  },
+  {
+   "termino": "silla",
+   "veces": 1
+  }
+ ],
+ "busquedasSinResultado": [
+  {
+   "termino": "mcbook",
+   "veces": 1
+  },
+  {
+   "termino": "luces na",
+   "veces": 1
+  },
+  {
+   "termino": "muebles",
+   "veces": 1
+  }
+ ],
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 15
+   "conteo": 23
+  },
+  {
+   "origen": "l.instagram.com",
+   "conteo": 10
+  },
+  {
+   "origen": "ig",
+   "conteo": 3
+  },
+  {
+   "origen": "Google",
+   "conteo": 2
+  },
+  {
+   "origen": "www.facebook.com",
+   "conteo": 2
   }
  ]
 }
