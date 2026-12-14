@@ -518,10 +518,11 @@
   "nombre": "Bicicleta Infantil Barbie 16 Blanco Bianchi",
   "precio": 99900,
   "vence": "2026-12-15T23:34:10Z",
-  "estado": "activa",
+  "estado": "retirada",
   "publicada": "2026-12-13T16:26:20Z",
   "message_id": 60,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-14T00:08:20Z"
  },
  "mochila-mujer-xtrem-16990": {
   "nombre": "Mochila Mujer Xtrem",
