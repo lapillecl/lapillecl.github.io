@@ -453,7 +453,7 @@
  "mancuernas-sportime-30kg-32990": {
   "nombre": "Set de mancuernas Sportime 30 kg con unión",
   "precio": 32990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-10T01:37:23Z",
   "message_id": 52,
@@ -472,7 +472,7 @@
  "casa-gaby-sonidos-125990": {
   "nombre": "Casa de muñecas de Gaby con sonidos",
   "precio": 125990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-10T01:37:32Z",
   "message_id": 54,
@@ -481,7 +481,7 @@
  "botella-termica-1000ml-zola-verde-menta--16990": {
   "nombre": "Botella Termica 1000ml Zola Verde Menta Zola Outdoors",
   "precio": 16990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-13T16:26:00Z",
   "message_id": 56,
@@ -490,7 +490,7 @@
  "bicicleta-equilibrio-sin-pedales-de-apre-19900": {
   "nombre": "Bicicleta Equilibrio Sin Pedales De Aprendizaje Negro",
   "precio": 19900,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-13T16:26:04Z",
   "message_id": 57,
@@ -509,7 +509,7 @@
  "zapatillas-gazelle-indoor-adidas-69990": {
   "nombre": "Zapatillas Gazelle Indoor Adidas",
   "precio": 69990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-13T16:26:16Z",
   "message_id": 59,
@@ -528,7 +528,7 @@
  "mochila-mujer-xtrem-16990": {
   "nombre": "Mochila Mujer Xtrem",
   "precio": 16990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-13T16:26:25Z",
   "message_id": 61,
@@ -537,7 +537,7 @@
  "organizador-de-juguetes-apilable-babymin-19990": {
   "nombre": "Organizador De Juguetes Apilable Babymine",
   "precio": 19990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-13T17:05:00Z",
   "message_id": 62,
@@ -546,7 +546,7 @@
  "gama-pack-secador-bora-alisador-elegance-14990": {
   "nombre": "Gama Pack Secador Bora + Alisador Elegance Avocado Ga Ma Italy",
   "precio": 14990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-13T17:05:03Z",
   "message_id": 63,
@@ -555,7 +555,7 @@
  "perfume-absolue-mujer-edp-50ml-kenzo-62990": {
   "nombre": "Perfume Absolue Mujer Edp 50Ml Kenzo",
   "precio": 62990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-13T17:05:08Z",
   "message_id": 64,
@@ -575,15 +575,16 @@
   "nombre": "Bolso De Viaje Active Pequeña Color Verde Totto",
   "precio": 8990,
   "vence": "2026-12-16T23:00:02Z",
-  "estado": "activa",
+  "estado": "retirada",
   "publicada": "2026-12-14T23:37:18Z",
   "message_id": 66,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-15T00:38:23Z"
  },
  "bolso-de-viaje-active-grande-color-negro-13790": {
   "nombre": "Bolso de viaje Active Grande Color Negro Totto",
   "precio": 13790,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:23Z",
   "message_id": 67,
@@ -592,7 +593,7 @@
  "audifonos-jbl-wave-buds-2-earbuds-tws-bl-29990": {
   "nombre": "Audífonos Jbl Wave Buds 2 Earbuds Tws Bluetooth White",
   "precio": 29990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:27Z",
   "message_id": 68,
@@ -601,7 +602,7 @@
  "audifonos-jbl-wave-beam-2-tws-bluetooth--38590": {
   "nombre": "Audífonos JBL Wave Beam 2 TWS Bluetooth Rosa",
   "precio": 38590,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:31Z",
   "message_id": 69,
@@ -610,7 +611,7 @@
  "cafetera-italiana-9-tazas-12990": {
   "nombre": "Cafetera Italiana 9 tazas",
   "precio": 12990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:36Z",
   "message_id": 70,
@@ -619,7 +620,7 @@
  "audifonos-motorola-motobuds-250-in-ear-b-19990": {
   "nombre": "Audifonos Motorola Motobuds 250 In Ear Bluetooth Tws Negro",
   "precio": 19990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:40Z",
   "message_id": 71,
@@ -628,7 +629,7 @@
  "juguete-muneca-kit-princesa-rosada-munec-10000": {
   "nombre": "Juguete Muñeca Kit Princesa Rosada + Muñeca Bebe Set Belleza",
   "precio": 10000,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:44Z",
   "message_id": 72,
@@ -637,7 +638,7 @@
  "palermo-zapatilla-urbana-mujer-negro-pum-58990": {
   "nombre": "Palermo Zapatilla Urbana Mujer Negro Puma",
   "precio": 58990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:48Z",
   "message_id": 73,
@@ -646,7 +647,7 @@
  "speedcat-og-zapatilla-urbana-mujer-rojo--62990": {
   "nombre": "Speedcat OG Zapatilla Urbana Mujer Rojo Puma",
   "precio": 62990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:53Z",
   "message_id": 74,
@@ -655,7 +656,7 @@
  "short-mivek-hombre-verde-gnomo-24990": {
   "nombre": "Short Mivek Hombre Verde Gnomo",
   "precio": 24990,
-  "vence": "2026-12-16T23:00:02Z",
+  "vence": "2026-12-16T23:50:55Z",
   "estado": "activa",
   "publicada": "2026-12-14T23:37:57Z",
   "message_id": 75,
