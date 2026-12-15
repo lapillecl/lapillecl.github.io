@@ -662,6 +662,25 @@ def tg_foto(cfg, ruta, caption):
     return st == 200
 
 
+def resumen_corto(resumen, quedan, nuevas, salen, reparados):
+    """Lo esencial para Telegram: números, avisos que piden acción y lo mejor del día. El detalle va a robot-ultimo.log."""
+    vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
+    ofs = [o for o in nuevas if o.get("veredicto") != "espera"]
+    esp = [o for o in nuevas if o.get("veredicto") == "espera"]
+    meli = sum(1 for o in ofs if "mercadolibre" in o.get("tiendaUrl", ""))
+    alertas = [l.strip() for l in resumen if any(k in l for k in ("🔑", "⚠", "FRENO"))]
+    l = [resumen[0], f"{'✅' if vig >= PISO_VIGENTES else '🟡'} {vig} ofertas vigentes (piso {PISO_VIGENTES}, meta {META_VIGENTES})",
+         f"➕ {len(ofs)} nuevas ({meli} de Meli) · ➖ {len(salen)} salen · ⏳ {len(esp)} en espera" + (f" · 🔗 {reparados} links reparados" if reparados else "")]
+    if alertas:
+        l += ["", "👉 Necesito que hagas algo:"] + alertas
+    top = sorted(ofs, key=lambda o: (o["veredicto"] != "compra", o["precio"] / max(o.get("habitual") or o["precio"], 1)))[:5]
+    if top:
+        l += ["", "Lo mejor de hoy:"] + [f"{'🔥' if o['veredicto'] == 'compra' else '👍'} {o['nombre'][:42]}: {pesos(o['precio'])} "
+                                         f"(−{round((1 - o['precio'] / max(o.get('habitual') or o['precio'], 1)) * 100)}%)" for o in top]
+    l += ["", "Detalle completo: robot-ultimo.log"]
+    return "\n".join(l)
+
+
 def generar_historias(ofertas, cfg, enviar=True):
     """Arma 3 historias de producto (Pillé del día, sin repetir en 7 días) + 1 temática según el día, y se las manda a Lucas."""
     if not NAV or not NAV.ctx:
@@ -710,10 +729,12 @@ def generar_historias(ofertas, cfg, enviar=True):
         return
     print(f"Historias de Instagram: {len(hechas)} en {carpeta}")
     if enviar:
-        tg_avisar(cfg, f"📲 Historias de hoy ({len(hechas)}). Súbelas en orden a Instagram y en cada una pon el sticker de link con el link que va abajo de la imagen.")
-        for ruta, link, o in hechas:
-            nota = f"\n{HASHTAGS_FAL} (ya van en la imagen)" if o and _es_fal(o) else ""
-            tg_foto(cfg, ruta, f"Link para el sticker:\n{link}{nota}")
+        links = [f"{i}. {link}" + (" (Falabella: los hashtags ya van en la imagen)" if o and _es_fal(o) else "")
+                 for i, (ruta, link, o) in enumerate(hechas, 1)]
+        if not tg_grupo(cfg, [r for r, _, _ in hechas], f"📲 Historias de hoy ({len(hechas)}), en orden"):
+            for ruta, link, o in hechas:
+                tg_foto(cfg, ruta, f"Link para el sticker:\n{link}")
+        tg_avisar(cfg, "🔗 Links para el sticker de cada historia:\n" + "\n".join(links))
     for _, _, o in hechas:
         if o:
             registro[o["id"]] = hoy.strftime("%Y-%m-%d")
@@ -1001,13 +1022,12 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
     with open(os.path.join(carpeta, "TEXTO-YOUTUBE.txt"), "w", encoding="utf-8") as f:
         f.write(texto_yt)
     if enviar:
-        tg_avisar(cfg, f"🎞️ Carrusel de hoy: «{titulo}» ({len(slides)} imágenes).\n\n"
-                       "TikTok: Subir → Foto → elige las imágenes en orden → agrega música → pega el texto.\n"
-                       "Instagram: mismo texto, con las imágenes 4:5 que vienen después.")
-        tg_grupo(cfg, hechas["tiktok"], "TikTok (9:16) · texto para pegar:\n\n" + texto)
-        tg_grupo(cfg, hechas["instagram"], "Instagram (4:5) · mismo texto")
         if video:
-            tg_archivo(cfg, video, "🎬 Video para TikTok, Reels y YouTube Shorts (agrégale música en la app).\n\n" + texto[:800])
+            tg_archivo(cfg, video, f"🎬 «{titulo}»: video para TikTok, Reels y YouTube Shorts (agrégale música en la app).\n\nTexto:\n" + texto[:800])
+        else:
+            tg_grupo(cfg, hechas["tiktok"], f"🎞️ «{titulo}» para TikTok (9:16). Texto:\n\n" + texto)
+        tg_grupo(cfg, hechas["instagram"], "🖼️ Carrusel para el feed de Instagram (4:5), mismo texto")
+        if video:
             tg_avisar(cfg, "▶ Texto para YouTube Shorts (con links):\n\n" + texto_yt[:3500])
 
 
@@ -2069,7 +2089,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     if not freno and (salen or bajaron or extendidas or nuevas or reparados):
         gh_subir(cfg["GITHUB_TOKEN"], quedan, sha, f"Rotación automática del {datetime.now().strftime('%d-%m-%Y')}")
         print("\nSubido a GitHub.")
-    tg_avisar(cfg, texto)
+    tg_avisar(cfg, resumen_corto(resumen, quedan, nuevas, salen, reparados))
     if not freno and "--sin-historias" not in sys.argv:
         try:
             generar_historias(quedan, cfg)
