@@ -382,9 +382,19 @@ def cupon_meli(html, precio):
     except Exception:
         return None
     mejor = None
+    if isinstance(lista, list) and lista and not os.path.exists(os.path.join(CARPETA, "meli-cupones-muestra.txt")):
+        try:  # una muestra de cómo vienen los cupones, para ajustar la lectura si Meli cambia el formato
+            with open(os.path.join(CARPETA, "meli-cupones-muestra.txt"), "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(lista[:3], ensure_ascii=False, indent=1))
+        except Exception:
+            pass
     for c in lista if isinstance(lista, list) else []:
-        if c.get("status") != "available" or c.get("restrictions"):
+        estado = str(c.get("status") or "").lower()
+        if estado in ("used", "expired", "unavailable", "inactive_by_user", "consumed"):
             continue
+        if c.get("restrictions") and any(str(x).lower().find("first") >= 0 or str(x).lower().find("primera") >= 0
+                                         for x in (c.get("restrictions") if isinstance(c.get("restrictions"), list) else [c.get("restrictions")])):
+            continue  # cupones solo para primera compra u otras condiciones personales: no aplican a cualquiera
         d = c.get("discount") or {}
         base = num((c.get("base_price") or {}).get("value")) or precio
         valor = float(d.get("value") or 0)
@@ -1304,17 +1314,31 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     if sin_falabella:  # sesión de Creators F cerrada: todo el análisis para Mercado Libre
         cand = [c for c in cand if c.get("retail") == "mercadolibre"][:tope]
     else:
-        meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.5)]  # Meli se lleva hasta la mitad del análisis
+        meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.6)]  # Meli se lleva hasta el 60% del análisis
         cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
     print(f"{len(cand)} candidatas a analizar ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre)"
           + (" · solo Mercado Libre porque la sesión de Creators F está cerrada" if sin_falabella else "") + "...")
     finalistas = []
     esperas, analizados = [], []
+    sin_hist = {"falabella": 0, "mercadolibre": 0}
+    rescatadas = 0
     for it in cand:
         r = analizar_knasta(it)
         time.sleep(1.2)
+        if not r and it.get("retail") == "mercadolibre" and str(it.get("_q", "")).startswith("ofertas Meli"):
+            # Knasta no lo tiene por el código de la publicación: lo busco por nombre
+            alt = knasta_por_nombre(it)
+            if alt:
+                r = analizar_knasta(alt)
+                time.sleep(1.2)
+                if r:
+                    rescatadas += 1
+                    it = dict(it, product_id=alt["product_id"], seo_title=alt.get("seo_title") or "x")
+        if not r:
+            sin_hist[it.get("retail") or "falabella"] = sin_hist.get(it.get("retail") or "falabella", 0) + 1
         if r:
             analizados.append((it, r))
+            guardar_precio_meli(it, r)
         if not r or r["veredicto"] == "descartar":
             continue
         if r["opiniones"] and (r["rating"] or 0) < 4.0:
@@ -1328,6 +1352,9 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
             continue
         finalistas.append((it, r))
     guardar_analizados(analizados)
+    DIAG["historial"] = (f"Sin historial en Knasta: Falabella {sin_hist.get('falabella', 0)}, Meli {sin_hist.get('mercadolibre', 0)}"
+                         f" · Meli rescatadas buscando por nombre: {rescatadas}")
+    print(DIAG["historial"])
     def comision(x):
         if MUEBLE.search(x[1].get("nombre") or ""):
             return 11 if x[1].get("tienda") == "mercadolibre" else 10
@@ -1436,6 +1463,58 @@ def elegir_esperas(esperas, quedan, cupo, nombres):
         por_cat[cat] = por_cat.get(cat, 0) + 1
         out.append((str(it["product_id"]), cat, nombre, r))
     return out
+
+
+def _palabras(t):
+    return {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) > 2}
+
+
+def knasta_por_nombre(it):
+    """Busca en Knasta (solo Mercado Libre) el producto por su nombre: mismo producto si comparte la mayoría de las palabras
+    y el precio de hoy está a menos de 10%."""
+    pal = _palabras(it.get("title"))
+    if len(pal) < 3:
+        return None
+    q = " ".join((it.get("title") or "").split()[:7])
+    d = knasta_json("/results?q=" + urllib.parse.quote(q) + "&partners=mercadolibre")
+    time.sleep(1.0)
+    mejor, puntos = None, 0.0
+    for p in (d or {}).get("products") or []:
+        if p.get("retail") != "mercadolibre":
+            continue
+        pp = _palabras(p.get("title"))
+        if not pp:
+            continue
+        sim = len(pal & pp) / len(pal | pp)
+        precio = p.get("current_price") or 0
+        if sim >= 0.6 and precio and abs(precio - (it.get("current_price") or 0)) <= precio * 0.10 and sim > puntos:
+            mejor, puntos = p, sim
+    return mejor
+
+
+def guardar_precio_meli(it, r):
+    """Historial propio de precios de Mercado Libre (para no depender solo de Knasta): un precio por día y producto."""
+    if r.get("tienda") != "mercadolibre":
+        return
+    ruta = os.path.join(CARPETA, "historial-meli.json")
+    try:
+        h = HIST_MELI if HIST_MELI is not None else json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        h = {}
+    globals()["HIST_MELI"] = h
+    k = str(it.get("product_id"))
+    dia = AHORA.strftime("%Y-%m-%d")
+    serie = h.setdefault(k, {"nombre": r.get("nombre"), "p": []})["p"]
+    if not serie or serie[-1][0] != dia:
+        serie.append([dia, r.get("hoy")])
+    try:
+        with open(ruta, "w", encoding="utf-8") as fh:
+            json.dump(h, fh, ensure_ascii=False)
+    except Exception:
+        pass
+
+
+HIST_MELI = None
 
 
 def guardar_analizados(analizados):
@@ -1971,6 +2050,8 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                             f"({round((1 - o['precio'] / o['habitual']) * 100)}% bajo habitual)" for o in ofertas_n]
             if DIAG.get("busqueda"):
                 resumen.append("\n" + DIAG["busqueda"])
+            if DIAG.get("historial"):
+                resumen.append(DIAG["historial"])
             if para_revisar:
                 resumen.append("\nPara revisar (no entraron solas):")
                 resumen += [f"- {x}" for x in para_revisar[:10]]

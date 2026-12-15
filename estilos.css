@@ -121,7 +121,7 @@ a.coll{text-decoration:none}
 .habitual{font-size:14px;color:#8A93A6;text-decoration:line-through}
 .price{font-family:var(--head);font-weight:900;font-size:28px;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .save{font-size:13px;font-weight:600;color:var(--good)}
-.extra{font-size:14px;margin-top:6px;padding:8px 10px;border-radius:10px;background:#FFF4E4;color:#7A3D00;font-weight:700}.extra b{font-weight:900}
+.extra{margin-top:8px;padding:9px 11px;border-radius:12px;background:#FFF0DD;color:#7A3D00;border:1.5px dashed #F0B36B}.extra span{display:block;font-size:16px;font-weight:800}.extra b{font-weight:900;font-size:18px}.extra small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;opacity:.85}
 .verdict{display:flex;gap:8px;align-items:flex-start;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}
 .verdict svg{flex:none;margin-top:1px}
 .v-buy{background:var(--good-bg);color:var(--good)}
@@ -273,3 +273,7 @@ details a{color:var(--muted)}
 .nav-links a:hover{background:rgba(255,255,255,.16)}
 .nav-links .nav-lista{background:#E0245E;border-color:#E0245E}
 @media(max-width:760px){.nav-box{grid-template-columns:1fr;padding:22px 18px}}
+
+/* Cupón o tarjeta: etiqueta sobre la foto */
+.cupon-badge{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:999px;background:#F0B36B;color:#3D1E00;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.coll-cupon{background:#FFF0DD;color:#7A3D00}

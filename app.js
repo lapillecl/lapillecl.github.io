@@ -123,11 +123,18 @@
   }
 
   function extraTxt(o) {
-    return o.extra ? '<div class="extra">Queda en <b>' + fmt(o.extra.precio) + '</b> ' + esc(o.extra.texto) + '</div>' : "";
+    if (!o.extra) return "";
+    var ahorro = o.precio - o.extra.precio;
+    return '<div class="extra"><span>' + (/tarjeta/i.test(o.extra.texto) ? "💳" : "🎟️") + ' Queda en <b>' + fmt(o.extra.precio) + '</b></span>' +
+      '<small>' + esc(o.extra.texto) + (ahorro > 0 ? " · " + fmt(ahorro) + " menos" : "") + '</small></div>';
+  }
+  function cuponBadge(o) {
+    if (!o.extra) return "";
+    return '<span class="cupon-badge">' + (/tarjeta/i.test(o.extra.texto) ? "💳 Precio con tarjeta" : "🎟️ Con cupón") + '</span>';
   }
   function card(o) {
     return '<article class="card" id="o-' + o.id + '">' +
-      '<div class="card-img">' + img(o) + '<span class="tag ' + o.tag[1] + '">' + esc(o.tag[0]) + '</span>' +
+      '<div class="card-img">' + img(o) + '<span class="tag ' + o.tag[1] + '">' + esc(o.tag[0]) + '</span>' + cuponBadge(o) +
         '<button type="button" class="wish" data-wish="' + esc(o.id) + '" aria-pressed="' + enLista(o.id) + '" aria-label="Agregar a mi lista de deseos" title="Lo quiero">' + ICON_HEART + '</button></div>' +
       '<div class="card-body">' +
         '<div class="head"><div class="meta"><b>' + esc(o.categoria) + '</b><span>' + (o.verificado ? "Verificado " + hace(o.verificado) : "") + '</span></div>' +
@@ -179,7 +186,7 @@
     });
     var defs = [
       { id: "regalos", kicker: "Presupuesto", name: "Bajo $20.000", cls: "coll-white", orden: 5, test: function (o) { return o.precio < 20000; } },
-      { id: "cupones", kicker: "Ahorro extra", name: "Bajan con cupón", cls: "coll-white", orden: 6, test: function (o) { return !!o.extra; } },
+      { id: "cupones", kicker: "Ahorro extra", name: "Con cupón o tarjeta", cls: "coll-cupon", orden: 4.5, test: function (o) { return !!o.extra; } },
       { id: "minimos", kicker: "Récord", name: "Mínimos de 90 días", cls: "coll-green", orden: 7, test: function (o) { return o.veredicto === "compra" && o.precio <= o.minimo; } },
       { id: "pedidos", kicker: "Comunidad", name: "Lo pidieron", cls: "coll-blue", orden: 8, test: function (o) { return o.pedidos > 1; } }
     ];
