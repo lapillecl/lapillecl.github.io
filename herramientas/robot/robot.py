@@ -838,13 +838,26 @@ def _variadas(xs, n, por_cat=2):
     return out
 
 
+def _una_tienda(xs, n, minimo=3):
+    """Creators F pide que las publicaciones con Falabella no nombren ni mezclen otras tiendas: cada carrusel
+    lleva productos de UNA sola tienda. Elige la tienda del mejor producto si alcanza el mínimo; si no, la otra."""
+    fal = [o for o in xs if _es_fal(o)]
+    mel = [o for o in xs if not _es_fal(o)]
+    orden = (fal, mel) if xs and _es_fal(xs[0]) else (mel, fal)
+    for grupo in orden:
+        sel = _variadas(grupo, n)
+        if len(sel) >= minimo:
+            return sel
+    return _variadas(orden[0], n)
+
+
 def armar_carrusel(tipo, ofertas):
     """Devuelve (titulo, [(clase, cuerpo)], texto_publicacion, hay_falabella) o None si no hay material suficiente."""
     vig = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") != "espera" and o.get("foto")]
     ahorro = lambda o: o["precio"] / max(o.get("habitual") or o["precio"], 1)
     slides, prods = [], []
     if tipo == "semana":
-        prods = _variadas(sorted([o for o in vig if o.get("veredicto") == "compra"], key=ahorro), 5)
+        prods = _una_tienda(sorted([o for o in vig if o.get("veredicto") == "compra"], key=ahorro), 5)
         if len(prods) < 3:
             return None
         titulo = f"Las {len(prods)} Pillé de la semana"
@@ -854,14 +867,14 @@ def armar_carrusel(tipo, ofertas):
         texto = (f"🔥 Las {len(prods)} Pillé de la semana en Chile: descuentos reales, revisados con su historial de precios de 90 días.\n"
                  "¿Cuál te llevarías? 👇\nTodas las ofertas: link en el perfil (lapille.cl)")
     elif tipo == "bajo20":
-        prods = _variadas(sorted([o for o in vig if o["precio"] < 20000], key=lambda o: (o.get("veredicto") != "compra", ahorro(o))), 5)
+        prods = _una_tienda(sorted([o for o in vig if o["precio"] < 20000], key=lambda o: (o.get("veredicto") != "compra", ahorro(o))), 5)
         if len(prods) < 3:
             return None
         titulo = "Regalos bajo $20.000"
         slides.append(("pink", '<div class="kick" style="background:#141B2D">Regalos con presupuesto</div><h1>Bajo $20.000 y con descuento <em style="color:#141B2D">real</em></h1>'
                                '<div class="sub">Ideas que de verdad están más baratas que de costumbre.</div><div class="desl" style="margin-top:60px;background:#fff">Desliza →</div>'))
         slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
-        texto = ("🎁 Regalos bajo $20.000 con descuento real (no inflado). Revisamos el historial de 90 días de cada uno.\n"
+        texto = ("🎁 Regalos bajo $20.000 con descuento real. Revisamos el historial de 90 días de cada uno.\n"
                  "Guárdalo para tu próximo regalo 📌\nMás ideas: link en el perfil (lapille.cl)")
     elif tipo == "espera":
         esp = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") == "espera" and o.get("objetivo") and o.get("foto")]
@@ -888,10 +901,18 @@ def armar_carrusel(tipo, ofertas):
         titulo = "Lo más buscado esta semana"
         slides.append(("navy", '<div class="kick">Lo más buscado en Chile</div><h1>¿Conviene <em>comprarlo</em> esta semana?</h1>'
                                '<div class="sub">Lo que más se está buscando, con nuestro veredicto según el historial de precios.</div><div class="desl" style="margin-top:60px">Desliza →</div>'))
-        for i, t in enumerate(terminos):
+        # una sola tienda por carrusel (ver _una_tienda): la que tenga oferta para más términos
+        def _cands(t, grupo):
             ps = [w.lower() for w in t.get("palabras", [t["termino"]])]
-            cand = sorted([o for o in vig if any(w in o.get("nombre", "").lower() for w in ps)], key=lambda o: (o.get("veredicto") != "compra", ahorro(o)))
-            cab = f'<div class="termino">{_h(t["termino"])}</div><div class="det">{_h(t.get("detalle") or "Muy buscado esta semana")}</div>'
+            return sorted([o for o in grupo if any(w in o.get("nombre", "").lower() for w in ps)], key=lambda o: (o.get("veredicto") != "compra", ahorro(o)))
+        v_fal, v_mel = [o for o in vig if _es_fal(o)], [o for o in vig if not _es_fal(o)]
+        n_fal = sum(1 for t in terminos if _cands(t, v_fal))
+        n_mel = sum(1 for t in terminos if _cands(t, v_mel))
+        grupo = v_fal if n_fal >= n_mel else v_mel
+        for i, t in enumerate(terminos):
+            cand = _cands(t, grupo)
+            det = re.sub(r"\s+en Mercado Libre\b", " en Chile", t.get("detalle") or "Muy buscado esta semana")
+            cab = f'<div class="termino">{_h(t["termino"])}</div><div class="det">{_h(det)}</div>'
             if cand:
                 prods.append(cand[0])
                 slides.append(("mint" if i % 2 == 0 else "cream", cab + _c_producto(cand[0], "")))
