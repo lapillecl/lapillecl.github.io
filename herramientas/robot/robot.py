@@ -20,6 +20,8 @@ Qué hace:
 
 Uso:
   py robot.py --configurar pide los tokens (los pegas cuando los pida) y los guarda en robot.env
+  py robot.py --configurar-buffer  guarda la clave de Buffer (publica carruseles y videos solo)
+  py robot.py --carrusel semana --borrador  arma un carrusel y lo deja como borrador en Buffer (prueba)
   py robot.py --prueba     revisa y muestra el resultado, sin subir nada
   py robot.py              revisa, sube y avisa
   py robot.py --sin-buscar solo revisa lo vigente (parte 1), sin buscar nuevas
@@ -30,6 +32,7 @@ Uso:
 Configuración: archivo robot.env en la misma carpeta (nunca se sube a GitHub):
   GITHUB_TOKEN=...          token "fine-grained" con permiso Contents: Read and write SOLO en lapillecl/lapillecl.github.io
   TELEGRAM_BOT_TOKEN=...    token del bot de La Pillé (el mismo del secreto de GitHub)
+  BUFFER_TOKEN=...          opcional: clave de Buffer (publish.buffer.com/settings/api) para publicar en IG, TikTok y YouTube
   TELEGRAM_CHAT_ID=...      opcional: si falta, el robot lo busca solo (escríbele /start al bot antes)
 """
 import base64, json, os, random, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -983,7 +986,181 @@ def tg_archivo(cfg, ruta, caption=""):
     return st == 200
 
 
-def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
+# ---------- Buffer: publica el carrusel en Instagram, TikTok y YouTube sin que Lucas suba nada ----------
+# Lucas crea su clave en publish.buffer.com/settings/api y la guarda con: py robot.py --configurar-buffer
+# Plan gratis: 3 canales, 600 consultas al día; cada carrusel usa ~15.
+BUFFER_API = "https://api.buffer.com"
+BUFFER_SUBIDAS = "https://uploads.buffer.com/uploads"
+BUFFER_HORA = "21:00"         # hora de publicación del carrusel (si el robot termina después, 20 minutos más tarde)
+BUFFER_HORA_REEL = "12:30"    # el Reel de Instagram sale al día siguiente a esta hora (no compite con el carrusel)
+
+
+def _bf_cab(cfg, extra=None):
+    h = {"Authorization": "Bearer " + cfg.get("BUFFER_TOKEN", "")}
+    h.update(extra or {})
+    return h
+
+
+def bf_consulta(cfg, consulta, variables=None):
+    st, _, txt = pedir(BUFFER_API, _bf_cab(cfg, {"Content-Type": "application/json", "Accept": "application/json"}),
+                       json.dumps({"query": consulta, "variables": variables or {}}).encode(), "POST", 60)
+    try:
+        d = json.loads(txt)
+    except Exception:
+        d = {}
+    if st != 200 or d.get("errors") or "data" not in d:
+        msj = (d.get("errors") or [{}])[0].get("message") if d.get("errors") else txt[:200]
+        raise RuntimeError(f"Buffer respondió {st}: {msj}")
+    return d["data"]
+
+
+def bf_canales(cfg):
+    """Devuelve (organizationId, {"instagram": canal, "tiktok": canal, "youtube": canal})."""
+    orgs = bf_consulta(cfg, "query { account { organizations { id name } } }")["account"]["organizations"]
+    if not orgs:
+        raise RuntimeError("la cuenta de Buffer no tiene organización")
+    org = orgs[0]["id"]
+    canales = bf_consulta(cfg, "query { channels(input: {organizationId: %s}) { id service name } }" % json.dumps(org))["channels"]
+    red = {}
+    for c in canales:
+        s = str(c.get("service", "")).lower()
+        for k in ("instagram", "tiktok", "youtube"):
+            if k in s and k not in red:
+                red[k] = c
+    return org, red
+
+
+def bf_subir(cfg, org, ruta):
+    """Sube un archivo local a Buffer (sin hostearlo en ningún lado) y devuelve el id del archivo."""
+    datos = open(ruta, "rb").read()
+    b = lambda s: base64.b64encode(s.encode()).decode()
+    meta = f"filename {b(os.path.basename(ruta))},organizationId {b(org)}"
+    st, _, txt = pedir(BUFFER_SUBIDAS, _bf_cab(cfg, {"Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream",
+                                                     "Upload-Length": str(len(datos)), "Upload-Metadata": meta}),
+                       datos, "POST", 300)
+    try:
+        a = json.loads(txt)
+    except Exception:
+        a = {}
+    a = a.get("asset") or a.get("data") or a
+    if st not in (200, 201) or not a.get("id"):
+        raise RuntimeError(f"no pude subir {os.path.basename(ruta)} ({st}: {txt[:150]})")
+    return a["id"]
+
+
+BF_CREAR = ("mutation($input: CreatePostInput!) { createPost(input: $input) { __typename "
+            "... on PostActionSuccess { post { id } } ... on MutationError { message } } }")
+
+
+def bf_publicar(cfg, entrada):
+    """createPost con reintentos mientras Buffer procesa el video. Devuelve el id del post."""
+    for intento in range(12):
+        r = bf_consulta(cfg, BF_CREAR, {"input": entrada})["createPost"]
+        if r.get("post"):
+            return r["post"]["id"]
+        msj = r.get("message") or r.get("__typename") or "error desconocido"
+        if re.search(r"process|not ready|pending|upload", msj, re.I) and intento < 11:
+            time.sleep(15)
+            continue
+        raise RuntimeError(msj)
+
+
+def _hora(base, hhmm):
+    h, m = map(int, hhmm.split(":"))
+    return base.replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=False):
+    """Programa en Buffer: carrusel de Instagram + video en TikTok y YouTube Shorts (hoy a las 21:00)
+    y el Reel de Instagram mañana a las 12:30. Devuelve {red: "ok"/"error ..."} y la hora."""
+    ahora = datetime.now()
+    hoy = _hora(ahora, BUFFER_HORA)
+    if hoy < ahora + timedelta(minutes=20):
+        hoy = ahora + timedelta(minutes=20)
+    manana = _hora(ahora + timedelta(days=1), BUFFER_HORA_REEL)
+    iso = lambda d: d.astimezone().isoformat(timespec="seconds")
+    org, red = bf_canales(cfg)
+    res = {}
+    base = lambda canal, cuando, txt, assets, meta: dict(
+        {"channelId": canal["id"], "text": txt, "assets": assets, "schedulingType": "automatic",
+         "mode": "customScheduled", "dueAt": iso(cuando), "metadata": meta, "source": "robot-lapille"},
+        **({"saveToDraft": True} if borrador else {}))
+    id_video = None
+    if video and ("tiktok" in red or "youtube" in red or "instagram" in red):
+        try:
+            id_video = bf_subir(cfg, org, video)
+        except Exception as e:
+            for k in ("tiktok", "youtube", "reel"):
+                res[k] = f"error: {e}"
+    # Instagram: carrusel 4:5 (máximo 10 láminas)
+    if "instagram" in red and imagenes_ig:
+        try:
+            ids = [bf_subir(cfg, org, r) for r in imagenes_ig[:10]]
+            assets = [{"image": {"id": i}} for i in ids]
+            ultimo = None
+            for tipo_ig in (("carousel", "post") if len(ids) > 1 else ("post",)):
+                try:
+                    bf_publicar(cfg, base(red["instagram"], hoy, texto[:2150], assets,
+                                          {"instagram": {"type": tipo_ig, "shouldShareToFeed": True}}))
+                    ultimo = None
+                    break
+                except Exception as e:
+                    ultimo = e
+            if ultimo:
+                raise ultimo
+            res["instagram"] = "ok"
+        except Exception as e:
+            res["instagram"] = f"error: {e}"
+    if id_video:
+        for k, cuando, txt, meta in (
+                ("tiktok", hoy, texto[:2150], None),
+                ("youtube", hoy, texto_yt[:4900], {"youtube": {"title": (titulo + " · La Pillé")[:100], "categoryId": "26",
+                                                               "privacy": "public", "madeForKids": False,
+                                                               "notifySubscribers": True, "type": "short"}}),
+                ("reel", manana, texto[:2150], {"instagram": {"type": "reel", "shouldShareToFeed": True}})):
+            canal = red.get("instagram" if k == "reel" else k)
+            if not canal:
+                continue
+            try:
+                bf_publicar(cfg, base(canal, cuando, txt, [{"video": {"id": id_video}}], meta))
+                res[k] = "ok"
+            except Exception as e:
+                res[k] = f"error: {e}"
+    for k in ("instagram", "tiktok", "youtube"):
+        if k not in red:
+            res.setdefault(k, "no está conectado en Buffer")
+    return res, hoy, manana
+
+
+def configurar_buffer():
+    import getpass
+    ruta = os.path.join(CARPETA, "robot.env")
+    actual = leer_env()
+    print("Conectar el robot con Buffer.")
+    print("1) Entra a https://publish.buffer.com/settings/api y crea una clave (API key).")
+    print("2) Cópiala y pégala aquí. No se ve lo que pegas: es normal. Enter vacío = dejar la que ya está.\n")
+    v = getpass.getpass("Clave de Buffer: ").strip()
+    if v and (len(v) < 20 or " " in v):
+        print("  ⚠ Eso no parece una clave de Buffer: no la guardo.")
+        v = ""
+    actual["BUFFER_TOKEN"] = v or actual.get("BUFFER_TOKEN", "")
+    with open(ruta, "w", encoding="utf-8") as f:
+        for k, val in actual.items():
+            if val:
+                f.write(f"{k}={val}\n")
+    if not actual.get("BUFFER_TOKEN"):
+        print("No hay clave de Buffer guardada.")
+        return
+    print("\nGuardada en robot.env. Probando...")
+    try:
+        _, red = bf_canales(leer_env())
+        for k in ("instagram", "tiktok", "youtube"):
+            print(f"  {k:9}:", ("OK -> " + red[k].get("name", "")) if k in red else "NO está conectado en Buffer")
+    except Exception as e:
+        print("  Buffer: FALLA ->", e)
+
+
+def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
     """Arma el carrusel del día (o el tipo pedido) en formato TikTok e Instagram y se lo manda a Lucas por Telegram."""
     if not NAV or not NAV.ctx:
         return
@@ -1021,13 +1198,35 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True):
     texto_yt = texto_youtube(titulo, texto, prods)
     with open(os.path.join(carpeta, "TEXTO-YOUTUBE.txt"), "w", encoding="utf-8") as f:
         f.write(texto_yt)
-    if enviar:
-        if video:
+    redes_ok = set()
+    if enviar and cfg.get("BUFFER_TOKEN"):
+        try:
+            res, hoy, manana = bf_programar(cfg, titulo, texto, texto_yt, hechas["instagram"], video, borrador)
+        except Exception as e:
+            res, hoy, manana = {"buffer": f"error: {e}"}, None, None
+        nombres = {"instagram": "Instagram (carrusel)", "tiktok": "TikTok (video)", "youtube": "YouTube Shorts",
+                   "reel": "Instagram Reel", "buffer": "Buffer"}
+        lineas = [f"📅 «{titulo}» {'guardado como BORRADOR' if borrador else 'programado'} en Buffer:"]
+        for k, v in res.items():
+            cuando = ""
+            if v == "ok" and hoy:
+                cuando = f" · {(manana if k == 'reel' else hoy).strftime('%d-%m %H:%M')}"
+            lineas.append(f"{'✅' if v == 'ok' else '⚠'} {nombres.get(k, k)}{cuando}" + ("" if v == "ok" else f" — {v[:160]}"))
+            if v == "ok":
+                redes_ok.add(k)
+        if redes_ok:
+            lineas.append("Puedes revisarlo o cambiarlo en buffer.com antes de que salga.")
+        print("\n".join(lineas))
+        tg_avisar(cfg, "\n".join(lineas))
+    if enviar and not {"instagram", "tiktok", "youtube"} <= redes_ok:
+        # lo que Buffer no pudo publicar, se lo mando a Lucas para que lo suba a mano
+        if video and not {"tiktok", "youtube"} <= redes_ok:
             tg_archivo(cfg, video, f"🎬 «{titulo}»: video para TikTok, Reels y YouTube Shorts (agrégale música en la app).\n\nTexto:\n" + texto[:800])
-        else:
+        elif not video:
             tg_grupo(cfg, hechas["tiktok"], f"🎞️ «{titulo}» para TikTok (9:16). Texto:\n\n" + texto)
-        tg_grupo(cfg, hechas["instagram"], "🖼️ Carrusel para el feed de Instagram (4:5), mismo texto")
-        if video:
+        if "instagram" not in redes_ok:
+            tg_grupo(cfg, hechas["instagram"], "🖼️ Carrusel para el feed de Instagram (4:5), mismo texto")
+        if video and "youtube" not in redes_ok:
             tg_avisar(cfg, "▶ Texto para YouTube Shorts (con links):\n\n" + texto_yt[:3500])
 
 
@@ -1850,6 +2049,9 @@ def fecha(s):
 
 def main():
     global NAV
+    if "--configurar-buffer" in sys.argv:
+        configurar_buffer()
+        return
     if "--configurar" in sys.argv:
         configurar()
         return
@@ -1875,7 +2077,7 @@ def main():
         NAV = Navegador()
         try:
             ofertas, _ = gh_bajar(cfg.get("GITHUB_TOKEN"))
-            generar_carrusel(ofertas, cfg, tipo, enviar="--no-enviar" not in sys.argv)
+            generar_carrusel(ofertas, cfg, tipo, enviar="--no-enviar" not in sys.argv, borrador="--borrador" in sys.argv)
         finally:
             NAV.cerrar()
         return
