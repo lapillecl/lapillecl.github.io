@@ -1220,6 +1220,11 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
     with open(os.path.join(carpeta, "TEXTO-YOUTUBE.txt"), "w", encoding="utf-8") as f:
         f.write(texto_yt)
     redes_ok = set()
+    marca = os.path.join(carpeta, "programado-en-buffer.txt")
+    if enviar and not borrador and os.path.exists(marca):
+        # ya se programó hoy (por ejemplo, la corrida de las 20:00 y después el bat 3 o 9): no duplicar publicaciones
+        print(f"Carrusel «{titulo}»: ya estaba programado hoy en Buffer; no lo programo de nuevo.")
+        return
     if enviar and cfg.get("BUFFER_TOKEN"):
         try:
             res, hoy, manana = bf_programar(cfg, titulo, texto, texto_yt, hechas["instagram"], video, borrador)
@@ -1237,6 +1242,9 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
                 redes_ok.add(k)
         if redes_ok:
             lineas.append("Puedes revisarlo o cambiarlo en buffer.com antes de que salga.")
+            if not borrador:
+                with open(marca, "w", encoding="utf-8") as f:
+                    f.write(", ".join(sorted(redes_ok)) + "\n")
         print("\n".join(lineas))
         tg_avisar(cfg, "\n".join(lineas))
     if enviar and not {"instagram", "tiktok", "youtube"} <= redes_ok:
