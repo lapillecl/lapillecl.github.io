@@ -677,6 +677,8 @@ def resumen_corto(resumen, quedan, nuevas, salen, reparados):
     if alertas:
         l += ["", "👉 Necesito que hagas algo:"] + alertas
     top = sorted(ofs, key=lambda o: (o["veredicto"] != "compra", o["precio"] / max(o.get("habitual") or o["precio"], 1)))[:5]
+    if DIAG.get("fotos_rotas"):
+        l.append(f"🖼 {DIAG['fotos_rotas']} ofertas con la foto rota en la web (según la revisión de la mañana). Cuéntale a Claude.")
     if top:
         l += ["", "Lo mejor de hoy:"] + [f"{'🔥' if o['veredicto'] == 'compra' else '👍'} {o['nombre'][:42]}: {pesos(o['precio'])} "
                                          f"(−{round((1 - o['precio'] / max(o.get('habitual') or o['precio'], 1)) * 100)}%)" for o in top]
@@ -838,12 +840,26 @@ def _variadas(xs, n, por_cat=2):
     return out
 
 
-def _una_tienda(xs, n, minimo=3):
+def tienda_del_dia(tipo):
+    """Tienda de cada carrusel (Lucas, 15 dic: Meli mayoría sin perder a Falabella donde paga 15%):
+    lunes tendencias y domingo lista de espera = Meli; miércoles bajo $20 mil = Falabella (juguetes y regalos al 15%);
+    viernes 5 Pillé = alterna cada semana."""
+    if tipo == "bajo20":
+        return "falabella"
+    if tipo == "semana":
+        return "falabella" if datetime.now().isocalendar()[1] % 2 else "mercadolibre"
+    return "mercadolibre"
+
+
+def _una_tienda(xs, n, minimo=3, tienda=None):
     """Creators F pide que las publicaciones con Falabella no nombren ni mezclen otras tiendas: cada carrusel
-    lleva productos de UNA sola tienda. Elige la tienda del mejor producto si alcanza el mínimo; si no, la otra."""
+    lleva productos de UNA sola tienda: la del día si alcanza el mínimo; si no, la otra."""
     fal = [o for o in xs if _es_fal(o)]
     mel = [o for o in xs if not _es_fal(o)]
-    orden = (fal, mel) if xs and _es_fal(xs[0]) else (mel, fal)
+    if tienda:
+        orden = (fal, mel) if tienda == "falabella" else (mel, fal)
+    else:
+        orden = (fal, mel) if xs and _es_fal(xs[0]) else (mel, fal)
     for grupo in orden:
         sel = _variadas(grupo, n)
         if len(sel) >= minimo:
@@ -857,7 +873,7 @@ def armar_carrusel(tipo, ofertas):
     ahorro = lambda o: o["precio"] / max(o.get("habitual") or o["precio"], 1)
     slides, prods = [], []
     if tipo == "semana":
-        prods = _una_tienda(sorted([o for o in vig if o.get("veredicto") == "compra"], key=ahorro), 5)
+        prods = _una_tienda(sorted([o for o in vig if o.get("veredicto") == "compra"], key=ahorro), 5, tienda=tienda_del_dia(tipo))
         if len(prods) < 3:
             return None
         titulo = f"Las {len(prods)} Pillé de la semana"
@@ -867,7 +883,8 @@ def armar_carrusel(tipo, ofertas):
         texto = (f"🔥 Las {len(prods)} Pillé de la semana en Chile: descuentos reales, revisados con su historial de precios de 90 días.\n"
                  "¿Cuál te llevarías? 👇\nTodas las ofertas: link en el perfil (lapille.cl)")
     elif tipo == "bajo20":
-        prods = _una_tienda(sorted([o for o in vig if o["precio"] < 20000], key=lambda o: (o.get("veredicto") != "compra", ahorro(o))), 5)
+        prods = _una_tienda(sorted([o for o in vig if o["precio"] < 20000], key=lambda o: (o.get("veredicto") != "compra", ahorro(o))), 5,
+                            tienda=tienda_del_dia(tipo))
         if len(prods) < 3:
             return None
         titulo = "Regalos bajo $20.000"
@@ -908,7 +925,7 @@ def armar_carrusel(tipo, ofertas):
         v_fal, v_mel = [o for o in vig if _es_fal(o)], [o for o in vig if not _es_fal(o)]
         n_fal = sum(1 for t in terminos if _cands(t, v_fal))
         n_mel = sum(1 for t in terminos if _cands(t, v_mel))
-        grupo = v_fal if n_fal >= n_mel else v_mel
+        grupo = v_mel if (n_mel >= 3 or n_mel >= n_fal) else v_fal  # Meli primero (las tendencias son de Meli)
         for i, t in enumerate(terminos):
             cand = _cands(t, grupo)
             det = re.sub(r"\s+en Mercado Libre\b", " en Chile", t.get("detalle") or "Muy buscado esta semana")
@@ -1273,7 +1290,12 @@ COMISION = {
     "mercadolibre": {"Moda y accesorios": 16, "Calzado": 16, "Deporte y aire libre": 11, "Niños y juguetes": 11,
                      "Belleza y perfumes": 11, "Hogar y cocina": 11, "Tecnología y gamer": 7},
 }
-TOPE_TIENDA = 0.65   # ninguna tienda se lleva más del 65% de las nuevas de una corrida (si hay de ambas)
+# Mezcla de tiendas (Lucas, 15 dic): Mercado Libre mayoría (~60% de lo vigente), sin perder el margen de Falabella.
+# Falabella se queda donde paga 15% (moda, calzado, niños, deporte); en hogar, belleza y tecnología Meli paga más y va primero.
+FAL_15 = {"Moda y accesorios", "Calzado", "Niños y juguetes", "Deporte y aire libre"}
+MAX_FAL_VIGENTES = 0.40     # sobre el piso, Falabella no suma más en hogar/belleza/tecnología si ya es >40% de lo vigente
+TOPE_FAL_CORRIDA = 0.60     # sobre el piso, Falabella se lleva como máximo el 60% de las nuevas de una corrida
+PREFERENCIA_MELI = 3        # puntos extra a Meli al ordenar, fuera de las categorías donde Falabella paga 15%
 # Meta 250 con 7 categorías (Lucas, 13 dic): ~60% en categorías de 15-16%, Tecnología y gamer ~11% (comisión baja)
 # y Hogar con espacio para muebles. La categoría final la pone scripts/categorias.py en la Mantención del sitio.
 OBJETIVO_CAT = {"Moda y accesorios": 45, "Calzado": 45, "Niños y juguetes": 48, "Belleza y perfumes": 38,
@@ -1418,10 +1440,33 @@ def palabras_clave(nombre):
     return frozenset(ws)
 
 
-def es_duplicado(nombre, vistos):
-    """Mismo producto con otro color: mismas palabras sin colores ni relleno (3+ palabras)."""
+UNIDAD = re.compile(r"^\d+(ml|cc|cm|mm|m|gb|tb|mb|w|v|mah|hz|kg|g|gr|l|lt|lts|oz|pcs|pzs|mp|p|k|x\d+)$")
+NO_MODELO = {"ps3", "ps4", "ps5", "en1", "2en1", "3en1", "4en1", "usb2", "usb3", "wifi6", "bt5", "tws", "nfc"}  # plataformas y genéricos
+
+
+def clave_modelo(nombre):
+    """(tipo de producto, modelo) para reconocer el mismo producto publicado por distintos vendedores:
+    primera palabra útil + códigos de modelo con letras y números (go5, wh1000xm5), sin medidas como 500ml o 5v."""
+    t = nombre.lower()
+    for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), ("ñ", "n")):
+        t = t.replace(a, b)
+    t = re.sub(r"\b([a-z]{1,4})\s+(\d{1,4})\b", r"\1\2", t)  # "go 5" -> "go5", "pro 3" -> "pro3"
+    ws = [w for w in re.findall(r"[a-z0-9]+", t) if len(w) > 1 and w not in COLORES and w not in RELLENO]
+    tipo = ws[0] if ws else ""
+    modelos = frozenset(w for w in ws if re.search(r"[a-z]", w) and re.search(r"\d", w) and len(w) >= 3
+                        and not UNIDAD.match(w) and w not in NO_MODELO and w != tipo)
+    return (tipo, modelos)
+
+
+def es_duplicado(nombre, vistos, modelos=None):
+    """Mismo producto: mismas palabras sin colores ni relleno (3+ palabras), o mismo tipo y mismo código de modelo."""
     k = palabras_clave(nombre)
-    return len(k) >= 3 and k in vistos
+    if len(k) >= 3 and k in vistos:
+        return True
+    if modelos is not None:
+        tipo, mods = clave_modelo(nombre)
+        return bool(mods) and any(t == tipo and (mods & m) for t, m in modelos)
+    return False
 
 
 def slug(t):
@@ -1481,7 +1526,7 @@ def ofertas_meli(falta, paginas=2):
         if falta.get(cat, 0) <= 0 or (codigo, cat) in hechas:
             continue
         hechas.add((codigo, cat))
-        for n in range(1, paginas + 1):
+        for n in range(1, (paginas + 2 if cat in ("Moda y accesorios", "Calzado") else paginas) + 1):
             try:
                 pg.goto(f"https://www.mercadolibre.cl/ofertas?category={codigo}" + (f"&page={n}" if n > 1 else ""),
                         wait_until="domcontentloaded", timeout=60000)
@@ -1562,7 +1607,7 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     if sin_falabella:  # sesión de Creators F cerrada: todo el análisis para Mercado Libre
         cand = [c for c in cand if c.get("retail") == "mercadolibre"][:tope]
     else:
-        meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.6)]  # Meli se lleva hasta el 60% del análisis
+        meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.7)]  # Meli se lleva hasta el 70% del análisis
         cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
     print(f"{len(cand)} candidatas a analizar ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre)"
           + (" · solo Mercado Libre porque la sesión de Creators F está cerrada" if sin_falabella else "") + "...")
@@ -1608,13 +1653,20 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
             return 11 if x[1].get("tienda") == "mercadolibre" else 10
         return COMISION.get(x[1].get("tienda"), {}).get(x[0]["_cat"] or "Hogar y cocina", 8)
     muebles = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA and MUEBLE.search(o.get("nombre", "")))
-    finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -(x[1]["ahorroPct"] + comision(x))))
+    def preferencia(x):
+        cat_x = x[0]["_cat"] or "Hogar y cocina"
+        return PREFERENCIA_MELI if x[1].get("tienda") == "mercadolibre" and cat_x not in FAL_15 else 0
+    finalistas.sort(key=lambda x: (x[1]["veredicto"] != "compra", -(x[1]["ahorroPct"] + comision(x) + preferencia(x))))
     tiendas = {x[1].get("tienda") for x in finalistas}
-    tope = max(1, round(cupo * TOPE_TIENDA)) if len(tiendas) > 1 and not sin_falabella else cupo
+    bajo_piso = vig < PISO_VIGENTES
+    tope_fal = cupo if (bajo_piso or sin_falabella or len(tiendas) < 2) else max(1, round(cupo * TOPE_FAL_CORRIDA))
+    vig_of = [o for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") != "espera"]
+    fal_vig = sum(1 for o in vig_of if _es_fal(o))
     por_tienda = {}
     print(f"{len(finalistas)} pasan el historial; reviso stock en la tienda...")
     elegidas, para_revisar, por_cat = [], [], {}
     nombres = [palabras_clave(o.get("nombre", "")) for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA]
+    modelos = [clave_modelo(o.get("nombre", "")) for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA]
     motivos = {}
 
     def descarte(tienda, motivo):
@@ -1635,11 +1687,17 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
         if it["_cat"] and por_cat.get(cat, 0) >= max(falta.get(cat, 0), 0) + (12 if vig < PISO_VIGENTES else 4):
             descarte(tienda, f"categoría llena ({cat})")
             continue
-        if por_tienda.get(tienda, 0) >= tope:
-            descarte(tienda, "tope por tienda")
-            continue
+        if tienda != "mercadolibre":
+            if por_tienda.get(tienda, 0) >= tope_fal:
+                descarte(tienda, "tope por tienda (Meli va primero)")
+                continue
+            total = len(vig_of) + len(elegidas)
+            if (not bajo_piso and cat not in FAL_15 and total
+                    and (fal_vig + por_tienda.get(tienda, 0)) / total > MAX_FAL_VIGENTES):
+                descarte(tienda, "Meli paga más en esta categoría")
+                continue
         nombre = limpiar_nombre(r["nombre"], r["marca"])
-        if es_duplicado(nombre, nombres):
+        if es_duplicado(nombre, nombres, modelos):
             descarte(tienda, "repetido")
             continue
         sku = str(it["product_id"])
@@ -1670,6 +1728,7 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
         if st.get("url") and r.get("tienda") != "mercadolibre":
             r["url"] = st["url"]
         nombres.append(palabras_clave(nombre))
+        modelos.append(clave_modelo(nombre))
         muebles += es_mueble
         por_cat[cat] = por_cat.get(cat, 0) + 1
         por_tienda[r.get("tienda")] = por_tienda.get(r.get("tienda"), 0) + 1
@@ -2124,22 +2183,27 @@ def main():
 def revisar_todo(ofertas, sha, cfg, prueba):
     global CREATORS_OK
     CREATORS_OK = prueba or asegurar_creators(cfg)
+    # avisos del vigilante de la mañana (GitHub) que antes solo quedaban en un issue que nadie veía
+    vg = gh_json("herramientas/vigilante.json")
+    DIAG["fotos_rotas"] = sum(1 for p in vg.get("problemas", []) if str(p.get("foto", "ok")).startswith("rota"))
 
     quedan, salen, bajaron, extendidas, errores = [], [], [], [], []
     reparar = []
     # Repetidos: mismo producto publicado dos veces (mismo código de Knasta, mismo id o mismo nombre sin colores) -> sale el más antiguo
-    vistos_k, vistos_n, unicas = set(), set(), []
-    for o in ofertas:
+    # se queda la publicación más barata de cada producto (en el orden original de la lista)
+    vistos_k, vistos_n, vistos_m, repetidas = set(), set(), [], set()
+    for o in sorted(ofertas, key=lambda x: x.get("precio") or 0):
         m = re.search(r"/detail/[a-z]+/([^/]+)", o.get("knasta", ""))
         k = m.group(1) if m else o["id"]
         n = palabras_clave(o.get("nombre", ""))
-        if k in vistos_k or o["id"] in vistos_k or (len(n) >= 3 and n in vistos_n):
-            salen.append((o, "repetida (ya estaba publicada)"))
+        if k in vistos_k or o["id"] in vistos_k or es_duplicado(o.get("nombre", ""), vistos_n, vistos_m):
+            repetidas.add(id(o))
+            salen.append((o, "repetida (mismo producto ya publicado más barato)"))
             continue
         vistos_k.update({k, o["id"]})
         vistos_n.add(n)
-        unicas.append(o)
-    ofertas = unicas
+        vistos_m.append(clave_modelo(o.get("nombre", "")))
+    ofertas = [o for o in ofertas if id(o) not in repetidas]
     muestra = None
     if "--muestra" in sys.argv:
         try:
