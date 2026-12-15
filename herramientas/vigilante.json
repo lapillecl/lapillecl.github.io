@@ -1,121 +1,57 @@
 {
- "revisado": "2026-12-14T13:04:48Z",
- "vigentes": 131,
- "linksOk": 0,
- "noVerificablesDesdeGitHub": 131,
+ "revisado": "2026-12-15T12:53:41Z",
+ "vigentes": 180,
+ "linksOk": 1,
+ "noVerificablesDesdeGitHub": 179,
  "retiradasPorLinkCaido": [
-  "freidora-de-aire-digital-oster-diamondfo-56990",
-  "cafetera-automatica-espresso-oster-prima-99990",
-  "french-avenue-vulcan-feu-extrait-eau-de--28090",
-  "patinete-para-ninos-scooter-de-3-ruedas--19890",
-  "smartwatch-reloj-inteligente-hombre-para-39600",
-  "reloj-k8500-8-calypso-hombre-smartwatch-48900",
-  "star-fox-nintendo-switch-50990",
-  "ventilador-sobremesa-mademsa-40w-3-veloc-30990",
-  "mesa-escritorio-portatil-trabajo-noteboo-21990",
-  "silla-gamer-playseat-challenge-negro-224990",
-  "nba-2k26-formato-fisico-nintendo-switch--19990",
-  "reloj-smartwatch-hoco-y39-llamadas-bluet-31990",
-  "parlante-bluetooth-ezra-nl107-80w-portat-53593",
-  "astro-bot-juego-nacional-fisico-ps5-37040",
-  "nba-2k25-nintendo-switch-latam-29990",
+  "audifonos-inalambricos-ewtto-bluetooth-5-15594",
+  "audifonos-inalambricos-con-noise-cancell-49990",
+  "monitor-lg-ultragear-con-pantalla-de-27--104990",
   "edifier-x1-lite-white-audifonos-bluetoot-16650",
-  "parlante-bluetooth-soul-no-box-19992",
-  "reloj-smartwatch-deportivo-redondo-ritmo-23992",
+  "parlante-portable-inalambrico-go5-jbl-5v-36990",
+  "audifonos-bluetooth-jbl-endurance-pace-v-53090",
+  "apple-airpods-pro-3-color-blanco-con-can-229990",
+  "maquina-chispa-fria-800w-profesional-alu-192040",
   "audifonos-bluetooth-shokz-opendots-one-c-149990",
-  "smartwatch-lenovo-s2-1-4-34990",
-  "juego-ps5-the-blood-of-dawnwalker-84999",
-  "parlante-edifier-cx7-con-bluetooth-negra-244900",
-  "reloj-digital-harry-potter-para-ninos-co-41990"
+  "parlante-bluetooth-jbl-go-5-negro-36990",
+  "audifonos-jbl-tune-530-bt-azul-30990",
+  "parlante-bluetooth-portatil-santana-samb-40299",
+  "perfume-hombre-liquid-brun-french-avenue-29540",
+  "juego-de-mesa-monopoly-super-banco-elect-21693",
+  "audifonos-gamer-quantum-350-over-ear-wir-79990",
+  "juego-de-mesa-monopoly-edicion-pokemon-24822",
+  "audifonos-jbl-wave-buds-2-earbuds-tws-bl-29990",
+  "audifonos-jbl-wave-beam-2-tws-bluetooth--38590",
+  "audifonos-motorola-motobuds-250-in-ear-b-19990",
+  "french-avenue-vulcan-feu-extrait-eau-de--28090",
+  "reloj-digital-harry-potter-para-ninos-co-41990",
+  "jbl-jbl-tune-780-nc-black-negro-76848",
+  "odyssey-homme-white-edition-edp-100-ml-a-22909",
+  "parlante-portatil-bluetooth-aiwa-50w-fun-32990",
+  "eucerin-refill-hyaluronfiller-elasticity-19190",
+  "samsung-da-audio-type-c-10990",
+  "maquina-de-burbujas-recargable-portatil--14530",
+  "anker-soundcore-p30i-audifonos-inalambri-26990",
+  "2nlf-10mp-solar-camara-de-seguridad-wifi-59375",
+  "anran-n30w1548-camara-de-seguridad-wifi--30625",
+  "2nlf-solar-camara-de-seguridad-wifi-5g-2-68750"
  ],
  "problemas": [
   {
-   "id": "freidora-de-aire-digital-oster-diamondfo-56990",
-   "nombre": "Freidora De Aire Digital Oster, Diamondforce, 6l Ckstaf60wdd",
+   "id": "audifonos-inalambricos-ewtto-bluetooth-5-15594",
+   "nombre": "Audífonos Inalámbricos Ewtto Bluetooth 5.3 Subwoofer",
    "link": "caida",
    "foto": "ok"
   },
   {
-   "id": "cafetera-automatica-espresso-oster-prima-99990",
-   "nombre": "Cafetera Automática Espresso Oster, Primalatte, Bvstem6604bk",
+   "id": "audifonos-inalambricos-con-noise-cancell-49990",
+   "nombre": "Audífonos Inalámbricos Con Noise Cancelling Wh-ch720n Sony",
    "link": "caida",
    "foto": "ok"
   },
   {
-   "id": "french-avenue-vulcan-feu-extrait-eau-de--28090",
-   "nombre": "French Avenue Vulcan Feu Extrait Eau de Parfum 100ml",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "patinete-para-ninos-scooter-de-3-ruedas--19890",
-   "nombre": "Patinete Para Niños, Scooter De 3 Ruedas, 4 Altura Ajustable, Inclinado Para Dirigir, Cubi",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "smartwatch-reloj-inteligente-hombre-para-39600",
-   "nombre": "Smartwatch Reloj Inteligente Hombre Para iPhone Y Android",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "reloj-k8500-8-calypso-hombre-smartwatch-48900",
-   "nombre": "Reloj K8500/8 Calypso Hombre Smartwatch",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "star-fox-nintendo-switch-50990",
-   "nombre": "Star Fox Nintendo Switch",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "ventilador-sobremesa-mademsa-40w-3-veloc-30990",
-   "nombre": "Ventilador Sobremesa Mademsa 40w 3 Velocidades 40,6 Cm Dfm16",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "mesa-escritorio-portatil-trabajo-noteboo-21990",
-   "nombre": "Mesa Escritorio Portátil Trabajo Notebook Altura Ajustable Color Marrón Claro",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "silla-gamer-playseat-challenge-negro-224990",
-   "nombre": "Silla Gamer Playseat Challenge Negro",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "nba-2k26-formato-fisico-nintendo-switch--19990",
-   "nombre": "Nba 2k26 Formato Físico Nintendo Switch Nsw",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "reloj-smartwatch-hoco-y39-llamadas-bluet-31990",
-   "nombre": "Reloj Smartwatch Hoco Y39 Llamadas Bluetooth Ip67",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "parlante-bluetooth-ezra-nl107-80w-portat-53593",
-   "nombre": "Parlante Bluetooth Ezra Nl107 80w Portátil Bluetooth 5.3",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "astro-bot-juego-nacional-fisico-ps5-37040",
-   "nombre": "Astro Bot (juego Nacional, Físico) - Ps5",
-   "link": "caida",
-   "foto": "ok"
-  },
-  {
-   "id": "nba-2k25-nintendo-switch-latam-29990",
-   "nombre": "Nba 2k25 Nintendo Switch Latam",
+   "id": "monitor-lg-ultragear-con-pantalla-de-27--104990",
+   "nombre": "Monitor LG UltraGear Con Pantalla De 27 Y Resolución Full Hd Negro",
    "link": "caida",
    "foto": "ok"
   },
@@ -126,14 +62,26 @@
    "foto": "ok"
   },
   {
-   "id": "parlante-bluetooth-soul-no-box-19992",
-   "nombre": "Parlante Bluetooth Soul - No Box",
+   "id": "parlante-portable-inalambrico-go5-jbl-5v-36990",
+   "nombre": "Parlante Portable Inalámbrico Go5 Jbl 5V",
    "link": "caida",
    "foto": "ok"
   },
   {
-   "id": "reloj-smartwatch-deportivo-redondo-ritmo-23992",
-   "nombre": "Reloj Smartwatch Deportivo Redondo Ritmo Cardiaco",
+   "id": "audifonos-bluetooth-jbl-endurance-pace-v-53090",
+   "nombre": "Audifonos Bluetooth JBL Endurance Pace Violeta",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "apple-airpods-pro-3-color-blanco-con-can-229990",
+   "nombre": "Apple AirPods Pro 3 Color Blanco Con Cancelación De Ruido - Distribuidor Autorizado",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "maquina-chispa-fria-800w-profesional-alu-192040",
+   "nombre": "Máquina Chispa Fría 800w Profesional Aluminio Efecto Wow",
    "link": "caida",
    "foto": "ok"
   },
@@ -144,20 +92,68 @@
    "foto": "ok"
   },
   {
-   "id": "smartwatch-lenovo-s2-1-4-34990",
-   "nombre": "Smartwatch Lenovo S2 1.4\"\"",
+   "id": "parlante-bluetooth-jbl-go-5-negro-36990",
+   "nombre": "Parlante bluetooth JBL GO 5 negro",
    "link": "caida",
    "foto": "ok"
   },
   {
-   "id": "juego-ps5-the-blood-of-dawnwalker-84999",
-   "nombre": "Juego Ps5 The Blood Of Dawnwalker",
+   "id": "audifonos-jbl-tune-530-bt-azul-30990",
+   "nombre": "Audífonos Jbl Tune 530 Bt Azul",
    "link": "caida",
    "foto": "ok"
   },
   {
-   "id": "parlante-edifier-cx7-con-bluetooth-negra-244900",
-   "nombre": "Parlante Edifier Cx7 con bluetooth negra",
+   "id": "parlante-bluetooth-portatil-santana-samb-40299",
+   "nombre": "Parlante Bluetooth Portátil Santana Samba Negro 5.1 Dos Unidades 20h Batería",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "perfume-hombre-liquid-brun-french-avenue-29540",
+   "nombre": "Perfume Hombre Liquid Brun French Avenue EDP 100ml",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "juego-de-mesa-monopoly-super-banco-elect-21693",
+   "nombre": "Juego De Mesa Monopoly Super Banco Electrónico",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "audifonos-gamer-quantum-350-over-ear-wir-79990",
+   "nombre": "Audifonos Gamer Quantum 350 Over Ear Wireless Negro JBL",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "juego-de-mesa-monopoly-edicion-pokemon-24822",
+   "nombre": "Juego De Mesa Monopoly Edición Pokémon",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "audifonos-jbl-wave-buds-2-earbuds-tws-bl-29990",
+   "nombre": "Audífonos Jbl Wave Buds 2 Earbuds Tws Bluetooth White",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "audifonos-jbl-wave-beam-2-tws-bluetooth--38590",
+   "nombre": "Audífonos JBL Wave Beam 2 TWS Bluetooth Rosa",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "audifonos-motorola-motobuds-250-in-ear-b-19990",
+   "nombre": "Audifonos Motorola Motobuds 250 In Ear Bluetooth Tws Negro",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "french-avenue-vulcan-feu-extrait-eau-de--28090",
+   "nombre": "French Avenue Vulcan Feu Extrait Eau de Parfum 100ml",
    "link": "caida",
    "foto": "ok"
   },
@@ -166,8 +162,68 @@
    "nombre": "Reloj Digital Harry Potter para Niños con Pantalla Táctil",
    "link": "caida",
    "foto": "ok"
+  },
+  {
+   "id": "jbl-jbl-tune-780-nc-black-negro-76848",
+   "nombre": "Jbl Jbl Tune 780 Nc - Black Negro",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "odyssey-homme-white-edition-edp-100-ml-a-22909",
+   "nombre": "Odyssey Homme White Edition Edp 100 Ml Armaf",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "parlante-portatil-bluetooth-aiwa-50w-fun-32990",
+   "nombre": "Parlante Portatil Bluetooth Aiwa 50w Funcion Tws Aw-s144bt",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "eucerin-refill-hyaluronfiller-elasticity-19190",
+   "nombre": "Eucerin Refill Hyaluronfiller Elasticity Noche 50ml Todo Tipo De Piel",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "samsung-da-audio-type-c-10990",
+   "nombre": "Samsung DA Audio_Type-C",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "maquina-de-burbujas-recargable-portatil--14530",
+   "nombre": "Máquina De Burbujas Recargable Portátil 20 Cm Con Usb",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "anker-soundcore-p30i-audifonos-inalambri-26990",
+   "nombre": "Anker Soundcore P30i Audífonos Inalámbricos Bluetooth 5.4, Cancelación de Ruido Adaptativa",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "2nlf-10mp-solar-camara-de-seguridad-wifi-59375",
+   "nombre": "2nlf® 10MP Solar Cámara De Seguridad Wifi Exterior Doble Lente IP 360 2 Lantalla FULL HD V",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "anran-n30w1548-camara-de-seguridad-wifi--30625",
+   "nombre": "Anran N30W1548 Cámara de Seguridad Wifi Ip Exterior Impermeable 5G 2.4G Alarma PTZ Visión ",
+   "link": "caida",
+   "foto": "ok"
+  },
+  {
+   "id": "2nlf-solar-camara-de-seguridad-wifi-5g-2-68750",
+   "nombre": "2nlf Solar Cámara De Seguridad Wifi 5G 2 Lente 2 Lantalla 12MP Full Hd Con Alarma Llamada ",
+   "link": "caida",
+   "foto": "ok"
   }
  ],
- "ultimaVerificacion": "2026-12-13T23:34:10Z",
+ "ultimaVerificacion": "2026-12-14T23:50:55Z",
  "pasadaDiariaAtrasada": false
 }
