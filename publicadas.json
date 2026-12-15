@@ -594,19 +594,21 @@
   "nombre": "Audífonos Jbl Wave Buds 2 Earbuds Tws Bluetooth White",
   "precio": 29990,
   "vence": "2026-12-16T23:50:55Z",
-  "estado": "activa",
+  "estado": "retirada",
   "publicada": "2026-12-14T23:37:27Z",
   "message_id": 68,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-15T14:55:24Z"
  },
  "audifonos-jbl-wave-beam-2-tws-bluetooth--38590": {
   "nombre": "Audífonos JBL Wave Beam 2 TWS Bluetooth Rosa",
   "precio": 38590,
   "vence": "2026-12-16T23:50:55Z",
-  "estado": "activa",
+  "estado": "retirada",
   "publicada": "2026-12-14T23:37:31Z",
   "message_id": 69,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-15T14:55:24Z"
  },
  "cafetera-italiana-9-tazas-12990": {
   "nombre": "Cafetera Italiana 9 tazas",
@@ -621,10 +623,11 @@
   "nombre": "Audifonos Motorola Motobuds 250 In Ear Bluetooth Tws Negro",
   "precio": 19990,
   "vence": "2026-12-16T23:50:55Z",
-  "estado": "activa",
+  "estado": "retirada",
   "publicada": "2026-12-14T23:37:40Z",
   "message_id": 71,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-15T14:55:24Z"
  },
  "juguete-muneca-kit-princesa-rosada-munec-10000": {
   "nombre": "Juguete Muñeca Kit Princesa Rosada + Muñeca Bebe Set Belleza",
