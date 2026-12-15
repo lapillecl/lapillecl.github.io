@@ -65,7 +65,18 @@ def vigilar():
     for o in ofertas:
         if not vigente(o):
             continue
-        cod, final, cuerpo = abrir(o.get("link", ""), leer_cuerpo=True)
+        link = o.get("link", "")
+        if any(t in link for t in ("falabella", "meli.la", "mercadolibre", "mercadolivre")):
+            # Falabella y Mercado Libre no se pueden revisar bien desde los servidores de GitHub (bloqueos, páginas de
+            # verificación, textos de otras variantes). El robot de Lucas revisa el stock cada noche con un navegador real,
+            # así que aquí NO se retira nada de esas tiendas: solo se revisa la foto. (15 dic 2026: retiraba todas las de Meli.)
+            no_verif += 1
+            if o.get("foto"):
+                fc, _, _ = abrir(o["foto"])
+                if fc not in (200, 0):
+                    problemas.append({"id": o["id"], "nombre": o.get("nombre", ""), "link": "no-verificable", "foto": f"rota ({fc})"})
+            continue
+        cod, final, cuerpo = abrir(link, leer_cuerpo=True)
         estado = "ok"
         if cod in (404, 410):
             estado = "caida"
