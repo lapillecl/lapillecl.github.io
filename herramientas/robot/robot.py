@@ -1098,7 +1098,7 @@ def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=Fals
             ids = [bf_subir(cfg, org, r) for r in imagenes_ig[:10]]
             assets = [{"image": {"id": i}} for i in ids]
             ultimo = None
-            for tipo_ig in (("carousel", "post") if len(ids) > 1 else ("post",)):
+            for tipo_ig in ("post",):  # Buffer arma el carrusel solo cuando hay varias imágenes
                 try:
                     bf_publicar(cfg, base(red["instagram"], hoy, texto[:2150], assets,
                                           {"instagram": {"type": tipo_ig, "shouldShareToFeed": True}}))
