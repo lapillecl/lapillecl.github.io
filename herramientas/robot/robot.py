@@ -710,7 +710,14 @@ def generar_historias(ofertas, cfg, enviar=True):
     vig = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") != "espera" and o.get("foto")]
     cand = [o for o in vig if o["id"] not in registro]
     cand.sort(key=lambda o: (o.get("veredicto") != "compra", not o.get("extra"), o["precio"] / max(o.get("habitual") or o["precio"], 1)))
-    productos = cand[:3]
+    # mezcla de tiendas (Lucas, 15 dic: Meli mayoría): alterna Meli y Falabella, empezando por Meli si hay
+    c_mel = [o for o in cand if not _es_fal(o)]
+    c_fal = [o for o in cand if _es_fal(o)]
+    productos = []
+    while len(productos) < 3 and (c_mel or c_fal):
+        for grupo in (c_mel, c_fal):
+            if grupo and len(productos) < 3:
+                productos.append(grupo.pop(0))
     piezas = [(f"{i + 1:02d}-oferta.png", historia_producto(o, i + 1, len(productos)), o["link"], o) for i, o in enumerate(productos)]
     tema = TEMA_DIA.get(hoy.weekday())
     if tema == "tendencias":
@@ -2453,6 +2460,14 @@ def revisar_todo(ofertas, sha, cfg, prueba):
         except Exception as e:
             resumen.append(f"\n⚠ La búsqueda de nuevas falló: {e}")
         quedan = nuevas + quedan
+        # ids únicos: dos productos distintos con el mismo nombre y precio (ej. 4 "Cartera Mujer Aldo" a $39.900)
+        # tenían el mismo id y se pisaban en la web, la lista de deseos y Telegram
+        ids_vistos = set()
+        for o in quedan:
+            if o["id"] in ids_vistos:
+                m = re.search(r"/detail/[a-z]+/([^/]+)", o.get("knasta", "")) or re.search(r"(\d{6,}|MLC\w+)", o.get("tiendaUrl", ""))
+                o["id"] = f'{o["id"]}-{(m.group(1) if m else str(len(ids_vistos)))[-6:].lower()}'
+            ids_vistos.add(o["id"])
         vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
         resumen.insert(2, f"Vigentes al final: {vig} (piso {PISO_VIGENTES}, meta {META_VIGENTES})")
         if not prueba:
