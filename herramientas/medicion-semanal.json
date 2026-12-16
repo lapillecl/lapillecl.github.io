@@ -1,25 +1,31 @@
 {
- "desde": "2026-12-08T11:00:00Z",
- "hasta": "2026-12-15T11:00:00Z",
- "visitas": 83,
+ "desde": "2026-12-09T11:00:00Z",
+ "hasta": "2026-12-16T11:00:00Z",
+ "visitas": 111,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 46
+   "conteo": 57
   },
   {
    "ruta": "/tendencias.html",
    "titulo": "Lo más buscado en Chile esta semana, y si conviene comprarlo · La Pillé",
    "evento": false,
-   "conteo": 7
+   "conteo": 8
+  },
+  {
+   "ruta": "/guias/regalos-amigo-secreto.html",
+   "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real · La Pillé",
+   "evento": false,
+   "conteo": 5
   },
   {
    "ruta": "/lista.html",
    "titulo": "Lista de deseos · La Pillé",
    "evento": false,
-   "conteo": 3
+   "conteo": 4
   },
   {
    "ruta": "/guias.html",
@@ -28,14 +34,20 @@
    "conteo": 3
   },
   {
+   "ruta": "/guias/regalos-para-ella.html",
+   "titulo": "Regalos para ella en oferta real (Navidad y cumpleaños) · La Pillé",
+   "evento": false,
+   "conteo": 2
+  },
+  {
    "ruta": "/guias/regalos-para-el.html",
    "titulo": "Regalos para él en oferta real (Navidad y cumpleaños) · La Pillé",
    "evento": false,
    "conteo": 2
   },
   {
-   "ruta": "/guias/regalos-amigo-secreto.html",
-   "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real · La Pillé",
+   "ruta": "/guias/regalos-navidad-bajo-20000.html",
+   "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado · La Pillé",
    "evento": false,
    "conteo": 1
   },
@@ -52,26 +64,55 @@
    "conteo": 1
   }
  ],
- "clicsTotal": 7,
+ "clicsTotal": 13,
  "clicsPorCategoria": {
-  "belleza-y-perfumes": 2,
+  "belleza-y-perfumes": 3,
+  "guia": 3,
+  "calzado": 2,
   "hogar-y-cocina": 2,
   "tecnologia-y-gamer": 2,
-  "calzado": 1
+  "deporte-y-aire-libre": 1
  },
  "clicsPorVeredicto": {
-  "compra": 5,
+  "compra": 8,
+  "regalos-navidad-bajo-20000": 1,
+  "regalos-amigo-secreto": 2,
   "buen": 2
  },
  "ofertasConMasClics": [
+  {
+   "oferta": "zapatilla-urbana-unisex-upland-blanco-va-44990",
+   "nombre": "Zapatilla Urbana Unisex Upland Blanco Vans",
+   "clics": 2
+  },
   {
    "oferta": "afeitadora-1-unidad-sh-986-ga-ma-italy-17490",
    "nombre": "Afeitadora 1 Unidad SH 986 Ga Ma Italy",
    "clics": 2
   },
   {
-   "oferta": "zapatilla-urbana-unisex-upland-blanco-va-44990",
-   "nombre": "Zapatilla Urbana Unisex Upland Blanco Vans",
+   "oferta": "sello-tela-ventana-de-aire-acondicionado-19990",
+   "nombre": "Sello Tela Ventana de Aire Acondicionado Portátil Kuangye",
+   "clics": 1
+  },
+  {
+   "oferta": "almohada-microfibra-soft-support-50x70-m-5290",
+   "nombre": "Almohada microfibra soft support 50x70 Masel",
+   "clics": 1
+  },
+  {
+   "oferta": "piscina-inflable-blue-bliss-splash-147x3-11745",
+   "nombre": "Piscina Inflable Blue Bliss Splash 147x33 Cm Intex",
+   "clics": 1
+  },
+  {
+   "oferta": "balsamo-labial-vaseline-6090",
+   "nombre": "Bálsamo Labial Vaseline",
+   "clics": 1
+  },
+  {
+   "oferta": "piscina-centro-de-juegos-inflable-57444--54990",
+   "nombre": "Piscina Centro de Juegos Inflable 57444 Dinosaurio Intex",
    "clics": 1
   },
   {
@@ -97,6 +138,10 @@
  ],
  "busquedas": [
   {
+   "termino": "Perfume",
+   "veces": 1
+  },
+  {
    "termino": "Smar",
    "veces": 1
   },
@@ -110,6 +155,10 @@
   }
  ],
  "busquedasSinResultado": [
+  {
+   "termino": "Perfume cloud",
+   "veces": 1
+  },
   {
    "termino": "mcbook",
    "veces": 1
@@ -130,7 +179,7 @@
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 36
+   "conteo": 44
   },
   {
    "origen": "l.instagram.com",
@@ -138,15 +187,15 @@
   },
   {
    "origen": "ig",
-   "conteo": 5
+   "conteo": 6
+  },
+  {
+   "origen": "Google",
+   "conteo": 3
   },
   {
    "origen": "www.facebook.com",
    "conteo": 3
-  },
-  {
-   "origen": "Google",
-   "conteo": 2
   }
  ]
 }
