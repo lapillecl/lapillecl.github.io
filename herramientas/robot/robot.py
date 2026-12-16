@@ -1286,8 +1286,37 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
 # =====================================================================
 # Parte 2 y 3: buscar ofertas nuevas en Knasta, revisar stock y generar links en Creators F
 # =====================================================================
-META_VIGENTES = 300   # tope; el piso es PISO_VIGENTES
-PISO_VIGENTES = 200
+META_VIGENTES = 300   # tope de esta corrida; sube sola con el piso (ver ajustar_piso)
+PISO_VIGENTES = 200   # piso mínimo; sube solo con lo logrado (ver ajustar_piso)
+PISO_BASE, META_BASE, META_MAX = 200, 300, 500
+
+
+def ajustar_piso():
+    """Trinquete (Lucas, 15 dic): lo que se gana no se pierde. El piso es el 90% del máximo de vigentes de los
+    últimos 7 días (nunca menos de 200) y la meta queda 100 por encima del piso (entre 300 y 500)."""
+    global PISO_VIGENTES, META_VIGENTES
+    hist = leer_json_local("vigentes.json", {})
+    hace7 = (AHORA - timedelta(days=7)).strftime("%Y-%m-%d")
+    maximo = max([n for d, n in hist.items() if d >= hace7] or [0])
+    PISO_VIGENTES = max(PISO_BASE, int(maximo * 0.9))
+    META_VIGENTES = min(META_MAX, max(META_BASE, PISO_VIGENTES + 100))
+
+
+def anotar_vigentes(n):
+    hist = leer_json_local("vigentes.json", {})
+    hoy = AHORA.strftime("%Y-%m-%d")
+    hist[hoy] = max(n, hist.get(hoy, 0))
+    hist = dict(sorted(hist.items())[-60:])
+    with open(os.path.join(CARPETA, "vigentes.json"), "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, indent=1)
+
+
+def leer_json_local(nombre, defecto):
+    try:
+        with open(os.path.join(CARPETA, nombre), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return defecto
 MAX_NUEVAS = 80
 # Comisión aproximada (%) por tienda y categoría (Creators F y panel de afiliados de Mercado Libre de Lucas).
 # A calidad parecida gana la de mayor comisión; la comisión nunca cambia un veredicto.
@@ -2209,12 +2238,14 @@ def main():
 
 def revisar_todo(ofertas, sha, cfg, prueba):
     global CREATORS_OK
+    ajustar_piso()
+    print(f"Piso {PISO_VIGENTES} · meta {META_VIGENTES} (el piso sube con lo logrado la última semana)")
     CREATORS_OK = prueba or asegurar_creators(cfg)
     # avisos del vigilante de la mañana (GitHub) que antes solo quedaban en un issue que nadie veía
     vg = gh_json("herramientas/vigilante.json")
     DIAG["fotos_rotas"] = sum(1 for p in vg.get("problemas", []) if str(p.get("foto", "ok")).startswith("rota"))
 
-    quedan, salen, bajaron, extendidas, errores = [], [], [], [], []
+    quedan, salen, bajaron, extendidas, errores, ajustadas = [], [], [], [], [], []
     reparar = []
     # Repetidos: mismo producto publicado dos veces (mismo código de Knasta, mismo id o mismo nombre sin colores) -> sale el más antiguo
     # se queda la publicación más barata de cada producto (en el orden original de la lista)
@@ -2280,8 +2311,30 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             continue
         precio, publicado = r["precio"], o["precio"]
         if precio > publicado * 1.01:
-            salen.append((o, f"subió de {pesos(publicado)} a {pesos(precio)}"))
-            print(f"{i:3}. ✗  {nombre}: subió a {pesos(precio)}")
+            # 15 dic: antes salía cualquier oferta que subiera algo. Ahora, si con el precio nuevo sigue siendo oferta
+            # según su historial (o es un "Espérate", que sigue valiendo), se queda con el precio actualizado.
+            hab, mp = o.get("habitual") or 0, o.get("minimo") or 0
+            ahorro = (hab - precio) / hab * 100 if hab else 0
+            if o.get("veredicto") == "espera":
+                ver_n = "espera"
+            elif hab and mp and precio <= mp * 1.03 and ahorro >= (15 if precio > 100000 else 20) and o.get("veredicto") == "compra":
+                ver_n = "compra"
+            elif hab and ahorro >= 10:
+                ver_n = "buen-precio"
+            else:
+                ver_n = None
+            if not ver_n:
+                salen.append((o, f"subió de {pesos(publicado)} a {pesos(precio)} y ya no es oferta"))
+                print(f"{i:3}. ✗  {nombre}: subió a {pesos(precio)}")
+                continue
+            o["precio"], o["veredicto"] = precio, ver_n
+            if ver_n != "espera":
+                o["porque"] = f"{round(ahorro)}% bajo su precio habitual de {pesos(hab)} (revisado hoy)."
+            ajustadas.append((o, publicado))
+            print(f"{i:3}. ↑  {nombre}: subió a {pesos(precio)}, pero sigue siendo oferta")
+            o["verificado"] = AHORA.strftime(FMT)
+            o["vence"] = (AHORA + timedelta(hours=48 if ver_n == "compra" else 24 * 7)).strftime(FMT)
+            quedan.append(o)
             continue
         convertida = False
         if o.get("veredicto") == "espera" and o.get("objetivo") and precio <= o["objetivo"]:
@@ -2326,7 +2379,7 @@ def revisar_todo(ofertas, sha, cfg, prueba):
     vigentes = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
     resumen = [f"🤖 Robot La Pillé · {datetime.now().strftime('%d-%m %H:%M')}",
                f"Revisadas {revisadas} · quedan {len(quedan)} ({vigentes} vigentes)",
-               f"✓ siguen {len(extendidas)} · ↓ bajaron {len(bajaron)} · ✗ salen {len(salen)} · ? sin revisar {len(errores)}"
+               f"✓ siguen {len(extendidas)} · ↓ bajaron {len(bajaron)} · ↑ subieron pero siguen {len(ajustadas)} · ✗ salen {len(salen)} · ? sin revisar {len(errores)}"
                + (f" · 🔗 links reparados {reparados}" if reparados else "")]
     if not CREATORS_OK and not prueba:
         resumen.insert(1, "🔑 SESIÓN DE CREATORS F CERRADA: hoy busqué y publiqué solo de Mercado Libre"
@@ -2401,7 +2454,9 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             resumen.append(f"\n⚠ La búsqueda de nuevas falló: {e}")
         quedan = nuevas + quedan
         vig = sum(1 for o in quedan if (fecha(o.get("vence", "")) or AHORA) > AHORA)
-        resumen.insert(2, f"Vigentes al final: {vig} (meta {META_VIGENTES})")
+        resumen.insert(2, f"Vigentes al final: {vig} (piso {PISO_VIGENTES}, meta {META_VIGENTES})")
+        if not prueba:
+            anotar_vigentes(vig)
 
     texto = "\n".join(resumen)
     print("\n" + texto)
