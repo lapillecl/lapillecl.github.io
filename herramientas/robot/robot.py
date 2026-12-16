@@ -359,12 +359,19 @@ def revisar_mercadolibre(url):
         return {"estado": "sacar", "motivo": "ya no existe"}
     if st != 200:
         return {"estado": "error", "motivo": f"Mercado Libre respondió {st}"}
-    t = html.lower()
     m = re.search(r'itemprop="price"\s+content="([\d.]+)"', html) or re.search(r'"price":\s*(\d{4,8})', html)
     precio = int(float(m.group(1))) if m else None
-    if re.search(r"publicaci[oó]n pausada|publicaci[oó]n finalizada|este producto no est[aá] disponible", t):
+    # 15 dic: Mercado Libre trae los textos "Publicación pausada" / "no está disponible" dentro de sus scripts en TODAS
+    # las páginas, y el robot sacaba todas las ofertas de Meli. Ahora solo se mira el texto visible (sin <script>/<style>)
+    # y la disponibilidad que la página declara (schema.org).
+    visible = re.sub(r"<(script|style|noscript)\b[\s\S]*?</\1>", " ", html, flags=re.I).lower()
+    dispo = re.search(r'schema\.org/(InStock|OutOfStock|Discontinued|SoldOut|LimitedAvailability|PreOrder)', html)
+    en_stock = bool(dispo and dispo.group(1) in ("InStock", "LimitedAvailability"))
+    if dispo and dispo.group(1) in ("OutOfStock", "Discontinued", "SoldOut"):
+        return {"estado": "sacar", "motivo": "sin stock", "precio": precio}
+    if re.search(r"publicaci[oó]n pausada|publicaci[oó]n finalizada|este producto no est[aá] disponible", visible) and not en_stock:
         return {"estado": "sacar", "motivo": "publicación pausada o finalizada", "precio": precio}
-    if not re.search(r"comprar ahora|agregar al carrito", t):
+    if not re.search(r"comprar ahora|agregar al carrito", visible) and not en_stock:
         return {"estado": "sacar", "motivo": "sin botón de compra", "precio": precio}
     if not precio:
         return {"estado": "error", "motivo": "no se encontró el precio"}
@@ -2151,6 +2158,26 @@ def main():
         return
     prueba = "--prueba" in sys.argv
     cfg = leer_env()
+    if "--probar-meli" in sys.argv:  # revisa 8 ofertas de Mercado Libre sin cambiar nada y guarda una página de muestra
+        NAV = Navegador()
+        try:
+            ofertas, _ = gh_bajar(cfg.get("GITHUB_TOKEN"))
+            meli = [o for o in ofertas if not _es_fal(o) and "mercadolibre" in (o.get("tiendaUrl") or "")][:8]
+            print(f"Revisando {len(meli)} ofertas de Mercado Libre (no se cambia nada)...\n")
+            ok = 0
+            for i, o in enumerate(meli, 1):
+                st = revisar_mercadolibre(o["tiendaUrl"])
+                ok += st["estado"] == "ok"
+                print(f"{i}. {'✓' if st['estado'] == 'ok' else '✗'} {o['nombre'][:50]}: {st.get('motivo') or pesos(st.get('precio') or 0)}")
+                if i == 1:
+                    _, _, html = NAV.pedir("https://www.mercadolibre.cl", re.sub(r"^https?://[^/]+", "", o["tiendaUrl"]))
+                    with open(os.path.join(CARPETA, "meli-muestra.html"), "w", encoding="utf-8") as f:
+                        f.write(html or "")
+                time.sleep(PAUSA)
+            print(f"\nResultado: {ok} de {len(meli)} con stock. Avísale a Claude.")
+        finally:
+            NAV.cerrar()
+        return
     if "--historias" in sys.argv:  # solo arma las historias con las ofertas publicadas (sin revisar tiendas)
         NAV = Navegador()
         try:
