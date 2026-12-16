@@ -50,7 +50,7 @@
  {
   "id": "botin-hombre-crestwood-mid-wtpf-cafe-col-49990",
   "nombre": "Botín Hombre Crestwood Mid Wtpf Café Columbia",
-  "categoria": "Moda y accesorios",
+  "categoria": "Calzado",
   "precio": 49990,
   "minimo": 63990,
   "habitual": 99990,
@@ -61,7 +61,10 @@
   "knasta": "https://knasta.cl/detail/falabella/140031807/x",
   "foto": "https://media.falabella.com/falabellaCL/140031807_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-16T00:19:13Z",
-  "vence": "2026-12-18T00:19:13Z"
+  "vence": "2026-12-18T00:19:13Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "botin-mujer-justina-negro-azaleia-32490",
@@ -77,7 +80,10 @@
   "knasta": "https://knasta.cl/detail/falabella/133762701/x",
   "foto": "https://media.falabella.com/falabellaCL/133762701_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-16T00:19:13Z",
-  "vence": "2026-12-18T00:19:13Z"
+  "vence": "2026-12-18T00:19:13Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "auriculares-jbl-gaming-quantum-120-jblqt-39990",
@@ -239,7 +245,10 @@
   "foto": "https://http2.mlstatic.com/D_NQ_NP_872087-MLA99480096610_112025-O.webp",
   "verificado": "2026-12-16T00:19:13Z",
   "vence": "2026-12-23T00:19:13Z",
-  "objetivo": 67990
+  "objetivo": 67990,
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "perfume-mujer-fame-edp-80ml-refillable-b-74990",
