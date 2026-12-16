@@ -13,12 +13,15 @@
   "knasta": "https://knasta.cl/detail/falabella/141001426/x",
   "foto": "https://media.falabella.com/falabellaCL/141001427_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-16T23:00:04Z",
-  "vence": "2026-12-18T23:00:04Z"
+  "vence": "2026-12-18T23:00:04Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "polera-deportiva-hombre-the-north-face-27990",
   "nombre": "Polera Deportiva Hombre The North Face",
-  "categoria": "Moda y accesorios",
+  "categoria": "Deporte y aire libre",
   "precio": 27990,
   "minimo": 33990,
   "habitual": 39990,
@@ -29,7 +32,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80663785/x",
   "foto": "https://media.falabella.com/falabellaCL/80663785_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-16T23:00:04Z",
-  "vence": "2026-12-18T23:00:04Z"
+  "vence": "2026-12-18T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "polerones-urbano-hombre-adidas-69990",
@@ -45,7 +51,10 @@
   "knasta": "https://knasta.cl/detail/falabella/149695044/x",
   "foto": "https://media.falabella.com/falabellaCL/149695044_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-16T23:00:04Z",
-  "vence": "2026-12-18T23:00:04Z"
+  "vence": "2026-12-18T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "billetera-hombre-con-proteccion-rfdi-roj-24400",
@@ -61,7 +70,10 @@
   "knasta": "https://knasta.cl/detail/falabella/113027676/x",
   "foto": "https://media.falabella.com/falabellaCL/113027677_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-16T23:00:04Z",
-  "vence": "2026-12-20T23:00:04Z"
+  "vence": "2026-12-20T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "zapatillas-hombre-adidas-senderismo-terr-35990",
@@ -77,7 +89,10 @@
   "knasta": "https://knasta.cl/detail/mercadolibre/MLCU4256429860/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_946327-MLC110808704327_042026-O.webp",
   "verificado": "2026-12-16T23:00:04Z",
-  "vence": "2026-12-20T23:00:04Z"
+  "vence": "2026-12-20T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "perfume-mujer-id-le-l-eau-de-parfum-100m-95990",
@@ -93,7 +108,10 @@
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC16202531/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_711354-MLA118506219227_092026-O.webp",
   "verificado": "2026-12-16T23:00:04Z",
-  "vence": "2026-12-20T23:00:04Z"
+  "vence": "2026-12-20T23:00:04Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "auto-musica-y-luces-rojo-playgro-59990",
@@ -110,7 +128,10 @@
   "foto": "https://http2.mlstatic.com/D_NQ_NP_693538-MLA99463166570_112025-O.webp",
   "verificado": "2026-12-16T23:00:04Z",
   "vence": "2026-12-23T23:00:04Z",
-  "objetivo": 51990
+  "objetivo": 51990,
+  "colecciones": [
+   "Regalos para niños"
+  ]
  },
  {
   "id": "casco-bicicleta-airbreaker-negro-rojo-ta-96526",
