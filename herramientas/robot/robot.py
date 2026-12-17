@@ -1122,7 +1122,7 @@ def _hora(base, hhmm):
     return base.replace(hour=h, minute=m, second=0, microsecond=0)
 
 
-def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=False):
+def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=False, imagenes_tt=None):
     """Programa en Buffer: carrusel de Instagram + video en TikTok y YouTube Shorts (hoy a las 21:00)
     y el Reel de Instagram mañana a las 12:30. Devuelve {red: "ok"/"error ..."} y la hora."""
     ahora = datetime.now()
@@ -1138,12 +1138,11 @@ def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=Fals
          "mode": "customScheduled", "dueAt": iso(cuando), "metadata": meta, "source": "robot-lapille"},
         **({"saveToDraft": True} if borrador else {}))
     id_video = None
-    if video and ("tiktok" in red or "youtube" in red or "instagram" in red):
+    if video and "youtube" in red:  # el video ya solo va a YouTube Shorts (16 dic: sin Reel ni video en TikTok)
         try:
             id_video = bf_subir(cfg, org, video)
         except Exception as e:
-            for k in ("tiktok", "youtube", "reel"):
-                res[k] = f"error: {e}"
+            res["youtube"] = f"error: {e}"
     # Instagram: carrusel 4:5 (máximo 10 láminas)
     if "instagram" in red and imagenes_ig:
         try:
@@ -1163,13 +1162,23 @@ def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=Fals
             res["instagram"] = "ok"
         except Exception as e:
             res["instagram"] = f"error: {e}"
+    # TikTok (Lucas, 16 dic): carrusel de fotos, no video. Buffer le manda un aviso al celular a la hora y Lucas lo
+    # publica desde la app de TikTok eligiendo un sonido en tendencia (por API no se puede poner música).
+    if "tiktok" in red and imagenes_tt:
+        try:
+            ids_tt = [bf_subir(cfg, org, r) for r in imagenes_tt[:35]]
+            entrada = base(red["tiktok"], hoy, texto[:2150], [{"image": {"id": i}} for i in ids_tt],
+                           {"tiktok": {"title": titulo[:90]}})
+            entrada["schedulingType"] = "notification"
+            bf_publicar(cfg, entrada)
+            res["tiktok"] = "ok"
+        except Exception as e:
+            res["tiktok"] = f"error: {e}"
     if id_video:
         for k, cuando, txt, meta in (
-                ("tiktok", hoy, texto[:2150], None),
                 ("youtube", hoy, texto_yt[:4900], {"youtube": {"title": (titulo + " · La Pillé")[:100], "categoryId": "26",
                                                                "privacy": "public", "madeForKids": False,
-                                                               "notifySubscribers": True, "type": "short"}}),
-                ("reel", manana, texto[:2150], {"instagram": {"type": "reel", "shouldShareToFeed": True}})):
+                                                               "notifySubscribers": True, "type": "short"}}),):
             canal = red.get("instagram" if k == "reel" else k)
             if not canal:
                 continue
@@ -1238,6 +1247,10 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
                 ruta = os.path.join(carpeta, fmt, f"{i:02d}.png")
                 pg.screenshot(path=ruta, clip={"x": 0, "y": 0, "width": 1080, "height": alto})
                 hechas[fmt].append(ruta)
+                if fmt == "tiktok":  # TikTok acepta fotos en JPG para los carruseles de fotos
+                    jpg = ruta[:-4] + ".jpg"
+                    pg.screenshot(path=jpg, type="jpeg", quality=92, clip={"x": 0, "y": 0, "width": 1080, "height": alto})
+                    hechas.setdefault("tiktok_jpg", []).append(jpg)
     except Exception as e:
         print("Carrusel: no pude generar las imágenes:", e)
         return
@@ -1258,10 +1271,11 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
         return
     if enviar and cfg.get("BUFFER_TOKEN"):
         try:
-            res, hoy, manana = bf_programar(cfg, titulo, texto, texto_yt, hechas["instagram"], video, borrador)
+            res, hoy, manana = bf_programar(cfg, titulo, texto, texto_yt, hechas["instagram"], video, borrador,
+                                            imagenes_tt=hechas.get("tiktok_jpg") or hechas["tiktok"])
         except Exception as e:
             res, hoy, manana = {"buffer": f"error: {e}"}, None, None
-        nombres = {"instagram": "Instagram (carrusel)", "tiktok": "TikTok (video)", "youtube": "YouTube Shorts",
+        nombres = {"instagram": "Instagram (carrusel)", "tiktok": "TikTok (carrusel de fotos: te llega un aviso para ponerle sonido y publicar)", "youtube": "YouTube Shorts",
                    "reel": "Instagram Reel", "buffer": "Buffer"}
         lineas = [f"📅 «{titulo}» {'guardado como BORRADOR' if borrador else 'programado'} en Buffer:"]
         for k, v in res.items():
@@ -1280,10 +1294,10 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
         tg_avisar(cfg, "\n".join(lineas))
     if enviar and not {"instagram", "tiktok", "youtube"} <= redes_ok:
         # lo que Buffer no pudo publicar, se lo mando a Lucas para que lo suba a mano
-        if video and not {"tiktok", "youtube"} <= redes_ok:
-            tg_archivo(cfg, video, f"🎬 «{titulo}»: video para TikTok, Reels y YouTube Shorts (agrégale música en la app).\n\nTexto:\n" + texto[:800])
-        elif not video:
-            tg_grupo(cfg, hechas["tiktok"], f"🎞️ «{titulo}» para TikTok (9:16). Texto:\n\n" + texto)
+        if "tiktok" not in redes_ok:
+            tg_grupo(cfg, hechas["tiktok"], f"🎞️ «{titulo}»: carrusel de fotos para TikTok (9:16), ponle un sonido en tendencia. Texto:\n\n" + texto)
+        if video and "youtube" not in redes_ok:
+            tg_archivo(cfg, video, f"🎬 «{titulo}»: video para YouTube Shorts.")
         if "instagram" not in redes_ok:
             tg_grupo(cfg, hechas["instagram"], "🖼️ Carrusel para el feed de Instagram (4:5), mismo texto")
         if video and "youtube" not in redes_ok:
