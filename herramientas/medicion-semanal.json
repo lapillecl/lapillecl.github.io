@@ -1,13 +1,13 @@
 {
- "desde": "2026-12-09T11:00:00Z",
- "hasta": "2026-12-16T11:00:00Z",
- "visitas": 111,
+ "desde": "2026-12-10T10:00:00Z",
+ "hasta": "2026-12-17T10:00:00Z",
+ "visitas": 131,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 57
+   "conteo": 70
   },
   {
    "ruta": "/tendencias.html",
@@ -19,19 +19,25 @@
    "ruta": "/guias/regalos-amigo-secreto.html",
    "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real · La Pillé",
    "evento": false,
-   "conteo": 5
+   "conteo": 6
   },
   {
    "ruta": "/lista.html",
    "titulo": "Lista de deseos · La Pillé",
    "evento": false,
-   "conteo": 4
+   "conteo": 5
   },
   {
    "ruta": "/guias.html",
    "titulo": "Guías de compra con descuentos reales · La Pillé",
    "evento": false,
    "conteo": 3
+  },
+  {
+   "ruta": "/guias/regalos-navidad-bajo-20000.html",
+   "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado · La Pillé",
+   "evento": false,
+   "conteo": 2
   },
   {
    "ruta": "/guias/regalos-para-ella.html",
@@ -46,12 +52,6 @@
    "conteo": 2
   },
   {
-   "ruta": "/guias/regalos-navidad-bajo-20000.html",
-   "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado · La Pillé",
-   "evento": false,
-   "conteo": 1
-  },
-  {
    "ruta": "/lista.html?de=Lucas&p=174791.rsbzxw.yeas4h.15dkuh",
    "titulo": "Lista de deseos · La Pillé",
    "evento": false,
@@ -64,19 +64,19 @@
    "conteo": 1
   }
  ],
- "clicsTotal": 13,
+ "clicsTotal": 17,
  "clicsPorCategoria": {
+  "guia": 6,
   "belleza-y-perfumes": 3,
-  "guia": 3,
   "calzado": 2,
+  "deporte-y-aire-libre": 2,
   "hogar-y-cocina": 2,
-  "tecnologia-y-gamer": 2,
-  "deporte-y-aire-libre": 1
+  "tecnologia-y-gamer": 2
  },
  "clicsPorVeredicto": {
-  "compra": 8,
-  "regalos-navidad-bajo-20000": 1,
-  "regalos-amigo-secreto": 2,
+  "compra": 9,
+  "regalos-amigo-secreto": 4,
+  "regalos-navidad-bajo-20000": 2,
   "buen": 2
  },
  "ofertasConMasClics": [
@@ -89,6 +89,26 @@
    "oferta": "afeitadora-1-unidad-sh-986-ga-ma-italy-17490",
    "nombre": "Afeitadora 1 Unidad SH 986 Ga Ma Italy",
    "clics": 2
+  },
+  {
+   "oferta": "parlante-bluetooth-boom-mini-negro-sleve-8990",
+   "nombre": "Parlante Bluetooth Boom Mini Negro Sleve",
+   "clics": 1
+  },
+  {
+   "oferta": "mochila-mujer-xtrem-13990",
+   "nombre": "Mochila Mujer Xtrem",
+   "clics": 1
+  },
+  {
+   "oferta": "polera-deportiva-ciclismo-hombre-ixs-19990",
+   "nombre": "Polera Deportiva Ciclismo Hombre Ixs",
+   "clics": 1
+  },
+  {
+   "oferta": "casco-bicicleta-hud-y-negro-talla-m-54-5-56292",
+   "nombre": "Casco Bicicleta Hud-Y Negro Talla M 54-58cm Abus",
+   "clics": 1
   },
   {
    "oferta": "sello-tela-ventana-de-aire-acondicionado-19990",
@@ -179,15 +199,15 @@
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 44
+   "conteo": 54
   },
   {
    "origen": "l.instagram.com",
-   "conteo": 12
+   "conteo": 17
   },
   {
    "origen": "ig",
-   "conteo": 6
+   "conteo": 7
   },
   {
    "origen": "Google",
