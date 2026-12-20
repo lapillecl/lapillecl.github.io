@@ -1135,7 +1135,8 @@ def tg_archivo(cfg, ruta, caption=""):
 # Plan gratis: 3 canales, 600 consultas al día; cada carrusel usa ~15.
 BUFFER_API = "https://api.buffer.com"
 BUFFER_SUBIDAS = "https://uploads.buffer.com/uploads"
-BUFFER_HORA = "21:00"         # hora de publicación del carrusel (si el robot termina después, 20 minutos más tarde)
+BUFFER_HORA = "21:00"
+YOUTUBE_ACTIVO = False        # 20 dic (Lucas): sin YouTube por ahora; todo el foco en TikTok (carrusel + sonido en tendencia)         # hora de publicación del carrusel (si el robot termina después, 20 minutos más tarde)
 BUFFER_HORA_REEL = "12:30"    # el Reel de Instagram sale al día siguiente a esta hora (no compite con el carrusel)
 
 
@@ -1279,7 +1280,7 @@ def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=Fals
                 res[k] = "ok"
             except Exception as e:
                 res[k] = f"error: {e}"
-    for k in ("instagram", "tiktok", "youtube"):
+    for k in ("instagram", "tiktok") + (("youtube",) if YOUTUBE_ACTIVO else ()):
         if k not in red:
             res.setdefault(k, "no está conectado en Buffer")
     return res, hoy, manana
@@ -1351,7 +1352,7 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
     with open(os.path.join(carpeta, "TEXTO.txt"), "w", encoding="utf-8") as f:
         f.write(texto)
     print(f"Carrusel «{titulo}»: {len(slides)} láminas en {carpeta}")
-    video = armar_video(hechas["tiktok"], os.path.join(carpeta, "video-9x16.mp4"))
+    video = armar_video(hechas["tiktok"], os.path.join(carpeta, "video-9x16.mp4")) if YOUTUBE_ACTIVO else None
     texto_yt = texto_youtube(titulo, texto, prods)
     with open(os.path.join(carpeta, "TEXTO-YOUTUBE.txt"), "w", encoding="utf-8") as f:
         f.write(texto_yt)
@@ -1384,7 +1385,7 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
                     f.write(", ".join(sorted(redes_ok)) + "\n")
         print("\n".join(lineas))
         tg_avisar(cfg, "\n".join(lineas))
-    if enviar and not {"instagram", "tiktok", "youtube"} <= redes_ok:
+    if enviar and not ({"instagram", "tiktok"} | ({"youtube"} if YOUTUBE_ACTIVO else set())) <= redes_ok:
         # lo que Buffer no pudo publicar, se lo mando a Lucas para que lo suba a mano
         if "tiktok" not in redes_ok:
             tg_grupo(cfg, hechas["tiktok"], f"🎞️ «{titulo}»: carrusel de fotos para TikTok (9:16), ponle un sonido en tendencia. Texto:\n\n" + texto)
