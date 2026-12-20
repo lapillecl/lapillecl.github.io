@@ -277,3 +277,11 @@ details a{color:var(--muted)}
 /* Cupón o tarjeta: etiqueta sobre la foto */
 .cupon-badge{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:999px;background:#F0B36B;color:#3D1E00;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .coll-cupon{background:#FFF0DD;color:#7A3D00}
+
+/* Descuentos por medio de pago (20 dic) */
+.pagos-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.pagos-label{font-size:13px;font-weight:700;color:#5b6475;white-space:nowrap}
+.chip-pago small{opacity:.6;font-weight:600;margin-left:2px}
+.chip-pago[aria-pressed="true"]{background:#141B2D;color:#fff;border-color:#141B2D}
+.pagos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pago{font-size:12px;font-weight:700;background:#EEF2FB;color:#1E3A78;border-radius:999px;padding:4px 10px;line-height:1.3}

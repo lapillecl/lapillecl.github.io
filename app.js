@@ -8,7 +8,7 @@
     { id: "p3", label: "$50 – 100 mil", min: 50001, max: 100000 },
     { id: "p4", label: "Más de $100 mil", min: 100001, max: Infinity }
   ];
-  var state = { cat: "", precio: "", orden: "recomendadas", q: "", coleccion: "", solo: false };
+  var state = { cat: "", precio: "", orden: "recomendadas", q: "", coleccion: "", solo: false, pago: "" };
   var deals = [], traps = [];
   var $ = function (id) { return document.getElementById(id); };
 
@@ -77,8 +77,12 @@
         fechaMinimo: r.fechaMinimo, veredicto: r.veredicto === "espera" ? "espera" : (/^(buen|ok)/.test(String(r.veredicto || "")) ? "buen" : "compra"),
         porque: r.porque || "", link: safeUrl(r.link), foto: safeUrl(r.foto), verificado: r.verificado,
         vence: r.vence, pedidos: +r.pedidos || 0, objetivo: +r.objetivo || 0, colecciones: r.colecciones || [],
-        extra: r.extra && +r.extra.precio > 0 && +r.extra.precio < +r.precio ? { precio: +r.extra.precio, texto: String(r.extra.texto || "") } : null
+        extra: r.extra && +r.extra.precio > 0 && +r.extra.precio < +r.precio ? { precio: +r.extra.precio, texto: String(r.extra.texto || "") } : null,
+        pagos: (Array.isArray(r.pagos) ? r.pagos : []).filter(function (p) { return p && p.medio && p.texto; }).slice(0, 4).map(function (p) {
+          return { medio: String(p.medio).slice(0, 30), texto: String(p.texto).slice(0, 120), precio: +p.precio > 0 && +p.precio < +r.precio ? +p.precio : 0 };
+        })
       };
+      if (!o.pagos.length && o.extra && /cmr/i.test(o.extra.texto)) o.pagos = [{ medio: "CMR", texto: o.extra.texto, precio: o.extra.precio }];
       o.ahorro = o.habitual - o.precio;
       o.horas = (now - (Date.parse(o.verificado) || now)) / 3600000;
       o.score = 0.5 * (1 - pos(o)) + 0.3 * Math.min(1, (o.ahorro / o.habitual) * 2) + 0.2 * Math.exp(-o.horas / 24);
@@ -128,6 +132,14 @@
     return '<div class="extra"><span>' + (/tarjeta/i.test(o.extra.texto) ? "💳" : "🎟️") + ' Queda en <b>' + fmt(o.extra.precio) + '</b></span>' +
       '<small>' + esc(o.extra.texto) + (ahorro > 0 ? " · " + fmt(ahorro) + " menos" : "") + '</small></div>';
   }
+  function pagosTxt(o) {
+    var otros = o.pagos.filter(function (p) { return !(o.extra && p.precio === o.extra.precio); });
+    if (!otros.length) return "";
+    return '<div class="pagos">' + otros.map(function (p) {
+      return '<span class="pago" title="' + esc(p.texto) + '">' + (p.medio === "Cupón" ? "🎟️ " : "💳 ") +
+        (p.precio ? fmt(p.precio) + " con " : "") + esc(p.medio) + (p.precio ? "" : " · ver condiciones") + "</span>";
+    }).join("") + "</div>";
+  }
   function cuponBadge(o) {
     if (!o.extra) return "";
     return '<span class="cupon-badge">' + (/tarjeta/i.test(o.extra.texto) ? "💳 Precio con tarjeta" : "🎟️ Con cupón") + '</span>';
@@ -139,7 +151,7 @@
       '<div class="card-body">' +
         '<div class="head"><div class="meta"><b>' + esc(o.categoria) + '</b><span>' + (o.verificado ? "Verificado " + hace(o.verificado) : "") + '</span></div>' +
         '<h3 class="name">' + esc(o.nombre) + '</h3>' +
-        '<div><div class="price-row"><span class="price">' + fmt(o.precio) + '</span>' + (o.habitual > o.precio ? '<span class="habitual">' + fmt(o.habitual) + '</span>' : '') + '</div><div class="save">' + (o.ahorro > 0 ? "Ahorras " + fmt(o.ahorro) + " vs. su precio habitual" : "Está en su precio habitual") + '</div>' + extraTxt(o) + '</div></div>' +
+        '<div><div class="price-row"><span class="price">' + fmt(o.precio) + '</span>' + (o.habitual > o.precio ? '<span class="habitual">' + fmt(o.habitual) + '</span>' : '') + '</div><div class="save">' + (o.ahorro > 0 ? "Ahorras " + fmt(o.ahorro) + " vs. su precio habitual" : "Está en su precio habitual") + '</div>' + extraTxt(o) + pagosTxt(o) + '</div></div>' +
         thermo(o) +
         (o.veredicto === "buen"
           ? '<div class="verdict v-ok">' + ICON_THUMB + '<span><strong>Buen precio.</strong> ' + esc(o.porque) + '</span></div>'
@@ -206,6 +218,14 @@
       PRECIOS.map(function (p) {
       return '<button type="button" class="chip chip-sq" data-precio="' + p.id + '" aria-pressed="' + (state.precio === p.id) + '">' + p.label + "</button>";
     }).join("");
+    var medios = {};
+    deals.forEach(function (o) { o.pagos.forEach(function (p) { medios[p.medio] = (medios[p.medio] || 0) + 1; }); });
+    var lista = Object.keys(medios).filter(function (m) { return medios[m] >= 2; }).sort(function (a, b) { return medios[b] - medios[a]; });
+    $("pagos-wrap").hidden = !lista.length;
+    $("pagos-chips").innerHTML = lista.map(function (m) {
+      return '<button type="button" class="chip chip-sq chip-pago" data-pago="' + esc(m) + '" aria-pressed="' + (state.pago === m) + '">' +
+        (m === "Cupón" ? "🎟️ " : "💳 ") + esc(m) + ' <small>' + medios[m] + "</small></button>";
+    }).join("");
     COLLS = collections();
     navidad();
     $("colecciones-wrap").hidden = COLLS.length === 0;
@@ -221,6 +241,7 @@
     var list = deals.filter(function (o) {
       if (state.solo && o.veredicto !== "compra") return false;
       if (state.cat && o.categoria !== state.cat) return false;
+      if (state.pago && !o.pagos.some(function (p) { return p.medio === state.pago; })) return false;
       if (pr && (o.precio < pr.min || o.precio > pr.max)) return false;
       if (coll && !coll.test(o)) return false;
       if (q && norm(o.nombre + " " + o.categoria).indexOf(q) < 0) return false;
@@ -285,9 +306,10 @@
         setLista(l); w.setAttribute("aria-pressed", String(i < 0)); pillLista();
         return;
       }
-      var b = e.target.closest("[data-cat],[data-precio],[data-coll],[data-solo],#limpiar");
+      var b = e.target.closest("[data-cat],[data-precio],[data-coll],[data-solo],[data-pago],#limpiar");
       if (!b) return;
-      if (b.id === "limpiar") { state.cat = state.precio = state.coleccion = state.q = ""; state.solo = false; $("q").value = ""; }
+      if (b.id === "limpiar") { state.cat = state.precio = state.coleccion = state.q = state.pago = ""; state.solo = false; $("q").value = ""; }
+      else if (b.hasAttribute("data-pago")) { state.pago = state.pago === b.getAttribute("data-pago") ? "" : b.getAttribute("data-pago"); if (state.pago) medir("/filtro/pago/" + slug(state.pago), "Filtro " + state.pago); }
       else if (b.hasAttribute("data-solo")) state.solo = !state.solo;
       else if (b.hasAttribute("data-cat")) state.cat = b.getAttribute("data-cat");
       else if (b.hasAttribute("data-precio")) state.precio = state.precio === b.getAttribute("data-precio") ? "" : b.getAttribute("data-precio");

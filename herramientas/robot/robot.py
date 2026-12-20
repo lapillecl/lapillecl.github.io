@@ -343,6 +343,7 @@ def _revisar_falabella(sku, ruta=None):
         res["url"] = real  # p. ej. /falabella-cl/product/<producto>/<nombre>/<variante>
     if precio and cmr and min(cmr) < precio:
         res["extra"] = {"precio": min(cmr), "texto": "con tarjeta CMR"}
+        res["pagos"] = [{"medio": "CMR", "texto": "con tarjeta CMR", "precio": min(cmr)}]
     if not v.get("isPurchaseable"):
         return dict(res, estado="sacar", motivo="sin stock")
     if len(vs) >= 4 and comprables / len(vs) < MIN_TALLAS:
@@ -379,12 +380,22 @@ def revisar_mercadolibre(url):
     cup = cupon_meli(html, precio)
     if cup:
         res["extra"] = cup
+    try:
+        pagos = pagos_meli(html, precio)
+    except Exception:
+        pagos = []
+    if cup:
+        pagos.insert(0, {"medio": "Cupón", "texto": cup["texto"], "precio": cup["precio"]})
+    if pagos:
+        res["pagos"] = pagos
     return res
 
 
 def cupon_meli(html, precio):
-    """Lee el bloque "benefits" de la página: el mejor cupón disponible para cualquiera y el precio que queda."""
-    i = html.find('"coupons":[')
+    """Lee el bloque "benefits" de la página: el mejor cupón disponible para cualquiera y el precio que queda.
+    (20 dic: la página trae dos listas "coupons"; la buena es la de "benefits", con status "available" y discount.)"""
+    b = html.find('"benefits":{')
+    i = html.find('"coupons":[', b) if b >= 0 else -1
     if i < 0:
         return None
     try:
@@ -400,7 +411,7 @@ def cupon_meli(html, precio):
             pass
     for c in lista if isinstance(lista, list) else []:
         estado = str(c.get("status") or "").lower()
-        if estado in ("used", "expired", "unavailable", "inactive_by_user", "consumed"):
+        if estado in ("used", "expired", "unavailable", "inactive_by_user", "consumed", "not_applicable"):
             continue
         if c.get("restrictions") and any(str(x).lower().find("first") >= 0 or str(x).lower().find("primera") >= 0
                                          for x in (c.get("restrictions") if isinstance(c.get("restrictions"), list) else [c.get("restrictions")])):
@@ -415,8 +426,41 @@ def cupon_meli(html, precio):
         final = int(round(base - rebaja))
         if rebaja >= 500 and final < precio and (mejor is None or final < mejor["precio"]):
             etiqueta = re.sub(r"^\$ ?[\d.]+ con ", "", str(c.get("label") or "cupón")).strip()
+            etiqueta = re.sub(r"^[Cc]up[oó]n por ", "cupón por ", etiqueta)
             mejor = {"precio": final, "texto": ("con " + etiqueta[:60].lower()) if etiqueta.lower().startswith("cup") else f"con cupón ({etiqueta[:50]})"}
     return mejor
+
+
+def pagos_meli(html, precio):
+    """Descuentos por medio de pago que muestra Meli junto al precio (ej. "$ 2000 OFF Dinero disponible en Mercado Pago",
+    "$ 50000 OFF BCI", "10% OFF Copec Pay"). Devuelve [{medio, texto, precio?}]. Si el monto no se puede aplicar
+    directo al producto (tope o compra mínima), va sin precio final: "ver condiciones en la tienda"."""
+    textos = re.findall(r'"text":"([^"]{3,90}OFF[^"]{2,60})","color":"[A-Z_]+","bg_color":"[A-Z_]+"[^}]*"is_bank_discount":true', html)
+    textos += re.findall(r'"payment_method":"([^"]{3,120})"', html)
+    pagos, vistos = [], set()
+    for t in textos:
+        t = t.replace("\\u002F", "/").strip()
+        m = re.match(r"^(?:Hasta )?(\$ ?[\d.]+|\d{1,2} ?%) OFF (?:con |en |pagando con )?(.+)$", t, re.I)
+        if not m:
+            continue
+        monto, medio = m.group(1), m.group(2).strip()
+        medio = "Mercado Pago" if re.search(r"mercado pago", medio, re.I) else medio
+        if medio.lower() in vistos:
+            continue
+        vistos.add(medio.lower())
+        cuanto = num(monto)
+        p = {"medio": medio[:30]}
+        if "%" in monto:
+            p["texto"] = f"{cuanto}% menos pagando con {medio}"
+            p["precio"] = int(round(precio * (1 - cuanto / 100)))
+        elif cuanto and cuanto < precio * 0.5:
+            extra = " (con dinero en tu cuenta)" if medio == "Mercado Pago" else ""
+            p["texto"] = f"{pesos(cuanto)} menos pagando con {medio}{extra}"
+            p["precio"] = precio - cuanto
+        else:
+            p["texto"] = f"Promo con {medio} (hasta {pesos(cuanto)} de descuento; ver condiciones en la tienda)"
+        pagos.append(p)
+    return pagos[:4]
 
 
 # ---------- GitHub ----------
@@ -1782,6 +1826,8 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
             continue
         if st.get("extra"):
             r["extra"] = st["extra"]
+        if st.get("pagos"):
+            r["pagos"] = st["pagos"]
         if st.get("url") and r.get("tienda") != "mercadolibre":
             r["url"] = st["url"]
         nombres.append(palabras_clave(nombre))
@@ -2025,6 +2071,8 @@ def armar_oferta(sku, cat, nombre, r, link):
         o["colecciones"] = ["Regalos para niños"]
     if r.get("extra"):
         o["extra"] = r["extra"]
+    if r.get("pagos"):
+        o["pagos"] = r["pagos"]
     return o
 
 
@@ -2352,6 +2400,10 @@ def revisar_todo(ofertas, sha, cfg, prueba):
                 o["extra"] = r["extra"]
             else:
                 o.pop("extra", None)
+            if r.get("pagos"):
+                o["pagos"] = r["pagos"]
+            else:
+                o.pop("pagos", None)
             m = re.search(r"/product/(\d+)$", o.get("tiendaUrl", ""))
             if m and r.get("url") and f"/product/{m.group(1)}/" not in r["url"]:
                 reparar.append((o, r["url"]))  # su link apunta a una página que no existe
