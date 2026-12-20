@@ -2228,6 +2228,40 @@ def main():
         finally:
             NAV.cerrar()
         return
+    if "--probar-promos" in sys.argv:  # junta muestras de descuentos con tarjeta/billetera/cupón (no cambia nada)
+        NAV = Navegador()
+        patron = re.compile(r'"(?:text|label|title|subtitle|description)":"([^"]{0,140}(?:Copec|COPEC|Mercado Pago|Banco|banco|tarjeta|Tarjeta|'
+                            r'MACH|Tenpo|Santander|BCI|Scotiabank|Itaú|Itau|Ripley|CMR|Falabella|débito|crédito|cupón|Cupón|OFF)[^"]{0,140})"')
+        try:
+            ofertas, _ = gh_bajar(cfg.get("GITHUB_TOKEN"))
+            meli = [o for o in ofertas if not _es_fal(o) and "mercadolibre" in (o.get("tiendaUrl") or "")][:25]
+            fal = [o for o in ofertas if _es_fal(o) and o.get("tiendaUrl")][:12]
+            salida, guardada = [], False
+            for i, o in enumerate(meli + fal, 1):
+                base = "https://www.mercadolibre.cl" if o in meli else "https://www.falabella.com"
+                _, _, html = NAV.pedir(base, re.sub(r"^https?://[^/]+", "", o["tiendaUrl"]))
+                html = (html or "").replace("\\u002F", "/")
+                textos = sorted({t for t in patron.findall(html) if "OFF" in t or re.search(r"Copec|Pago|Banco|banco|tarjeta|Tarjeta|MACH|Tenpo|CMR|cup", t)})
+                cup = html.find('"coupons":[')
+                precios = re.findall(r'"prices":\[[^\]]{0,600}\]', html)[:2] if o in fal else []
+                salida.append(f"\n### {'MELI' if o in meli else 'FALABELLA'} {o['nombre'][:60]} ({o['precio']})")
+                salida += ["  " + t for t in textos[:25]]
+                if cup >= 0:
+                    salida.append("  CUPONES: " + html[cup:cup + 700])
+                salida += ["  PRECIOS: " + x for x in precios]
+                hay_pago = any(re.search(r"Copec|Mercado Pago|Banco|banco|MACH|Tenpo", t) for t in textos)
+                if o in meli and hay_pago and not guardada:
+                    with open(os.path.join(CARPETA, "meli-promo.html"), "w", encoding="utf-8") as f:
+                        f.write(html)
+                    guardada = True
+                print(f"{i}. {o['nombre'][:50]}: {len(textos)} textos de promoción{' + cupones' if cup >= 0 else ''}")
+                time.sleep(PAUSA)
+            with open(os.path.join(CARPETA, "promos-muestra.txt"), "w", encoding="utf-8") as f:
+                f.write("\n".join(salida))
+            print("\nListo: promos-muestra.txt. Avísale a Claude.")
+        finally:
+            NAV.cerrar()
+        return
     if "--historias" in sys.argv:  # solo arma las historias con las ofertas publicadas (sin revisar tiendas)
         NAV = Navegador()
         try:
