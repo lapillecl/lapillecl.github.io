@@ -1,6 +1,6 @@
 {
- "desde": "2026-12-12T10:00:00Z",
- "hasta": "2026-12-19T10:00:00Z",
+ "desde": "2026-12-13T10:00:00Z",
+ "hasta": "2026-12-20T10:00:00Z",
  "visitas": 139,
  "paginas": [
   {
@@ -199,7 +199,7 @@
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 59
+   "conteo": 58
   },
   {
    "origen": "l.instagram.com",
@@ -207,7 +207,7 @@
   },
   {
    "origen": "ig",
-   "conteo": 8
+   "conteo": 9
   },
   {
    "origen": "www.facebook.com",
