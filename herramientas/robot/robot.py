@@ -809,7 +809,9 @@ def generar_historias(ofertas, cfg, enviar=True):
 # Carruseles semanales para TikTok (1080x1920) e Instagram (1080x1350), sin Claude
 # lunes: lo más buscado · miércoles: bajo $20 mil · viernes: las 5 Pillé de la semana · domingo: lista de espera
 # =====================================================================
-CARRUSEL_DIA = {0: "tendencias", 2: "bajo20", 4: "semana", 6: "espera"}
+# 20 dic (Lucas): carrusel TODOS los días; en TikTok rinde mucho más el carrusel de fotos con sonido en tendencia.
+CARRUSEL_DIA = {0: "tendencias", 1: "minimos", 2: "bajo20", 3: "categoria", 4: "semana", 5: "extra", 6: "espera"}
+CATS_ROTACION = ["Moda y accesorios", "Calzado", "Niños y juguetes", "Belleza y perfumes", "Deporte y aire libre", "Hogar y cocina"]
 HASH_TT = "#ofertas #ofertaschile #descuentos #chile #regalos #compras"
 FORMATOS = {"tiktok": (1920, 220, 400, 170), "instagram": (1350, 110, 100, 90)}  # alto, margen arriba, abajo, derecha
 C_CSS = """<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -855,6 +857,10 @@ def _c_producto(o, kick):
     ahorro = (o.get("habitual") or 0) - o["precio"]
     pille = o.get("veredicto") == "compra"
     ex = o.get("extra") or {}
+    if not ex:
+        ps = sorted([p for p in o.get("pagos", []) if p.get("precio")], key=lambda p: p["precio"])
+        if ps:
+            ex = {"precio": ps[0]["precio"], "texto": "con cupón" if ps[0]["medio"] == "Cupón" else "pagando con " + ps[0]["medio"]}
     minimo = o.get("minimo") or 0
     tag = '<span class="tag">🔥 Pillé</span>' if pille else '<span class="tag ok">Buen precio</span>'
     hab = '<span class="hab">' + pesos(o["habitual"]) + "</span>" if ahorro > 0 else ""
@@ -902,14 +908,14 @@ def tienda_del_dia(tipo):
     """Tienda de cada carrusel (Lucas, 15 dic: Meli mayoría sin perder a Falabella donde paga 15%):
     lunes tendencias y domingo lista de espera = Meli; miércoles bajo $20 mil = Falabella (juguetes y regalos al 15%);
     viernes 5 Pillé = alterna cada semana."""
-    if tipo == "bajo20":
+    if tipo in ("bajo20", "categoria"):
         return "falabella"
     if tipo == "semana":
         return "falabella" if datetime.now().isocalendar()[1] % 2 else "mercadolibre"
     return "mercadolibre"
 
 
-def _una_tienda(xs, n, minimo=3, tienda=None):
+def _una_tienda(xs, n, minimo=3, tienda=None, por_cat=2):
     """Creators F pide que las publicaciones con Falabella no nombren ni mezclen otras tiendas: cada carrusel
     lleva productos de UNA sola tienda: la del día si alcanza el mínimo; si no, la otra."""
     fal = [o for o in xs if _es_fal(o)]
@@ -919,10 +925,10 @@ def _una_tienda(xs, n, minimo=3, tienda=None):
     else:
         orden = (fal, mel) if xs and _es_fal(xs[0]) else (mel, fal)
     for grupo in orden:
-        sel = _variadas(grupo, n)
+        sel = _variadas(grupo, n, por_cat)
         if len(sel) >= minimo:
             return sel
-    return _variadas(orden[0], n)
+    return _variadas(orden[0], n, por_cat)
 
 
 def armar_carrusel(tipo, ofertas):
@@ -951,6 +957,48 @@ def armar_carrusel(tipo, ofertas):
         slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
         texto = ("🎁 Regalos bajo $20.000 con descuento real. Revisamos el historial de 90 días de cada uno.\n"
                  "Guárdalo para tu próximo regalo 📌\nMás ideas: link en el perfil (lapille.cl)")
+    elif tipo == "minimos":
+        prods = _una_tienda(sorted([o for o in vig if o.get("minimo") and o["precio"] <= o["minimo"] * 1.01], key=ahorro), 5,
+                            tienda=tienda_del_dia(tipo))
+        if len(prods) < 3:
+            return None
+        titulo = "En su precio más bajo de 90 días"
+        slides.append(("navy", '<div class="kick">Récord de precio</div><h1>Nunca estuvieron <em>tan baratos</em></h1>'
+                               '<div class="sub">En su precio más bajo de los últimos 90 días. Si lo estabas esperando, es ahora.</div><div class="desl" style="margin-top:60px">Desliza →</div>'))
+        slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
+        texto = ("📉 En su precio más bajo de los últimos 90 días. Si lo estabas esperando, es ahora.\n"
+                 "¿Cuál te llevarías? 👇\nTodas las ofertas: link en el perfil (lapille.cl)")
+    elif tipo == "categoria":
+        semana = datetime.now().isocalendar()[1]
+        orden = CATS_ROTACION[semana % len(CATS_ROTACION):] + CATS_ROTACION[:semana % len(CATS_ROTACION)]
+        for cat in orden:  # la categoría de la semana; si no alcanza, la siguiente
+            prods = _una_tienda(sorted([o for o in vig if o.get("categoria") == cat], key=lambda o: (o.get("veredicto") != "compra", ahorro(o))), 5,
+                                tienda=tienda_del_dia(tipo), por_cat=5)
+            if len(prods) >= 3:
+                break
+        if len(prods) < 3:
+            return None
+        titulo = f"{cat}: ofertas reales"
+        slides.append(("pink", f'<div class="kick" style="background:#141B2D">{_h(cat)}</div><h1>Lo mejor de <em style="color:#141B2D">{_h(cat.split(" y ")[0].lower())}</em> esta semana</h1>'
+                               '<div class="sub">Descuentos de verdad, revisados con su historial de precios.</div><div class="desl" style="margin-top:60px;background:#fff">Desliza →</div>'))
+        slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
+        texto = (f"🛍️ {cat}: las mejores ofertas reales de esta semana, revisadas con 90 días de historial.\n"
+                 "Guárdalo y compártelo con quien lo necesita 📌\nMás ofertas: link en el perfil (lapille.cl)")
+    elif tipo == "extra":
+        con_extra = [o for o in vig if o.get("extra") or any(p.get("precio") for p in o.get("pagos", []))]
+        def final(o):
+            ps = [p["precio"] for p in o.get("pagos", []) if p.get("precio")] + ([o["extra"]["precio"]] if o.get("extra") else [])
+            return min(ps) / max(o.get("habitual") or o["precio"], 1)
+        prods = _una_tienda(sorted(con_extra, key=final), 5, tienda=tienda_del_dia(tipo))
+        if len(prods) < 3:
+            return None
+        titulo = "Con descuento extra"
+        slides.append(("cream", '<div class="kick" style="background:#141B2D">Ahorro extra</div><h1>Ofertas que bajan <em style="color:#E0245E">todavía más</em></h1>'
+                                '<div class="sub">Con cupón o pagando con cierto medio de pago. Te decimos cuánto queda.</div>'
+                                '<div class="desl" style="margin-top:60px;background:#141B2D;color:#fff">Desliza →</div>'))
+        slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
+        texto = ("💳 Ofertas que bajan todavía más con cupón o pagando con cierto medio de pago. Revisa las condiciones en la tienda.\n"
+                 "Guárdalo para tu próxima compra 📌\nTodas las ofertas: link en el perfil (lapille.cl)")
     elif tipo == "espera":
         esp = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") == "espera" and o.get("objetivo") and o.get("foto")]
         esp.sort(key=lambda o: -((o.get("habitual") or o["precio"]) - (o.get("minimo") or o["precio"])) / max(o["precio"], 1))
