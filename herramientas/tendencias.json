@@ -1,13 +1,13 @@
 {
- "semana": "2026-12-13",
+ "semana": "2026-12-20",
  "nota": "Lo más BUSCADO en Mercado Libre Chile esta semana (no lo más comprado). Lo actualiza el robot los lunes desde tendencias.mercadolibre.cl. 'palabras' sirve para encontrar nuestras ofertas de ese producto.",
  "terminos": [
   {
-   "termino": "Ventilador portatil",
+   "termino": "Ofertas",
    "fuente": "ml",
    "detalle": "1ª búsqueda que más creció de la semana en Mercado Libre",
    "palabras": [
-    "ventilador portatil"
+    "ofertas"
    ]
   },
   {
@@ -19,11 +19,11 @@
    ]
   },
   {
-   "termino": "Katseye",
+   "termino": "Regalos mujer",
    "fuente": "ml",
    "detalle": "3ª búsqueda que más creció de la semana en Mercado Libre",
    "palabras": [
-    "katseye"
+    "regalos mujer"
    ]
   },
   {
@@ -35,35 +35,43 @@
    ]
   },
   {
-   "termino": "Regalos mujer",
+   "termino": "Katseye",
    "fuente": "ml",
    "detalle": "5ª búsqueda que más creció de la semana en Mercado Libre",
    "palabras": [
-    "regalos mujer"
-   ]
-  },
-  {
-   "termino": "One piece",
-   "fuente": "ml",
-   "detalle": "7ª búsqueda que más creció de la semana en Mercado Libre",
-   "palabras": [
-    "one piece"
-   ]
-  },
-  {
-   "termino": "Mochila hombre",
-   "fuente": "ml",
-   "detalle": "8ª búsqueda que más creció de la semana en Mercado Libre",
-   "palabras": [
-    "mochila hombre"
+    "katseye"
    ]
   },
   {
    "termino": "Regalo hombre",
    "fuente": "ml",
-   "detalle": "9ª búsqueda que más creció de la semana en Mercado Libre",
+   "detalle": "6ª búsqueda que más creció de la semana en Mercado Libre",
    "palabras": [
     "regalo hombre"
+   ]
+  },
+  {
+   "termino": "Mesa plegable",
+   "fuente": "ml",
+   "detalle": "7ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "mesa plegable"
+   ]
+  },
+  {
+   "termino": "Ventilador portatil",
+   "fuente": "ml",
+   "detalle": "8ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "ventilador portatil"
+   ]
+  },
+  {
+   "termino": "One piece",
+   "fuente": "ml",
+   "detalle": "9ª búsqueda que más creció de la semana en Mercado Libre",
+   "palabras": [
+    "one piece"
    ]
   },
   {
@@ -184,14 +192,6 @@
    "detalle": "6ª búsqueda más popular de la semana en Mercado Libre",
    "palabras": [
     "alexa"
-   ]
-  },
-  {
-   "termino": "Album mundial 2026",
-   "fuente": "ml",
-   "detalle": "7ª búsqueda más popular de la semana en Mercado Libre",
-   "palabras": [
-    "album mundial 2026"
    ]
   }
  ]
