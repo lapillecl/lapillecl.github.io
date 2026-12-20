@@ -61,7 +61,10 @@
   "knasta": "https://knasta.cl/detail/falabella/112654060/x",
   "foto": "https://media.falabella.com/falabellaCL/112654061_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-20T16:07:16Z",
-  "vence": "2026-12-22T16:07:16Z"
+  "vence": "2026-12-22T16:07:16Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "lentes-de-sol-modelo-varadero-6990",
@@ -77,7 +80,10 @@
   "knasta": "https://knasta.cl/detail/falabella/112654073/x",
   "foto": "https://media.falabella.com/falabellaCL/112654075_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-20T16:07:16Z",
-  "vence": "2026-12-22T16:07:16Z"
+  "vence": "2026-12-22T16:07:16Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "lentes-de-sol-modelo-bali-6990",
@@ -93,12 +99,15 @@
   "knasta": "https://knasta.cl/detail/falabella/112654056/x",
   "foto": "https://media.falabella.com/falabellaCL/112654057_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-20T16:07:16Z",
-  "vence": "2026-12-22T16:07:16Z"
+  "vence": "2026-12-22T16:07:16Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "zapatillas-archive-de-cuero-blanco-tommy-50000",
   "nombre": "Zapatillas Archive De Cuero Blanco Tommy Jeans Tommy Hilfiger",
-  "categoria": "Moda y accesorios",
+  "categoria": "Calzado",
   "precio": 50000,
   "minimo": 65990,
   "habitual": 65990,
@@ -144,7 +153,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80815159/x",
   "foto": "https://media.falabella.com/falabellaCL/80815159_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-20T16:07:16Z",
-  "vence": "2026-12-22T16:07:16Z"
+  "vence": "2026-12-22T16:07:16Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "bolso-viaje-active-m-negro-totto-11390",
