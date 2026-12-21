@@ -1,19 +1,13 @@
 {
- "desde": "2026-12-13T10:00:00Z",
- "hasta": "2026-12-20T10:00:00Z",
- "visitas": 139,
+ "desde": "2026-12-14T11:00:00Z",
+ "hasta": "2026-12-21T11:00:00Z",
+ "visitas": 94,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 78
-  },
-  {
-   "ruta": "/tendencias.html",
-   "titulo": "Lo más buscado en Chile esta semana, y si conviene comprarlo · La Pillé",
-   "evento": false,
-   "conteo": 8
+   "conteo": 56
   },
   {
    "ruta": "/guias/regalos-amigo-secreto.html",
@@ -22,16 +16,16 @@
    "conteo": 6
   },
   {
+   "ruta": "/tendencias.html",
+   "titulo": "Lo más buscado en Chile esta semana, y si conviene comprarlo · La Pillé",
+   "evento": false,
+   "conteo": 6
+  },
+  {
    "ruta": "/lista.html",
    "titulo": "Lista de deseos · La Pillé",
    "evento": false,
-   "conteo": 5
-  },
-  {
-   "ruta": "/guias.html",
-   "titulo": "Guías de compra con descuentos reales · La Pillé",
-   "evento": false,
-   "conteo": 3
+   "conteo": 4
   },
   {
    "ruta": "/guias/regalos-navidad-bajo-20000.html",
@@ -46,48 +40,36 @@
    "conteo": 2
   },
   {
-   "ruta": "/guias/regalos-para-el.html",
-   "titulo": "Regalos para él en oferta real (Navidad y cumpleaños) · La Pillé",
-   "evento": false,
-   "conteo": 2
-  },
-  {
-   "ruta": "/lista.html?de=Lucas&p=174791.rsbzxw.yeas4h.15dkuh",
-   "titulo": "Lista de deseos · La Pillé",
-   "evento": false,
-   "conteo": 1
-  },
-  {
    "ruta": "/guias/regalos-para-ninos.html",
    "titulo": "Regalos para niños en oferta real: juguetes revisados · La Pillé",
    "evento": false,
    "conteo": 1
+  },
+  {
+   "ruta": "/guias.html",
+   "titulo": "Guías de compra con descuentos reales · La Pillé",
+   "evento": false,
+   "conteo": 1
   }
  ],
- "clicsTotal": 17,
+ "clicsTotal": 13,
  "clicsPorCategoria": {
   "guia": 6,
-  "belleza-y-perfumes": 3,
   "calzado": 2,
   "deporte-y-aire-libre": 2,
-  "hogar-y-cocina": 2,
-  "tecnologia-y-gamer": 2
+  "belleza-y-perfumes": 2,
+  "hogar-y-cocina": 1
  },
  "clicsPorVeredicto": {
-  "compra": 9,
+  "compra": 6,
   "regalos-amigo-secreto": 4,
   "regalos-navidad-bajo-20000": 2,
-  "buen": 2
+  "buen": 1
  },
  "ofertasConMasClics": [
   {
    "oferta": "zapatilla-urbana-unisex-upland-blanco-va-44990",
    "nombre": "Zapatilla Urbana Unisex Upland Blanco Vans",
-   "clics": 2
-  },
-  {
-   "oferta": "afeitadora-1-unidad-sh-986-ga-ma-italy-17490",
-   "nombre": "Afeitadora 1 Unidad SH 986 Ga Ma Italy",
    "clics": 2
   },
   {
@@ -141,18 +123,8 @@
    "clics": 1
   },
   {
-   "oferta": "reloj-smartwatch-hoco-y39-llamadas-bluet-31990",
-   "nombre": "Reloj Smartwatch Hoco Y39 Llamadas Bluetooth Ip67",
-   "clics": 1
-  },
-  {
-   "oferta": "silla-gamer-playseat-challenge-negro-224990",
-   "nombre": "Silla Gamer Playseat Challenge Negro",
-   "clics": 1
-  },
-  {
-   "oferta": "organizador-de-cubiertos-cuchillos-exten-10990",
-   "nombre": "Organizador De Cubiertos Cuchillos Extensible",
+   "oferta": "afeitadora-1-unidad-sh-986-ga-ma-italy-17490",
+   "nombre": "Afeitadora 1 Unidad SH 986 Ga Ma Italy",
    "clics": 1
   }
  ],
@@ -160,35 +132,11 @@
   {
    "termino": "Perfume",
    "veces": 1
-  },
-  {
-   "termino": "Smar",
-   "veces": 1
-  },
-  {
-   "termino": "navida",
-   "veces": 1
-  },
-  {
-   "termino": "silla",
-   "veces": 1
   }
  ],
  "busquedasSinResultado": [
   {
    "termino": "Perfume cloud",
-   "veces": 1
-  },
-  {
-   "termino": "mcbook",
-   "veces": 1
-  },
-  {
-   "termino": "luces na",
-   "veces": 1
-  },
-  {
-   "termino": "muebles",
    "veces": 1
   },
   {
@@ -199,23 +147,23 @@
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 58
+   "conteo": 42
   },
   {
    "origen": "l.instagram.com",
-   "conteo": 18
-  },
-  {
-   "origen": "ig",
    "conteo": 9
   },
   {
+   "origen": "ig",
+   "conteo": 7
+  },
+  {
    "origen": "www.facebook.com",
-   "conteo": 4
+   "conteo": 2
   },
   {
    "origen": "Google",
-   "conteo": 3
+   "conteo": 1
   }
  ]
 }
