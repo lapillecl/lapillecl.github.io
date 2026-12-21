@@ -1,10 +1,10 @@
 {
- "revisado": "2026-12-20T11:51:23Z",
- "vigentes": 230,
+ "revisado": "2026-12-21T12:01:52Z",
+ "vigentes": 244,
  "linksOk": 0,
- "noVerificablesDesdeGitHub": 230,
+ "noVerificablesDesdeGitHub": 244,
  "retiradasPorLinkCaido": [],
  "problemas": [],
- "ultimaVerificacion": "2026-12-18T23:00:05Z",
- "pasadaDiariaAtrasada": true
+ "ultimaVerificacion": "2026-12-20T23:00:02Z",
+ "pasadaDiariaAtrasada": false
 }

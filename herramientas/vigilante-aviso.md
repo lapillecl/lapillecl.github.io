@@ -1,1 +1,0 @@
-- La pasada diaria no ha verificado ofertas desde 2026-12-18T23:00:05Z (más de 30 horas). ¿Estaba el PC apagado?
