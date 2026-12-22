@@ -46,7 +46,7 @@ def pagina(a):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141B2D'/%3E%3Cpath d='M14 40h36' stroke='%239FD6B3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='40' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="{SITIO}/estilos.css">
+<link rel="stylesheet" href="{SITIO}/estilos.css?v=20261221b">
 <style>.tabla{{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}}.tabla th,.tabla td{{text-align:left;padding:10px 8px;border-bottom:1px solid #E6E8EE;vertical-align:top}}.tabla th{{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#5B6478}}.tabla td:first-child{{font-weight:800;white-space:nowrap}}.box{{background:#E4F4EA;border-radius:16px;padding:16px 18px;margin:14px 0}}</style>
 {''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in ld)}
 {f'<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ''}

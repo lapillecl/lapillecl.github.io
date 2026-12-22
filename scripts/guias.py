@@ -118,7 +118,7 @@ def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra="", g=No
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141B2D'/%3E%3Cpath d='M14 40h36' stroke='%239FD6B3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='40' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="{SITIO}/estilos.css">
+<link rel="stylesheet" href="{SITIO}/estilos.css?v=20261221b">
 <script type="application/ld+json">{json.dumps(lista_ld, ensure_ascii=False)}</script>{faq_ld}
 {script_gc}
 </head>

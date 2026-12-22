@@ -73,7 +73,7 @@ def main():
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="{SITIO}/icono-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="{SITIO}/estilos.css">
+<link rel="stylesheet" href="{SITIO}/estilos.css?v=20261221b">
 <style>.trends{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}}.trend{{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}}.trend-head{{display:flex;flex-direction:column;gap:2px}}.trend .muted{{font-size:13px}}.v-none{{background:#F3F4F6;color:var(--ink-2)}}</style>
 {script_gc}
 </head>
