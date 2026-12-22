@@ -201,7 +201,10 @@
   "knasta": "https://knasta.cl/detail/falabella/121722748/x",
   "foto": "https://media.falabella.com/falabellaCL/121722749_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "vence": "2026-12-23T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "audifonos-bluetooth-jbl-tune-530-bt-viol-28890",
@@ -256,7 +259,10 @@
   "knasta": "https://knasta.cl/detail/falabella/157205504/x",
   "foto": "https://media.falabella.com/falabellaCL/157205504_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "vence": "2026-12-23T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "termo-mate-400-ml-amarillo-thermos-6590",
@@ -391,7 +397,10 @@
   "knasta": "https://knasta.cl/detail/falabella/142849637/x",
   "foto": "https://media.falabella.com/falabellaCL/142849637_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z"
+  "vence": "2026-12-25T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "aspiradora-junior-1516-1500-w-thomas-99990",
@@ -428,7 +437,7 @@
  {
   "id": "short-deportivo-hombre-new-balance-28990",
   "nombre": "Short Deportivo Hombre New Balance",
-  "categoria": "Deporte y aire libre",
+  "categoria": "Niños y juguetes",
   "precio": 28990,
   "minimo": 19990,
   "habitual": 36990,
@@ -439,7 +448,11 @@
   "knasta": "https://knasta.cl/detail/falabella/141352672/x",
   "foto": "https://media.falabella.com/falabellaCL/141352672_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z"
+  "vence": "2026-12-25T23:00:04Z",
+  "colecciones": [
+   "Regalos para niños",
+   "Regalos para él"
+  ]
  },
  {
   "id": "zapatillas-running-hombre-negra-new-bala-54990",
@@ -455,7 +468,10 @@
   "knasta": "https://knasta.cl/detail/falabella/140769288/x",
   "foto": "https://media.falabella.com/falabellaCL/140769288_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z"
+  "vence": "2026-12-25T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "mochila-panalera-infanti-19990",
@@ -600,7 +616,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80730815/x",
   "foto": "https://media.falabella.com/falabellaCL/80730815_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z"
+  "vence": "2026-12-25T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "home-theaters-soundbar-subwoofer-bluetoo-54990",
@@ -784,7 +803,10 @@
   "knasta": "https://knasta.cl/detail/falabella/151348089/x",
   "foto": "https://media.falabella.com/falabellaCL/151348089_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z"
+  "vence": "2026-12-25T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "parlante-bluetooth-portatil-blik-bass400-129990",
@@ -806,7 +828,7 @@
  {
   "id": "mochila-para-notebook-city-beige-36990",
   "nombre": "Mochila Para Notebook City Beige",
-  "categoria": "Moda y accesorios",
+  "categoria": "Tecnología y gamer",
   "precio": 36990,
   "minimo": 31990,
   "habitual": 36990,
