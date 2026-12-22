@@ -1,24 +1,136 @@
 [
  {
+  "id": "zapatillas-gazelle-mujer-blanco-adidas-59990",
+  "nombre": "Zapatillas Gazelle Mujer Blanco Adidas",
+  "categoria": "Calzado",
+  "precio": 59990,
+  "minimo": 99990,
+  "habitual": 99990,
+  "veredicto": "compra",
+  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 62 días era $99.990.",
+  "link": "https://creators.falabella.com/-6sKg",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/140387896/Zapatillas-Gazelle/140548930",
+  "knasta": "https://knasta.cl/detail/falabella/140548930/x",
+  "foto": "https://media.falabella.com/falabellaCL/140548930_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
+ },
+ {
+  "id": "zapatilla-mujer-zapatillas-campus-00s-ca-59990",
+  "nombre": "Zapatilla Mujer ZAPATILLAS CAMPUS 00s Café Café Adidas",
+  "categoria": "Calzado",
+  "precio": 59990,
+  "minimo": 59990,
+  "habitual": 99990,
+  "veredicto": "compra",
+  "porque": "En su precio más bajo de los últimos 59 días y 40% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6sKh",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/152500969/zapatillas-urbano-campus-mujer/156519948",
+  "knasta": "https://knasta.cl/detail/falabella/156519948/x",
+  "foto": "https://media.falabella.com/falabellaCL/156519948_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
+ },
+ {
+  "id": "zapatillas-sambae-mujer-adidas-59990",
+  "nombre": "Zapatillas Sambae Mujer Adidas",
+  "categoria": "Calzado",
+  "precio": 59990,
+  "minimo": 59990,
+  "habitual": 99990,
+  "veredicto": "compra",
+  "porque": "En su precio más bajo de los últimos 62 días y 40% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6sKi",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/132168247/Zapatillas-Sambae/132168248",
+  "knasta": "https://knasta.cl/detail/falabella/132168248/x",
+  "foto": "https://media.falabella.com/falabellaCL/132168248_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
+ },
+ {
+  "id": "sandalia-mujer-hydro-moc-drift-gris-merr-24990",
+  "nombre": "Sandalia Mujer Hydro Moc Drift Gris Merrell",
+  "categoria": "Calzado",
+  "precio": 24990,
+  "minimo": 24990,
+  "habitual": 34990,
+  "veredicto": "compra",
+  "porque": "En su precio más bajo de los últimos 61 días y 29% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6sKj",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/156885352/sandalia-mujer-hydro-moc-drift-gris-merrell/156885359",
+  "knasta": "https://knasta.cl/detail/falabella/156885359/x",
+  "foto": "https://media.falabella.com/falabellaCL/156885359_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
+ },
+ {
+  "id": "zapatilla-ventura-hombre-azul-10-5-us-ca-44990",
+  "nombre": "Zapatilla Ventura Hombre Azul 10.5 US Caterpillar",
+  "categoria": "Calzado",
+  "precio": 44990,
+  "minimo": 44990,
+  "habitual": 59990,
+  "veredicto": "compra",
+  "porque": "En su precio más bajo de los últimos 62 días y 25% bajo su precio habitual.",
+  "link": "https://creators.falabella.com/-6sKk",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147170789/Zapatilla-Ventura-Hombre-Azul-CATERPILLAR/147170820",
+  "knasta": "https://knasta.cl/detail/falabella/147170820/x",
+  "foto": "https://media.falabella.com/falabellaCL/147170820_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
+ },
+ {
+  "id": "zapatilla-mujer-super-lowpro-morado-vans-33990",
+  "nombre": "Zapatilla Mujer Super Lowpro Morado Vans",
+  "categoria": "Calzado",
+  "precio": 33990,
+  "minimo": 29990,
+  "habitual": 54990,
+  "veredicto": "buen-precio",
+  "porque": "38% bajo su precio habitual de $54.990.",
+  "link": "https://creators.falabella.com/-6sKl",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/145638928/Zapatilla-Mujer-Super-Lowpro-Morado-VANS/145640775",
+  "knasta": "https://knasta.cl/detail/falabella/145640775/x",
+  "foto": "https://media.falabella.com/falabellaCL/145640775_01/w=400,h=400,fit=pad",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-26T23:00:03Z"
+ },
+ {
+  "id": "cartera-mujer-basement-11990",
+  "nombre": "Cartera Mujer Basement",
+  "categoria": "Moda y accesorios",
+  "precio": 11990,
+  "minimo": 9990,
+  "habitual": 13990,
+  "veredicto": "buen-precio",
+  "porque": "14% bajo su precio habitual de $13.990.",
+  "link": "https://creators.falabella.com/-6sKm",
+  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883809129/cartera-mujer-basement/883809131",
+  "knasta": "https://knasta.cl/detail/falabella/883809129/x",
+  "foto": "https://media.falabella.com/falabellaCL/883809131_1/w=400,h=400,fit=pad",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-26T23:00:03Z"
+ },
+ {
   "id": "audifonos-inalambricos-jbl-wave-buds-2-c-28890",
   "nombre": "Audífonos Inalámbricos JBL Wave Buds 2 con Bluetooth 5.3 y Cancelación de Ruido en Azul",
   "categoria": "Tecnología y gamer",
-  "precio": 28890,
+  "precio": 49990,
   "minimo": 31990,
   "habitual": 57159,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $31.990.",
+  "veredicto": "buen-precio",
+  "porque": "13% bajo su precio habitual de $57.159 (revisado hoy).",
   "link": "https://meli.la/1r7KwVr",
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-inalambricos-jbl-wave-buds-2-con-bluetooth-53-y-cancelacion-de-ruido-en-azul/p/MLC44895127",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC44895127/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_700372-MLA100007776481_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 26890
+    "precio": 47990
    }
   ],
   "colecciones": [
@@ -29,22 +141,22 @@
   "id": "audifonos-motorola-motobuds-150-in-ear-b-18107",
   "nombre": "Audifonos Motorola Motobuds 150 In Ear Bluetooth Tws Blanco",
   "categoria": "Tecnología y gamer",
-  "precio": 18107,
+  "precio": 18290,
   "minimo": 18990,
   "habitual": 34990,
   "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 88 días era $18.990.",
+  "porque": "48% bajo su precio habitual de $34.990 (revisado hoy).",
   "link": "https://meli.la/2QT39Mm",
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-motorola-motobuds-150-in-ear-bluetooth-tws-blanco/p/MLC23619789",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC23619789/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_697755-MLA99902907293_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 16107
+    "precio": 16290
    }
   ],
   "colecciones": [
@@ -64,8 +176,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17125558/Extractor-Verona-+-Aspirador-Nasal-Infanti/17125558",
   "knasta": "https://knasta.cl/detail/falabella/17125558/x",
   "foto": "https://media.falabella.com/falabellaCL/17125558_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -83,8 +195,19 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/115465079/Mochila-urbana-roma-22-litros-gris/115465082",
   "knasta": "https://knasta.cl/detail/falabella/115465079/x",
   "foto": "https://media.falabella.com/falabellaCL/115465082_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
+  "extra": {
+   "precio": 9490,
+   "texto": "con tarjeta CMR"
+  },
+  "pagos": [
+   {
+    "medio": "CMR",
+    "texto": "con tarjeta CMR",
+    "precio": 9490
+   }
+  ]
  },
  {
   "id": "mochila-zoo-skip-hop-13990",
@@ -99,29 +222,29 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142847166/Mochila-Zoo-Little-Leon-Skip-Hop/142847172",
   "knasta": "https://knasta.cl/detail/falabella/142847166/x",
   "foto": "https://media.falabella.com/falabellaCL/142847172_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "jbl-go-5-bt-speaker-white-blanco-33590",
   "nombre": "Jbl Go 5 Bt Speaker-white Blanco",
   "categoria": "Tecnología y gamer",
-  "precio": 33590,
+  "precio": 38590,
   "minimo": 39990,
   "habitual": 52990,
   "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 47 días era $39.990.",
+  "porque": "27% bajo su precio habitual de $52.990 (revisado hoy).",
   "link": "https://meli.la/1GQ4XcA",
   "tiendaUrl": "https://www.mercadolibre.cl/jbl-go-5-bt-speaker-white-blanco/p/MLC70169019",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC70169019/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_979093-MLA111142693850_052026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 31590
+    "precio": 36590
    }
   ]
  },
@@ -138,67 +261,41 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143056355/TERMO-MATERO-AQUA-CON-BOMBILLA-450ML/143056357",
   "knasta": "https://knasta.cl/detail/falabella/143056355/x",
   "foto": "https://media.falabella.com/falabellaCL/143056357_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
-  ]
- },
- {
-  "id": "parlante-bluetooth-jbl-grip-bt-violeta-h-43190",
-  "nombre": "Parlante Bluetooth JBL Grip BT Violeta Harman",
-  "categoria": "Tecnología y gamer",
-  "precio": 43190,
-  "minimo": 43390,
-  "habitual": 64990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 84 días era $43.390.",
-  "link": "https://meli.la/1KnTSGf",
-  "tiendaUrl": "https://www.mercadolibre.cl/parlante-bluetooth-jbl-grip-bt-violeta/p/MLC61405401",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC61405401/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_668151-MLA96227475444_102025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "pagos": [
-   {
-    "medio": "Mercado Pago",
-    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 41190
-   }
-  ],
-  "colecciones": [
-   "Regalos para adolescentes"
   ]
  },
  {
   "id": "parlante-bluetooth-jbl-on-the-go-essenti-191990",
   "nombre": "Parlante Bluetooth JBL On The Go Essential Portátil Negro",
   "categoria": "Tecnología y gamer",
-  "precio": 191990,
+  "precio": 239990,
   "minimo": 191190,
   "habitual": 288590,
-  "veredicto": "compra",
-  "porque": "En su precio más bajo de los últimos 89 días y 33% bajo su precio habitual.",
+  "veredicto": "buen-precio",
+  "porque": "17% bajo su precio habitual de $288.590 (revisado hoy).",
   "link": "https://meli.la/1aLYv36",
   "tiendaUrl": "https://www.mercadolibre.cl/parlante-bluetooth-jbl-on-the-go-essential-portatil-negro/p/MLC44714455",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC44714455/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_640569-MLA99471161014_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
-   "precio": 184990,
+   "precio": 232990,
    "texto": "con cupón"
   },
   "pagos": [
    {
     "medio": "Cupón",
     "texto": "con cupón",
-    "precio": 184990
+    "precio": 232990
    },
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 189990
+    "precio": 237990
    }
   ],
   "colecciones": [
@@ -218,8 +315,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/121722748/afeitadora-corporal-hydro-shave-siegen-sg-8300/121722749",
   "knasta": "https://knasta.cl/detail/falabella/121722748/x",
   "foto": "https://media.falabella.com/falabellaCL/121722749_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -228,22 +325,22 @@
   "id": "audifonos-bluetooth-jbl-tune-530-bt-viol-28890",
   "nombre": "Audifonos Bluetooth JBL Tune 530 BT Violeta",
   "categoria": "Tecnología y gamer",
-  "precio": 28890,
+  "precio": 33790,
   "minimo": 28890,
   "habitual": 42990,
-  "veredicto": "compra",
-  "porque": "En su precio más bajo de los últimos 90 días y 33% bajo su precio habitual.",
+  "veredicto": "buen-precio",
+  "porque": "21% bajo su precio habitual de $42.990 (revisado hoy).",
   "link": "https://meli.la/2su6YUo",
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-bluetooth-jbl-tune-530-bt-violeta/p/MLC69393461",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC69393461/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_822672-MLA100090339198_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 26890
+    "precio": 31790
    }
   ],
   "colecciones": [
@@ -263,8 +360,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80734928/set-2-cuchillos-santoku-ring-wayu/80734928",
   "knasta": "https://knasta.cl/detail/falabella/80734928/x",
   "foto": "https://media.falabella.com/falabellaCL/80734928_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -282,8 +379,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/156597958/poleron-adidas-hombre-chaqueta-deportiva-teamgeist-26-negro/157205504",
   "knasta": "https://knasta.cl/detail/falabella/157205504/x",
   "foto": "https://media.falabella.com/falabellaCL/157205504_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -301,8 +398,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143057084/TERMO-MATE-450-ML-SULPHUR/143057085",
   "knasta": "https://knasta.cl/detail/falabella/143057084/x",
   "foto": "https://media.falabella.com/falabellaCL/143057085_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -320,8 +417,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153270363/set-skincare-edicion-especial-2un/153270364",
   "knasta": "https://knasta.cl/detail/falabella/153270363/x",
   "foto": "https://media.falabella.com/falabellaCL/153270364_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "agenda-snoopy-cuaderno-planner-organizad-12990",
@@ -336,8 +433,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/149481915/Agenda-Snoopy-Cuaderno-Planner-Organizador-A5-Anillada/149481918",
   "knasta": "https://knasta.cl/detail/falabella/149481915/x",
   "foto": "https://media.falabella.com/falabellaCL/149481918_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -355,8 +452,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/120482945/vasos-con-bombilla-philips-avent-scf798-02/120482946",
   "knasta": "https://knasta.cl/detail/falabella/120482945/x",
   "foto": "https://media.falabella.com/falabellaCL/120482946_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -365,17 +462,17 @@
   "id": "auricular-inalambrico-jbl-endurance-run--25990",
   "nombre": "Auricular Inalámbrico Jbl Endurance Run 3 - Cover Company Color Blanco",
   "categoria": "Tecnología y gamer",
-  "precio": 25990,
+  "precio": 26990,
   "minimo": 26990,
   "habitual": 32790,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 90 días era $26.990.",
+  "veredicto": "buen-precio",
+  "porque": "18% bajo su precio habitual de $32.790 (revisado hoy).",
   "link": "https://meli.la/2ey2wXT",
   "tiendaUrl": "https://www.mercadolibre.cl/auricular-inalambrico-jbl-endurance-run-3-cover-company-color-blanco/p/MLC60210367",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC60210367/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_988422-MLA95351532881_102025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "set-de-6-cuchillos-juego-cuchillos-cocin-11900",
@@ -390,8 +487,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/123500280/Set-De-6-Cuchillos-Juego-Cuchillos-Cocina-Tijera-Pelador/123500281",
   "knasta": "https://knasta.cl/detail/falabella/123500280/x",
   "foto": "https://media.falabella.com/falabellaCL/123500281_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -409,8 +506,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-inalambricos-sony-pulse-elite-playstation-5-pcmac-color-negro/p/MLC35725883",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC35725883/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_878620-MLA114921053055_072026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -435,8 +532,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142849605/Zapatillas-Urbanas-Hombre-New-Balance-373-Azul/142849637",
   "knasta": "https://knasta.cl/detail/falabella/142849637/x",
   "foto": "https://media.falabella.com/falabellaCL/142849637_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -454,8 +551,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/16904019/Aspiradora-Junior-1516-1500-W-Thomas/16904019",
   "knasta": "https://knasta.cl/detail/falabella/16904019/x",
   "foto": "https://media.falabella.com/falabellaCL/16904019_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -473,8 +570,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143725963/termo-hervidor-5-0-th-tk50/143725964",
   "knasta": "https://knasta.cl/detail/falabella/143725963/x",
   "foto": "https://media.falabella.com/falabellaCL/143725964_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -492,8 +589,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/141352668/Short-Running-Hombre-New-Balance-Sport-Negro/141352672",
   "knasta": "https://knasta.cl/detail/falabella/141352672/x",
   "foto": "https://media.falabella.com/falabellaCL/141352672_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él",
    "Regalos para niños"
@@ -512,8 +609,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/140769281/Zapatillas-Running-Hombre-New-Balance-Negra/140769288",
   "knasta": "https://knasta.cl/detail/falabella/140769288/x",
   "foto": "https://media.falabella.com/falabellaCL/140769288_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -531,8 +628,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/133603502/Mochila-Panalera-Open-Floral-Infanti/133603503",
   "knasta": "https://knasta.cl/detail/falabella/133603502/x",
   "foto": "https://media.falabella.com/falabellaCL/133603503_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "mesa-plegable-blanca-180cm-tipo-maleta-h-39990",
@@ -547,8 +644,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/135914054/Mesa-Plegable-Blanca-180cm-tipo-Maleta-Home-Design/135914055",
   "knasta": "https://knasta.cl/detail/falabella/135914054/x",
   "foto": "https://media.falabella.com/falabellaCL/135914055_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -566,8 +663,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/lego-editions-trofeo-oficial-de-la-copa-mundial-fifa-43020/p/MLC62775758",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC62775758/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_894462-MLA99707860200_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -576,22 +673,22 @@
   "id": "jbl-headphones-endurance-run-3-black-neg-26990",
   "nombre": "Jbl Headphones Endurance Run 3 Black Negro",
   "categoria": "Tecnología y gamer",
-  "precio": 26990,
+  "precio": 28890,
   "minimo": 19190,
   "habitual": 33690,
   "veredicto": "buen-precio",
-  "porque": "20% bajo su precio habitual de $33.690.",
+  "porque": "14% bajo su precio habitual de $33.690 (revisado hoy).",
   "link": "https://meli.la/1mQJ5KL",
   "tiendaUrl": "https://www.mercadolibre.cl/jbl-headphones-endurance-run-3-black-negro/p/MLC59873834",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC59873834/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_918711-MLA100698005717_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 24990
+    "precio": 26890
    }
   ]
  },
@@ -608,8 +705,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/parlante-bluetooth-sleve-basslinex-pro-120w-portatil-con-luces-led-y-resistencia-al-agua/p/MLC68912623",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC68912623/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_641562-MLA115989761255_082026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
    "precio": 82990,
    "texto": "con cupón"
@@ -643,8 +740,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/soporte-plegable-portatil-mesa-plegable-soporte-para-laptop-color-azul/p/MLC37267521",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC37267521/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_669911-MLU76488673398_052024-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -669,8 +766,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80730674/poleron-deportivo-hombre-marmot/80730815",
   "knasta": "https://knasta.cl/detail/falabella/80730815/x",
   "foto": "https://media.falabella.com/falabellaCL/80730815_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -688,8 +785,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/home-theaters-soundbar-subwoofer-bluetooth-aiwa-aw-sbh16-color-negro/p/MLC44122007",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC44122007/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_943219-MLA99916773105_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
    "precio": 47990,
    "texto": "con cupón"
@@ -720,8 +817,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/anua-niacinamida-10-txa-4-30ml-anti-manchas-poros-y-tono-uniforme/p/MLC51147722",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC51147722/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_718399-MLA115537834158_082026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -743,8 +840,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-inalambricos-con-noise-cancelling-wh-1000xm5-color-plata/p/MLC19176888",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC19176888/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_758783-MLA100070966011_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -769,8 +866,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/140891039/Vaso-Cereal-Silicona-Olive/140891040",
   "knasta": "https://knasta.cl/detail/falabella/140891039/x",
   "foto": "https://media.falabella.com/falabellaCL/140891040_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -788,8 +885,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/smart-tv-iffalcon-roku-tv-40-fhd-s45ar/p/MLC76150151",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC76150151/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_681720-MLA115399747269_072026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
    "precio": 139990,
    "texto": "con cupón"
@@ -808,51 +905,6 @@
   ]
  },
  {
-  "id": "audifonos-bluetooth-jbl-tune-flex-2-tws--57890",
-  "nombre": "Audifonos Bluetooth JBL Tune Flex 2 TWS Violeta",
-  "categoria": "Tecnología y gamer",
-  "precio": 57890,
-  "minimo": 52790,
-  "habitual": 64990,
-  "veredicto": "buen-precio",
-  "porque": "11% bajo su precio habitual de $64.990.",
-  "link": "https://meli.la/1EiLC5W",
-  "tiendaUrl": "https://www.mercadolibre.cl/audifonos-bluetooth-jbl-tune-flex-2-tws-violeta/p/MLC47302826",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC47302826/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_751450-MLA99963862809_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
-  "pagos": [
-   {
-    "medio": "Mercado Pago",
-    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 55890
-   }
-  ],
-  "colecciones": [
-   "Regalos para adolescentes"
-  ]
- },
- {
-  "id": "masa-moldeable-play-doh-el-dentista-brom-17462",
-  "nombre": "Masa Moldeable Play Doh El Dentista Bromista 454g 3+",
-  "categoria": "Niños y juguetes",
-  "precio": 17462,
-  "minimo": 18990,
-  "habitual": 19458,
-  "veredicto": "buen-precio",
-  "porque": "10% bajo su precio habitual de $19.458.",
-  "link": "https://meli.la/25tBriv",
-  "tiendaUrl": "https://www.mercadolibre.cl/masa-moldeable-play-doh-el-dentista-bromista-454g-3/p/MLC23574767",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC23574767/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_637625-MLA99444150298_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
-  "colecciones": [
-   "Regalos para niños"
-  ]
- },
- {
   "id": "polera-deportiva-hombre-2xl-haka-honu-17990",
   "nombre": "Polera Deportiva Hombre 2XL Haka Honu",
   "categoria": "Deporte y aire libre",
@@ -865,8 +917,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151348088/polera-hombre-polo-blanco-haka-honu/151348089",
   "knasta": "https://knasta.cl/detail/falabella/151348089/x",
   "foto": "https://media.falabella.com/falabellaCL/151348089_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-25T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -875,7 +927,7 @@
   "id": "parlante-bluetooth-portatil-blik-bass400-129990",
   "nombre": "Parlante Bluetooth Portátil Blik Bass400 160w Ipx7 Color Negro",
   "categoria": "Tecnología y gamer",
-  "precio": 129990,
+  "precio": 149391,
   "minimo": 98990,
   "habitual": 134990,
   "veredicto": "espera",
@@ -884,18 +936,25 @@
   "tiendaUrl": "https://www.mercadolibre.cl/parlante-bluetooth-portatil-blik-bass400-160w-ipx7-color-negro/p/MLC42135823",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC42135823/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_610934-MLA118463316835_092026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 103990,
   "colecciones": [
    "Regalos para adolescentes"
+  ],
+  "pagos": [
+   {
+    "medio": "Mercado Pago",
+    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
+    "precio": 147391
+   }
   ]
  },
  {
   "id": "mochila-para-notebook-city-beige-36990",
   "nombre": "Mochila Para Notebook City Beige",
   "categoria": "Tecnología y gamer",
-  "precio": 36990,
+  "precio": 35590,
   "minimo": 31990,
   "habitual": 36990,
   "veredicto": "espera",
@@ -904,9 +963,16 @@
   "tiendaUrl": "https://www.mercadolibre.cl/mochila-para-notebook-city-beige-17/p/MLC36574490",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC36574490/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_832523-MLA99435892712_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
-  "objetivo": 32990
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
+  "objetivo": 32990,
+  "pagos": [
+   {
+    "medio": "Mercado Pago",
+    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
+    "precio": 33590
+   }
+  ]
  },
  {
   "id": "audifonos-bluetooth-inalambricos-over-ea-15990",
@@ -921,11 +987,18 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-bluetooth-inalambricos-over-ear-wavepro-black-color-negro/p/MLC45845729",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC45845729/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_904088-MLA95735131674_102025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 13590,
   "colecciones": [
    "Regalos para adolescentes"
+  ],
+  "pagos": [
+   {
+    "medio": "Mercado Pago",
+    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
+    "precio": 13990
+   }
   ]
  },
  {
@@ -941,11 +1014,18 @@
   "tiendaUrl": "https://www.mercadolibre.cl/reproductor-mp3-mechen-d50-32gb-bluetooth-50-hifi-negro-con-radio-fm/p/MLC43853280",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC43853280/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_844788-MLA115120688360_082026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 35990,
   "colecciones": [
    "Regalos para los abuelos"
+  ],
+  "pagos": [
+   {
+    "medio": "Mercado Pago",
+    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
+    "precio": 38541
+   }
   ]
  },
  {
@@ -961,8 +1041,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/158227809/strandon-quitasol-140-naranjo/158227810",
   "knasta": "https://knasta.cl/detail/falabella/158227809/x",
   "foto": "https://media.falabella.com/falabellaCL/158227810_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -980,8 +1060,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/127339591/zapatilla-nike-hockey-vapor-drive-le/127339592",
   "knasta": "https://knasta.cl/detail/falabella/127339592/x",
   "foto": "https://media.falabella.com/falabellaCL/127339592_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "parka-hombre-landroamer-cafe-columbia-134990",
@@ -996,8 +1076,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/141544726/parka-hombre-landroamer-cafe-columbia/141547796",
   "knasta": "https://knasta.cl/detail/falabella/141547796/x",
   "foto": "https://media.falabella.com/falabellaCL/141547796_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -1006,17 +1086,17 @@
   "id": "short-mujer-hg-armour-bike-short-negro-u-17990",
   "nombre": "Short Mujer Hg Armour Bike Short Negro Under Armour",
   "categoria": "Moda y accesorios",
-  "precio": 17990,
+  "precio": 20990,
   "minimo": 14990,
   "habitual": 26990,
   "veredicto": "buen-precio",
-  "porque": "33% bajo su precio habitual de $26.990.",
+  "porque": "22% bajo su precio habitual de $26.990 (revisado hoy).",
   "link": "https://creators.falabella.com/-6s0k",
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/149091136/Short-Mujer-Hg-Armour-Bike-Short-Negro-UNDER-ARMOUR/149091137",
   "knasta": "https://knasta.cl/detail/falabella/149091137/x",
   "foto": "https://media.falabella.com/falabellaCL/149091137_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -1025,22 +1105,22 @@
   "id": "repisa-esquinera-flotante-5-niveles-mode-6537",
   "nombre": "Repisa Esquinera Flotante 5 Niveles Moderno Blanco Ahorro Espacio 85x25x20cm",
   "categoria": "Hogar y cocina",
-  "precio": 5657,
+  "precio": 5368,
   "minimo": 5990,
   "habitual": 8540,
   "veredicto": "buen-precio",
-  "porque": "Bajó a $5.657: 34% bajo su precio habitual de $8.540.",
+  "porque": "Bajó a $5.368: 37% bajo su precio habitual de $8.540.",
   "link": "https://meli.la/2MSySLW",
   "tiendaUrl": "https://www.mercadolibre.cl/repisa-esquinera-flotante-5-niveles-moderno-blanco-ahorro-espacio-85x25x20cm/p/MLC54114395",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC54114395/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_606360-MLA99602309498_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 3657
+    "precio": 3368
    }
   ],
   "colecciones": [
@@ -1060,8 +1140,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80602729/Hello-Kitty-Set-Construccion-3/80602729",
   "knasta": "https://knasta.cl/detail/falabella/80602729/x",
   "foto": "https://media.falabella.com/falabellaCL/80602729_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ],
@@ -1090,8 +1170,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17099108/Pack-De-6-Figuras-Hello-Kitty/17099108",
   "knasta": "https://knasta.cl/detail/falabella/17099108/x",
   "foto": "https://media.falabella.com/falabellaCL/17099108_2/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ],
@@ -1120,8 +1200,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17251418/Pack-De-5-Figuras-50-Aniver.-Hello-Kitty/17251418",
   "knasta": "https://knasta.cl/detail/falabella/17251418/x",
   "foto": "https://media.falabella.com/falabellaCL/17251418_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ],
@@ -1150,8 +1230,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17746584/boxer-hombre-jockey-pack-2-algodon-stretch-ropa-interior/17746585",
   "knasta": "https://knasta.cl/detail/falabella/17746585/x",
   "foto": "https://media.falabella.com/falabellaCL/17746585_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -1169,91 +1249,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142822111/casco-bicicleta-montrailer-naranja-talla-m-55-58cm/142822112",
   "knasta": "https://knasta.cl/detail/falabella/142822111/x",
   "foto": "https://media.falabella.com/falabellaCL/142822112_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
- },
- {
-  "id": "lentes-de-sol-modelo-acapulco-6990",
-  "nombre": "Lentes de sol modelo acapulco",
-  "categoria": "Moda y accesorios",
-  "precio": 6990,
-  "minimo": 7990,
-  "habitual": 9990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 64 días era $7.990.",
-  "link": "https://creators.falabella.com/-6rPH",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/112654060/Lentes-de-sol-modelo-acapulco/112654061",
-  "knasta": "https://knasta.cl/detail/falabella/112654060/x",
-  "foto": "https://media.falabella.com/falabellaCL/112654061_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Para el calor"
-  ]
- },
- {
-  "id": "lentes-de-sol-modelo-varadero-6990",
-  "nombre": "Lentes de sol modelo varadero",
-  "categoria": "Moda y accesorios",
-  "precio": 6990,
-  "minimo": 7990,
-  "habitual": 9990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 64 días era $7.990.",
-  "link": "https://creators.falabella.com/-6rPI",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/112654073/Lentes-de-sol-modelo-varadero/112654075",
-  "knasta": "https://knasta.cl/detail/falabella/112654073/x",
-  "foto": "https://media.falabella.com/falabellaCL/112654075_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Para el calor"
-  ]
- },
- {
-  "id": "lentes-de-sol-modelo-bali-6990",
-  "nombre": "Lentes de sol modelo bali",
-  "categoria": "Moda y accesorios",
-  "precio": 6990,
-  "minimo": 7990,
-  "habitual": 9990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 64 días era $7.990.",
-  "link": "https://creators.falabella.com/-6rPJ",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/112654056/Lentes-de-sol-modelo-bali/112654057",
-  "knasta": "https://knasta.cl/detail/falabella/112654056/x",
-  "foto": "https://media.falabella.com/falabellaCL/112654057_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Para el calor"
-  ]
- },
- {
-  "id": "juego-de-bloques-de-construccion-magneti-19690",
-  "nombre": "Juego De Bloques De Construcción Magnéticos 3d 100 Piezas Versión Del Personaje",
-  "categoria": "Niños y juguetes",
-  "precio": 19960,
-  "minimo": 23480,
-  "habitual": 25980,
-  "veredicto": "compra",
-  "porque": "23% bajo su precio habitual de $25.980 (revisado hoy).",
-  "link": "https://meli.la/2VVEyVc",
-  "tiendaUrl": "https://www.mercadolibre.cl/juego-de-bloques-de-construccion-magneticos-3d-100-piezas-version-del-personaje-1/p/MLC62806147",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC62806147/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_652181-MLC123594404595_122026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Regalos para niños"
-  ],
-  "pagos": [
-   {
-    "medio": "Mercado Pago",
-    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 17960
-   }
-  ]
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "cortez-zapatilla-urbana-mujer-cuero-blan-78990",
@@ -1268,29 +1265,10 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80815126/cortez-zapatilla-urbana-mujer-cuero-blanco-nike/80815159",
   "knasta": "https://knasta.cl/detail/falabella/80815159/x",
   "foto": "https://media.falabella.com/falabellaCL/80815159_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
-  ]
- },
- {
-  "id": "polera-hombre-azul-doo-australia-9990",
-  "nombre": "Polera Hombre Azul Doo Australia",
-  "categoria": "Moda y accesorios",
-  "precio": 9990,
-  "minimo": 9990,
-  "habitual": 14990,
-  "veredicto": "compra",
-  "porque": "En su precio más bajo de los últimos 58 días y 33% bajo su precio habitual.",
-  "link": "https://creators.falabella.com/-6r41",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883858577/polera-hombre-doo-australia/883858592",
-  "knasta": "https://knasta.cl/detail/falabella/883858592/x",
-  "foto": "https://media.falabella.com/falabellaCL/883858592_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Regalos para él"
   ]
  },
  {
@@ -1306,72 +1284,40 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143447495/Zueco-Plataforma-Mujer-Crush-Clog-Beige-CROCS/143449097",
   "knasta": "https://knasta.cl/detail/falabella/143449097/x",
   "foto": "https://media.falabella.com/falabellaCL/143449097_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "hair-body-mist-la-vie-est-belle-vanille--24990",
   "nombre": "Hair & Body Mist La Vie Est Belle Vanille Nude 100 ml Lancôme",
   "categoria": "Belleza y perfumes",
-  "precio": 24990,
+  "precio": 29990,
   "minimo": 32970,
   "habitual": 33990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 58 días era $32.970.",
+  "veredicto": "buen-precio",
+  "porque": "12% bajo su precio habitual de $33.990 (revisado hoy).",
   "link": "https://meli.la/1p1qgWF",
   "tiendaUrl": "https://www.mercadolibre.cl/hair-body-mist-la-vie-est-belle-vanille-nude-100-ml-lancome/p/MLC75206972",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC75206972/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_677281-MLA113061306642_072026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
- },
- {
-  "id": "la-vie-est-belle-hair-body-mist-l-origin-24990",
-  "nombre": "La Vie Est Belle Hair & Body Mist L'Original 100ml Lancôme",
-  "categoria": "Belleza y perfumes",
-  "precio": 24990,
-  "minimo": 32970,
-  "habitual": 33650,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 70 días era $32.970.",
-  "link": "https://meli.la/1XWEM2i",
-  "tiendaUrl": "https://www.mercadolibre.cl/la-vie-est-belle-hair-body-mist-loriginal-100ml/p/MLC75337900",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC75337900/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_768075-MLA113139571072_072026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
- },
- {
-  "id": "zapatillas-forum-bold-stripes-blanco-adi-59990",
-  "nombre": "Zapatillas Forum Bold Stripes Blanco Adidas",
-  "categoria": "Calzado",
-  "precio": 59990,
-  "minimo": 69990,
-  "habitual": 79990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 58 días era $69.990.",
-  "link": "https://creators.falabella.com/-6r43",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/137537008/Zapatillas-Forum-Bold-Stripes/139004947",
-  "knasta": "https://knasta.cl/detail/falabella/139004947/x",
-  "foto": "https://media.falabella.com/falabellaCL/139004947_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "hair-body-mist-lanc-me-la-vie-est-belle--25990",
   "nombre": "Hair & Body Mist Lancôme La Vie Est Belle L'elixir 100ml",
   "categoria": "Belleza y perfumes",
-  "precio": 25990,
+  "precio": 29990,
   "minimo": 29990,
   "habitual": 33990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 72 días era $29.990.",
+  "veredicto": "buen-precio",
+  "porque": "12% bajo su precio habitual de $33.990 (revisado hoy).",
   "link": "https://meli.la/1CD5bmp",
   "tiendaUrl": "https://www.mercadolibre.cl/hair-body-mist-lancome-la-vie-est-belle-lelixir-100ml/p/MLC69119897",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC69119897/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_948145-MLA110264422822_052026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "alpargata-hombre-santa-cruz-cafe-crocs-48990",
@@ -1386,8 +1332,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/146862465/Alpargata-Hombre-Santa-Cruz-Mens-Cafe-CROCS/146865339",
   "knasta": "https://knasta.cl/detail/falabella/146865339/x",
   "foto": "https://media.falabella.com/falabellaCL/146865339_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -1405,8 +1351,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143775670/Zapatillas-adidas-Taekwondo/144583473",
   "knasta": "https://knasta.cl/detail/falabella/144583473/x",
   "foto": "https://media.falabella.com/falabellaCL/144583473_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "zapatilla-box-machomai-3-10-5-us-nike-79990",
@@ -1421,8 +1367,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142122466/ZAPATILLA-NIKE-BOX-MACHOMAI-3/142122469",
   "knasta": "https://knasta.cl/detail/falabella/142122469/x",
   "foto": "https://media.falabella.com/falabellaCL/142122469_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "botella-termica-710-ml-freesip-sunny-daz-20990",
@@ -1437,8 +1383,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883634005/botella-termica-710-ml-freesip-sunny-daze-owala/883634005",
   "knasta": "https://knasta.cl/detail/falabella/883634005/x",
   "foto": "https://media.falabella.com/falabellaCL/883634005_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -1456,8 +1402,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-sleve-pulse-anc-over-ear-con-cancelacion-de-ruido-activa-y-45-horas-de-bateria/p/MLC47700567",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC47700567/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_806114-MLA110689469376_052026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -1482,8 +1428,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/156885368/sandalia-hombre-hydro-moc-verde-merrell/156885383",
   "knasta": "https://knasta.cl/detail/falabella/156885383/x",
   "foto": "https://media.falabella.com/falabellaCL/156885383_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él",
    "Para el calor"
@@ -1502,29 +1448,29 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153371121/zapatilla-nike-savaleos-halterofilia/153371132",
   "knasta": "https://knasta.cl/detail/falabella/153371132/x",
   "foto": "https://media.falabella.com/falabellaCL/153371132_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "auriculares-inalambricos-motorola-xt800--28990",
   "nombre": "Auriculares Inalámbricos Motorola Xt800 Negro",
   "categoria": "Tecnología y gamer",
-  "precio": 27838,
+  "precio": 28990,
   "minimo": 29990,
   "habitual": 39504,
   "veredicto": "compra",
-  "porque": "Bajó a $27.838: 30% bajo su precio habitual de $39.504.",
+  "porque": "27% bajo su precio habitual de $39.504 (revisado hoy).",
   "link": "https://meli.la/2nShGZM",
   "tiendaUrl": "https://www.mercadolibre.cl/auriculares-inalambricos-motorola-xt800-negro/p/MLC51027765",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC51027765/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_912404-MLA99453301666_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 25838
+    "precio": 26990
    }
   ]
  },
@@ -1541,8 +1487,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-sleve-pulse-anc-over-ear-inalambricos-con-cancelacion-activa-de-ruido/p/MLC49744031",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC49744031/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_633034-MLA110689501520_052026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -1567,8 +1513,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17308540/Cartera-Mujer-Aldo/17308541",
   "knasta": "https://knasta.cl/detail/falabella/17308540/x",
   "foto": "https://media.falabella.com/falabellaCL/17308541_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -1586,8 +1532,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17614229/cartera-mujer-aldo/17614230",
   "knasta": "https://knasta.cl/detail/falabella/17614229/x",
   "foto": "https://media.falabella.com/falabellaCL/17614230_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -1605,13 +1551,13 @@
   "tiendaUrl": "https://www.mercadolibre.cl/parlante-jbl-charge-6-negro/p/MLC50444272",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC50444272/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_848110-MLA84883938534_052025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 159490
+    "precio": 157990
    }
   ],
   "colecciones": [
@@ -1631,8 +1577,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-bluetooth-inalambricos-blik-air500-lila/p/MLC78484742",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC78484742/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_829044-MLA115362092834_082026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 9790,
   "pagos": [
    {
@@ -1658,8 +1604,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/141001426/sombrilla-quitasol-para-coches-protector-uv-sombrilla/141001427",
   "knasta": "https://knasta.cl/detail/falabella/141001426/x",
   "foto": "https://media.falabella.com/falabellaCL/141001427_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -1677,8 +1623,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/149695042/Polerones-Urbano-Hombre/149695044",
   "knasta": "https://knasta.cl/detail/falabella/149695044/x",
   "foto": "https://media.falabella.com/falabellaCL/149695044_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -1687,17 +1633,17 @@
   "id": "perfume-mujer-id-le-l-eau-de-parfum-100m-95990",
   "nombre": "Perfume Mujer Idôle L'Eau De Parfum 100ml Lancôme",
   "categoria": "Belleza y perfumes",
-  "precio": 72740,
+  "precio": 95990,
   "minimo": 74990,
   "habitual": 110946,
   "veredicto": "buen-precio",
-  "porque": "Bajó a $72.740: 34% bajo su precio habitual de $110.946.",
+  "porque": "13% bajo su precio habitual de $110.946 (revisado hoy).",
   "link": "https://meli.la/2m6dwoc",
   "tiendaUrl": "https://www.mercadolibre.cl/perfume-mujer-idole-leau-de-parfum-100ml-lancome/p/MLC16202531",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC16202531/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_711354-MLA118506219227_092026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -1715,8 +1661,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/auto-musica-y-luces-rojo-playgro/p/MLC27606689",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC27606689/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_693538-MLA99463166570_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 51990,
   "colecciones": [
    "Regalos para niños"
@@ -1735,8 +1681,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/138917090/casco-bicicleta-airbreaker-negro-rojo-talla-s-51-55cm/138917091",
   "knasta": "https://knasta.cl/detail/falabella/138917090/x",
   "foto": "https://media.falabella.com/falabellaCL/138917091_03/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "casco-bicicleta-hud-y-negro-talla-m-54-5-56292",
@@ -1751,8 +1697,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142821983/casco-bicicleta-hud-y-negro-talla-m-54-58cm/142821984",
   "knasta": "https://knasta.cl/detail/falabella/142821983/x",
   "foto": "https://media.falabella.com/falabellaCL/142821984_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "casco-bicicleta-hud-y-blanco-brillante-t-56292",
@@ -1767,8 +1713,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142821975/casco-bicicleta-hud-y-blanco-brillante-talla-l-57-61cm/142821976",
   "knasta": "https://knasta.cl/detail/falabella/142821975/x",
   "foto": "https://media.falabella.com/falabellaCL/142821976_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "auriculares-jbl-gaming-quantum-120-jblqt-39990",
@@ -1783,8 +1729,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/auriculares-jbl-gaming-quantum-120-jblqtum120blkam-negro/p/MLC74696383",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC74696383/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_772886-MLA113970469497_062026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "rack-mancuernas-3-niveles-drb-86-sdfit-109990",
@@ -1799,8 +1745,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/117071540/Rack-Mancuernas-3-Niveles-DRB-86/117071541",
   "knasta": "https://knasta.cl/detail/falabella/117071540/x",
   "foto": "https://media.falabella.com/falabellaCL/117071541_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "audifonos-inalambrico-bluetooth-jbl-tune-48190",
@@ -1815,8 +1761,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-inalambrico-bluetooth-jbl-tune-730-bt-negro/p/MLC63948159",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC63948159/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_831080-MLA103471866760_012026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -1832,27 +1778,36 @@
   "id": "parlante-harman-kardon-onyx-9-studio-neg-144690",
   "nombre": "Parlante Harman Kardon Onyx 9 Studio Negro",
   "categoria": "Tecnología y gamer",
-  "precio": 169990,
+  "precio": 167990,
   "minimo": 164990,
   "habitual": 199990,
   "veredicto": "buen-precio",
-  "porque": "Bajó a $169.990: 15% bajo su precio habitual de $199.990.",
+  "porque": "Bajó a $167.990: 16% bajo su precio habitual de $199.990.",
   "link": "https://meli.la/1hCUDWh",
   "tiendaUrl": "https://www.mercadolibre.cl/parlante-harman-kardon-onyx-9-studio-negro/p/MLC53814834",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC53814834/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_863127-MLA100008025901_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
+   {
+    "medio": "Cupón",
+    "texto": "con cupón",
+    "precio": 160990
+   },
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 169183
+    "precio": 165990
    }
   ],
   "colecciones": [
    "Regalos para adolescentes"
-  ]
+  ],
+  "extra": {
+   "precio": 160990,
+   "texto": "con cupón"
+  }
  },
  {
   "id": "audifonos-deportivos-bluetooth-jbl-endur-96490",
@@ -1867,8 +1822,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-deportivos-bluetooth-jbl-endurance-zone-negro/p/MLC59613801",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC59613801/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_938518-MLA100042976471_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -1884,31 +1839,31 @@
   "id": "anker-soundcore-audifonos-space-one-inal-63028",
   "nombre": "Anker Soundcore Audífonos Space One, Inalámbricos, Bluetooth, Cancelación de Ruido Activa,",
   "categoria": "Tecnología y gamer",
-  "precio": 63028,
+  "precio": 61137,
   "minimo": 63028,
   "habitual": 79990,
   "veredicto": "compra",
-  "porque": "En su precio más bajo de los últimos 89 días y 21% bajo su precio habitual.",
+  "porque": "Bajó a $61.137: 24% bajo su precio habitual de $79.990.",
   "link": "https://meli.la/2KXcjA8",
   "tiendaUrl": "https://www.mercadolibre.cl/anker-soundcore-audifonos-space-one-inalambricos-bluetooth-cancelacion-de-ruido-activa-bluetooth-53-sonido-hi-res-inalambrico-autonomia-de-40h-con-anc-55h-sin-anc/p/MLC29041007",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC29041007/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_844587-MLU78309474449_082024-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "extra": {
-   "precio": 60028,
+   "precio": 58137,
    "texto": "con cupón por seguir a la tienda"
   },
   "pagos": [
    {
     "medio": "Cupón",
     "texto": "con cupón por seguir a la tienda",
-    "precio": 60028
+    "precio": 58137
    },
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 61028
+    "precio": 59137
    }
   ],
   "colecciones": [
@@ -1919,22 +1874,22 @@
   "id": "auriculares-in-ear-inalambricos-aiwa-awt-14990",
   "nombre": "Auriculares In-ear Inalámbricos Aiwa Awtwsg50ancw Noise Cancelling Blanco",
   "categoria": "Tecnología y gamer",
-  "precio": 14540,
+  "precio": 14990,
   "minimo": 14990,
   "habitual": 18990,
   "veredicto": "compra",
-  "porque": "Bajó a $14.540: 23% bajo su precio habitual de $18.990.",
+  "porque": "21% bajo su precio habitual de $18.990 (revisado hoy).",
   "link": "https://meli.la/2a5z3oJ",
   "tiendaUrl": "https://www.mercadolibre.cl/auriculares-in-ear-inalambricos-aiwa-awtwsg50ancw-noise-cancelling-blanco/p/MLC42426357",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC42426357/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_860018-MLA99368013910_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 12540
+    "precio": 12990
    }
   ]
  },
@@ -1951,8 +1906,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/parlante-bluetooth-sleve-boom-plus-portatil-20w-resistente-agua-gps-auracast-multiconexion-app-customax-12h-usb-c-negro/p/MLC64881120",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC64881120/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_935941-MLA114627399054_082026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 17790,
   "pagos": [
    {
@@ -1978,8 +1933,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/ventilador-tornado-pro-20-th-20bns-3/p/MLC60968584",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC60968584/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_872087-MLA99480096610_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 67990,
   "colecciones": [
    "Para la casa",
@@ -2006,8 +1961,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/148585304/Camara-De-Seguridad-Bullet-2C-3mp-Imou-Color-Blanco/148585305",
   "knasta": "https://knasta.cl/detail/falabella/148585304/x",
   "foto": "https://media.falabella.com/falabellaCL/148585305_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "perfume-mujer-new-gotas-de-color-edt-100-20990",
@@ -2022,8 +1977,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/1852011/perfume-mujer-new-gotas-de-color-edt-100-ml-agatha-ruiz-de-la-prada/1852011",
   "knasta": "https://knasta.cl/detail/falabella/1852011/x",
   "foto": "https://media.falabella.com/falabellaCL/1852011_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2041,8 +1996,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/146870219/Camara-De-Seguridad-Bullet-2e-3mp-Imou-Color-Blanco/146870220",
   "knasta": "https://knasta.cl/detail/falabella/146870219/x",
   "foto": "https://media.falabella.com/falabellaCL/146870220_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "cartera-bandolera-mujer-xtrem-13990",
@@ -2057,8 +2012,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147086842/Cartera-Bandolera-de-Mujer-Xtrem-Weekend-3XT-Beige-S/147086843",
   "knasta": "https://knasta.cl/detail/falabella/147086842/x",
   "foto": "https://media.falabella.com/falabellaCL/147086843_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2076,8 +2031,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/112965686/Aspiradora-Thomas-TH-1022C/112965688",
   "knasta": "https://knasta.cl/detail/falabella/112965686/x",
   "foto": "https://media.falabella.com/falabellaCL/112965688_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -2095,8 +2050,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/141101112/Camara-De-Seguridad-Bullet-2e-5mp-Imou-Color-Blanco/141101113",
   "knasta": "https://knasta.cl/detail/falabella/141101112/x",
   "foto": "https://media.falabella.com/falabellaCL/141101113_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "aspiradora-de-mano-inalambrica-portatil--19900",
@@ -2111,8 +2066,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/137721282/aspiradora-de-mano-inalambrica-portatil-daewoo-davc8v-8v/137721283",
   "knasta": "https://knasta.cl/detail/falabella/137721282/x",
   "foto": "https://media.falabella.com/falabellaCL/137721283_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -2130,8 +2085,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/145568947/Bicicleta-De-Equilibrio-Aprendizaje-Nino-Roja/145568948",
   "knasta": "https://knasta.cl/detail/falabella/145568947/x",
   "foto": "https://media.falabella.com/falabellaCL/145568948_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -2149,8 +2104,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/16741462/Carteras-Mujer-Aldo/16741463",
   "knasta": "https://knasta.cl/detail/falabella/16741462/x",
   "foto": "https://media.falabella.com/falabellaCL/16741463_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2159,17 +2114,17 @@
   "id": "polera-de-pijama-mujer-negro-flores-5190",
   "nombre": "Polera De Pijama Mujer Negro Flores",
   "categoria": "Moda y accesorios",
-  "precio": 5190,
+  "precio": 3490,
   "minimo": 6490,
   "habitual": 6490,
   "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 54 días era $6.490.",
+  "porque": "Bajó a $3.490: 46% bajo su precio habitual de $6.490.",
   "link": "https://creators.falabella.com/-6q9o",
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/16494378/Polera-De-Pijama-Mujer-Flores/16494380",
   "knasta": "https://knasta.cl/detail/falabella/16494380/x",
   "foto": "https://media.falabella.com/falabellaCL/16494380_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2187,27 +2142,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147086744/Cartera-Bandolera-de-Mujer-Xtrem-Weekend-3XT-Negro-S/147086745",
   "knasta": "https://knasta.cl/detail/falabella/147086744/x",
   "foto": "https://media.falabella.com/falabellaCL/147086745_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Regalos para ella"
-  ]
- },
- {
-  "id": "perfume-mujer-yes-i-am-edp-50ml-cacharel-39990",
-  "nombre": "Perfume Mujer Yes I Am Edp 50Ml Cacharel",
-  "categoria": "Belleza y perfumes",
-  "precio": 34990,
-  "minimo": 46990,
-  "habitual": 49990,
-  "veredicto": "compra",
-  "porque": "Bajó a $34.990: 30% bajo su precio habitual de $49.990.",
-  "link": "https://creators.falabella.com/-6q9u",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/50168153/Perfume-Mujer-Yes-I-Am-Edp-50Ml-Cacharel/50168153",
-  "knasta": "https://knasta.cl/detail/falabella/50168153/x",
-  "foto": "https://media.falabella.com/falabellaCL/50168153_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2225,8 +2161,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/50119887/Perfume-Mujer-Pour-Femme-Edp-150Ml-Moncler/50119887",
   "knasta": "https://knasta.cl/detail/falabella/50119887/x",
   "foto": "https://media.falabella.com/falabellaCL/50119887_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2244,8 +2180,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/121409187/mochila-porta-notebook-grande-giuseppe-azul-oscuro/121409188",
   "knasta": "https://knasta.cl/detail/falabella/121409187/x",
   "foto": "https://media.falabella.com/falabellaCL/121409188_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -2263,8 +2199,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/121394119/mochila-porta-notebook-grande-giuseppe-negro/121394121",
   "knasta": "https://knasta.cl/detail/falabella/121394119/x",
   "foto": "https://media.falabella.com/falabellaCL/121394121_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -2282,29 +2218,10 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/116225995/mochila-porta-notebook-grande-raul-verde-oliva/116225998",
   "knasta": "https://knasta.cl/detail/falabella/116225995/x",
   "foto": "https://media.falabella.com/falabellaCL/116225998_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
-  ]
- },
- {
-  "id": "aspiradora-manual-vch2-karcher-39990",
-  "nombre": "ASPIRADORA MANUAL VCH2 Karcher",
-  "categoria": "Hogar y cocina",
-  "precio": 39990,
-  "minimo": 37990,
-  "habitual": 49990,
-  "veredicto": "buen-precio",
-  "porque": "20% bajo su precio habitual de $49.990.",
-  "link": "https://creators.falabella.com/-6q9I",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143699097/aspiradora-manual-vch2/143699098",
-  "knasta": "https://knasta.cl/detail/falabella/143699097/x",
-  "foto": "https://media.falabella.com/falabellaCL/143699098_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
-  "colecciones": [
-   "Para la casa"
   ]
  },
  {
@@ -2320,8 +2237,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/14986972/Crear-Y-Disena-Peppa-Pig-Play-Doh/14986972",
   "knasta": "https://knasta.cl/detail/falabella/14986972/x",
   "foto": "https://media.falabella.com/falabellaCL/14986972_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ],
@@ -2350,8 +2267,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80652711/flores-play-doh/80652711",
   "knasta": "https://knasta.cl/detail/falabella/80652711/x",
   "foto": "https://media.falabella.com/falabellaCL/80652711_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ],
@@ -2380,8 +2297,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80697084/play-doh-disney-junior-stamp-a-stamp-and-go/80697084",
   "knasta": "https://knasta.cl/detail/falabella/80697084/x",
   "foto": "https://media.falabella.com/falabellaCL/80697084_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ],
@@ -2410,8 +2327,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883819018/cartera-mujer-basement/883819019",
   "knasta": "https://knasta.cl/detail/falabella/883819018/x",
   "foto": "https://media.falabella.com/falabellaCL/883819019_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2429,8 +2346,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/152221777/zapatilla-urbana-unisex-upland-blanco-vans/152221781",
   "knasta": "https://knasta.cl/detail/falabella/152221781/x",
   "foto": "https://media.falabella.com/falabellaCL/152221781_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "botella-termica-1000ml-zola-blanco-zola--16990",
@@ -2445,8 +2362,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/132063749/Botella-Termica-1000ml-Zola-Blanco/132063750",
   "knasta": "https://knasta.cl/detail/falabella/132063749/x",
   "foto": "https://media.falabella.com/falabellaCL/132063750_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ],
@@ -2475,8 +2392,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/152350027/botella-termica-ninos-barbie-450ml-acero-inox-uma/152350029",
   "knasta": "https://knasta.cl/detail/falabella/152350027/x",
   "foto": "https://media.falabella.com/falabellaCL/152350029_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños",
    "Para el calor"
@@ -2495,8 +2412,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/140395792/juego-de-mesa-tablero-chino/140395793",
   "knasta": "https://knasta.cl/detail/falabella/140395792/x",
   "foto": "https://media.falabella.com/falabellaCL/140395793_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -2514,8 +2431,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/155971917/set-de-coche-de-munecas-3-en-1-infanti/155971918",
   "knasta": "https://knasta.cl/detail/falabella/155971917/x",
   "foto": "https://media.falabella.com/falabellaCL/155971918_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ],
@@ -2544,8 +2461,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/126628712/Patines-Lineales-Rosado-Ajustables-Talla-M/126628713",
   "knasta": "https://knasta.cl/detail/falabella/126628712/x",
   "foto": "https://media.falabella.com/falabellaCL/126628713_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "audifonos-bluetooth-32hrs-w64-hoco-19990",
@@ -2560,8 +2477,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153339116/audifonos-bluetooth-32hrs-w64-hoco/153339117",
   "knasta": "https://knasta.cl/detail/falabella/153339116/x",
   "foto": "https://media.falabella.com/falabellaCL/153339117_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "extra": {
    "precio": 18990,
    "texto": "con tarjeta CMR"
@@ -2590,27 +2507,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80052734/Set-ISDIN-Fotoprotector-Fusion-Water-Magic-Color-Medium-SPF50-50-ml-+-Protector-Labial-SPF50+-4-g/80052734",
   "knasta": "https://knasta.cl/detail/falabella/80052734/x",
   "foto": "https://media.falabella.com/falabellaCL/80052734_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
-  "colecciones": [
-   "Regalos para ella"
-  ]
- },
- {
-  "id": "protector-labial-hidratante-weleda-6020",
-  "nombre": "Protector Labial Hidratante Weleda",
-  "categoria": "Belleza y perfumes",
-  "precio": 6020,
-  "minimo": 5590,
-  "habitual": 8600,
-  "veredicto": "buen-precio",
-  "porque": "30% bajo su precio habitual de $8.600.",
-  "link": "https://creators.falabella.com/-6m18",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/140675734/Protector-Labial-Everon/140675735",
-  "knasta": "https://knasta.cl/detail/falabella/140675734/x",
-  "foto": "https://media.falabella.com/falabellaCL/140675735_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -2628,27 +2526,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80715227/barbie-deluxe-style-muneca/80715227",
   "knasta": "https://knasta.cl/detail/falabella/80715227/x",
   "foto": "https://media.falabella.com/falabellaCL/80715227_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
-  "colecciones": [
-   "Regalos para niños"
-  ]
- },
- {
-  "id": "masas-tubo-de-fiesta-play-doh-5990",
-  "nombre": "Masas - Tubo de Fiesta Play Doh",
-  "categoria": "Niños y juguetes",
-  "precio": 5990,
-  "minimo": 4990,
-  "habitual": 7990,
-  "veredicto": "buen-precio",
-  "porque": "25% bajo su precio habitual de $7.990.",
-  "link": "https://creators.falabella.com/-6m19",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/6974653/masas-play-doh-tubo-de-fiesta/6974653",
-  "knasta": "https://knasta.cl/detail/falabella/6974653/x",
-  "foto": "https://media.falabella.com/falabellaCL/6974653_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -2666,8 +2545,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80697085/play-doh-set-de-almacenamiento/80697085",
   "knasta": "https://knasta.cl/detail/falabella/80697085/x",
   "foto": "https://media.falabella.com/falabellaCL/80697085_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -2685,8 +2564,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80530068/audifonos-bluetooth-galaxy-buds-core-sm-r410nzkalta-samsung/80530069",
   "knasta": "https://knasta.cl/detail/falabella/80530068/x",
   "foto": "https://media.falabella.com/falabellaCL/80530069_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para adolescentes"
   ]
@@ -2704,8 +2583,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143445108/PATINES-HOOK-POWER-GREEN-XS-(27-30)/143445109",
   "knasta": "https://knasta.cl/detail/falabella/143445108/x",
   "foto": "https://media.falabella.com/falabellaCL/143445109_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "juego-de-mesa-carrera-espacial-toyng-8990",
@@ -2720,8 +2599,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143078269/juego-de-mesa-carrera-espacial/143078270",
   "knasta": "https://knasta.cl/detail/falabella/143078269/x",
   "foto": "https://media.falabella.com/falabellaCL/143078270_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -2739,8 +2618,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151588206/sandalia-chala-casual-moda-confort-hebilla-mujer-weide-lt131/151588224",
   "knasta": "https://knasta.cl/detail/falabella/151588224/x",
   "foto": "https://media.falabella.com/falabellaCL/151588224_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella",
    "Para el calor"
@@ -2759,8 +2638,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/117541871/juguete-bebe-clip-n-play-travel-arch-6368-infantino/117541875",
   "knasta": "https://knasta.cl/detail/falabella/117541871/x",
   "foto": "https://media.falabella.com/falabellaCL/117541875_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -2778,8 +2657,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/117024916/Robot-Aspiradora-Osoji-D870/117024917",
   "knasta": "https://knasta.cl/detail/falabella/117024916/x",
   "foto": "https://media.falabella.com/falabellaCL/117024917_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
    "precio": 94990,
    "texto": "con tarjeta CMR"
@@ -2808,8 +2687,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/110625220/Audifonos-Bluetooth-Shokz-OpenMove-Slate-Grey/110625221",
   "knasta": "https://knasta.cl/detail/falabella/110625220/x",
   "foto": "https://media.falabella.com/falabellaCL/110625221_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
    "precio": 56990,
    "texto": "con tarjeta CMR"
@@ -2838,8 +2717,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153619709/pack-3-sarten-20-24-y-28-cm-set-de-sartenes-ceramicos/153619710",
   "knasta": "https://knasta.cl/detail/falabella/153619709/x",
   "foto": "https://media.falabella.com/falabellaCL/153619710_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
    "precio": 60990,
    "texto": "con tarjeta CMR"
@@ -2868,8 +2747,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/148021239/Quitasol-Sombrilla-De-Playa-Terrazas-Exterior-18M/148021240",
   "knasta": "https://knasta.cl/detail/falabella/148021239/x",
   "foto": "https://media.falabella.com/falabellaCL/148021240_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -2887,8 +2766,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/141455571/Contigo-Botella-Termica-Matterhorn-591ML-Chardonnay/141455572",
   "knasta": "https://knasta.cl/detail/falabella/141455571/x",
   "foto": "https://media.falabella.com/falabellaCL/141455572_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -2906,8 +2785,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/150180511/aspiradora-robot-ut-ibotpro-b-ursus-trotter/150180512",
   "knasta": "https://knasta.cl/detail/falabella/150180511/x",
   "foto": "https://media.falabella.com/falabellaCL/150180512_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -2925,8 +2804,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/138314331/Sello-Tela-Ventana-de-Aire-Acondicionado-Portatil/138314332",
   "knasta": "https://knasta.cl/detail/falabella/138314331/x",
   "foto": "https://media.falabella.com/falabellaCL/138314332_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa",
    "Para el calor"
@@ -2945,8 +2824,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17681945/sandalia-hombre-cafe-clarks/17681947",
   "knasta": "https://knasta.cl/detail/falabella/17681947/x",
   "foto": "https://media.falabella.com/falabellaCL/17681947_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él",
    "Para el calor"
@@ -2965,8 +2844,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151771371/sandalia-chala-casual-plataforma-hebilla-mujer-weide-you529/151771400",
   "knasta": "https://knasta.cl/detail/falabella/151771400/x",
   "foto": "https://media.falabella.com/falabellaCL/151771400_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella",
    "Para el calor"
@@ -2985,8 +2864,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143876860/Audifonos-Bluetooth-Shokz-OpenComm2-2025/143876861",
   "knasta": "https://knasta.cl/detail/falabella/143876860/x",
   "foto": "https://media.falabella.com/falabellaCL/143876861_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "extra": {
    "precio": 149990,
    "texto": "con tarjeta CMR"
@@ -3015,8 +2894,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/152277224/mijia-smart-air-purifier-6-eu/152277225",
   "knasta": "https://knasta.cl/detail/falabella/152277224/x",
   "foto": "https://media.falabella.com/falabellaCL/152277225_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3034,8 +2913,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/141517015/juego-de-mesa-turisteando-chile/141517016",
   "knasta": "https://knasta.cl/detail/falabella/141517015/x",
   "foto": "https://media.falabella.com/falabellaCL/141517016_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -3053,8 +2932,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151599540/sandalia-chala-casual-plataforma-mujer-elegante-weide-lt136/151964830",
   "knasta": "https://knasta.cl/detail/falabella/151964830/x",
   "foto": "https://media.falabella.com/falabellaCL/151964830_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella",
    "Para el calor"
@@ -3073,29 +2952,10 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/138342436/Cafetera-Italiana-9-tazas/138342437",
   "knasta": "https://knasta.cl/detail/falabella/138342436/x",
   "foto": "https://media.falabella.com/falabellaCL/138342437_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
-  ]
- },
- {
-  "id": "juguete-muneca-kit-princesa-rosada-munec-10000",
-  "nombre": "Juguete Muñeca Kit Princesa Rosada + Muñeca Bebe Set Belleza",
-  "categoria": "Niños y juguetes",
-  "precio": 10000,
-  "minimo": 15000,
-  "habitual": 15000,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 80 días era $15.000.",
-  "link": "https://creators.falabella.com/-6m01",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/136871399/Juguete-Muneca-Kit-Princesa-Rosada-+-Muneca-Bebe-Set-Belleza/136871400",
-  "knasta": "https://knasta.cl/detail/falabella/136871399/x",
-  "foto": "https://media.falabella.com/falabellaCL/136871400_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Regalos para niños"
   ]
  },
  {
@@ -3111,8 +2971,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/137222722/Short-Mivek-Hombre-Gnomo/137222726",
   "knasta": "https://knasta.cl/detail/falabella/137222726/x",
   "foto": "https://media.falabella.com/falabellaCL/137222726_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -3130,8 +2990,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/117594881/Licuadora-Mischung-3/117594882",
   "knasta": "https://knasta.cl/detail/falabella/117594881/x",
   "foto": "https://media.falabella.com/falabellaCL/117594882_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3149,8 +3009,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80755686/licuadora-individual-ina-blast-black-ninja/80755686",
   "knasta": "https://knasta.cl/detail/falabella/80755686/x",
   "foto": "https://media.falabella.com/falabellaCL/80755686_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3168,8 +3028,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/140036179/Mouse-Meetion-Hera-G3330/140036180",
   "knasta": "https://knasta.cl/detail/falabella/140036179/x",
   "foto": "https://media.falabella.com/falabellaCL/140036180_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "balon-de-futbol-lego-139990",
@@ -3184,8 +3044,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80730988/balon-de-futbol-lego/80730988",
   "knasta": "https://knasta.cl/detail/falabella/80730988/x",
   "foto": "https://media.falabella.com/falabellaCL/80730988_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -3203,8 +3063,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151992875/purificador-de-aire-intelligent-pet/151992876",
   "knasta": "https://knasta.cl/detail/falabella/151992875/x",
   "foto": "https://media.falabella.com/falabellaCL/151992876_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3222,8 +3082,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/145543745/Alisador-de-Pelo-digital-Placas-de-Titanium-ONLYOU-WT015/145543746",
   "knasta": "https://knasta.cl/detail/falabella/145543745/x",
   "foto": "https://media.falabella.com/falabellaCL/145543746_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3241,8 +3101,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17422357/cafetera-de-capsula-dolce-gusto-genio-s-blanca-nescafe/17422357",
   "knasta": "https://knasta.cl/detail/falabella/17422357/x",
   "foto": "https://media.falabella.com/falabellaCL/17422357_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3260,8 +3120,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80626529/afeitadora-facial-y-corporal-sg-8300c-siegen/80626529",
   "knasta": "https://knasta.cl/detail/falabella/80626529/x",
   "foto": "https://media.falabella.com/falabellaCL/80626529_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -3270,17 +3130,17 @@
   "id": "purificador-de-aire-acquaria-79990",
   "nombre": "Purificador de Aire Acquaria",
   "categoria": "Hogar y cocina",
-  "precio": 79990,
+  "precio": 39990,
   "minimo": 69990,
   "habitual": 89990,
   "veredicto": "buen-precio",
-  "porque": "11% bajo su precio habitual de $89.990.",
+  "porque": "Bajó a $39.990: 56% bajo su precio habitual de $89.990.",
   "link": "https://creators.falabella.com/-6m0f",
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/122109732/purificador-de-aire-acquaria/122109733",
   "knasta": "https://knasta.cl/detail/falabella/122109732/x",
   "foto": "https://media.falabella.com/falabellaCL/122109733_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3298,8 +3158,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/116598098/Billetera-mujer-Bessie-naranja-KENNETH-COLE/116598101",
   "knasta": "https://knasta.cl/detail/falabella/116598098/x",
   "foto": "https://media.falabella.com/falabellaCL/116598101_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3317,8 +3177,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/120966282/WC-One-Piece-Domsa-Blanco-descarga-a-Piso/120966283",
   "knasta": "https://knasta.cl/detail/falabella/120966282/x",
   "foto": "https://media.falabella.com/falabellaCL/120966283_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3336,8 +3196,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/152446766/mochila-xtrem-zoe-3xt-s-verde-oliva/152446767",
   "knasta": "https://knasta.cl/detail/falabella/152446766/x",
   "foto": "https://media.falabella.com/falabellaCL/152446767_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3355,8 +3215,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80142155/Eclaire-EDP-100ml/80142155",
   "knasta": "https://knasta.cl/detail/falabella/80142155/x",
   "foto": "https://media.falabella.com/falabellaCL/80142155_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3374,8 +3234,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/156312941/pelota-adidas-unissex-starlancer-club-rosado/156312942",
   "knasta": "https://knasta.cl/detail/falabella/156312941/x",
   "foto": "https://media.falabella.com/falabellaCL/156312942_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "juego-mini-futbol-juguete-futbol-de-mesa-11290",
@@ -3390,8 +3250,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/144649493/Juego-Mini-Futbol-Juguete-Futbol-De-Mesa-Pelota/144649494",
   "knasta": "https://knasta.cl/detail/falabella/144649493/x",
   "foto": "https://media.falabella.com/falabellaCL/144649494_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -3409,8 +3269,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80848281/depiladora-skinpro-sense-usb-gama/80848281",
   "knasta": "https://knasta.cl/detail/falabella/80848281/x",
   "foto": "https://media.falabella.com/falabellaCL/80848281_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3428,8 +3288,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/148201785/traje-de-bano-halolux-multicolor-mujer-maui-and-sons/148201786",
   "knasta": "https://knasta.cl/detail/falabella/148201786/x",
   "foto": "https://media.falabella.com/falabellaCL/148201786_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella",
    "Para el calor"
@@ -3448,8 +3308,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/150957076/soplador-mini-ventilador-turbina-portatil/150957077",
   "knasta": "https://knasta.cl/detail/falabella/150957076/x",
   "foto": "https://media.falabella.com/falabellaCL/150957077_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa",
    "Para el calor"
@@ -3468,8 +3328,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/16670690/Microondas-Digital-MM28FB-28-litros-Mademsa/16670690",
   "knasta": "https://knasta.cl/detail/falabella/16670690/x",
   "foto": "https://media.falabella.com/falabellaCL/16670690_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3487,8 +3347,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/150753788/ventilador-portatil-3-en-1-luz-led-carga-usb-muro-escritorio-o-gancho/150753789",
   "knasta": "https://knasta.cl/detail/falabella/150753788/x",
   "foto": "https://media.falabella.com/falabellaCL/150753789_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa",
    "Para el calor"
@@ -3507,8 +3367,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/146556396/Sarten-Cuadrado-4-en-1-Hace-4/146556397",
   "knasta": "https://knasta.cl/detail/falabella/146556396/x",
   "foto": "https://media.falabella.com/falabellaCL/146556397_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3526,8 +3386,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/141015996/Estuche-Cartuchera-Escolar-Tubo-Snoopy/141015998",
   "knasta": "https://knasta.cl/detail/falabella/141015996/x",
   "foto": "https://media.falabella.com/falabellaCL/141015998_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3545,29 +3405,10 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/126916508/Sarten-24cm-Granito-Navy-Ilko/126916509",
   "knasta": "https://knasta.cl/detail/falabella/126916508/x",
   "foto": "https://media.falabella.com/falabellaCL/126916509_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
-  ]
- },
- {
-  "id": "bicicleta-sin-pedales-balance-casco-apre-49990",
-  "nombre": "Bicicleta sin pedales balance + Casco aprendizaje Equilibrio Rosado Freebe",
-  "categoria": "Niños y juguetes",
-  "precio": 49990,
-  "minimo": 59990,
-  "habitual": 89990,
-  "veredicto": "compra",
-  "porque": "Nunca lo habíamos visto tan barato: su mínimo anterior en 89 días era $59.990.",
-  "link": "https://creators.falabella.com/-6l0Z",
-  "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147516078/Bicicleta-sin-pedales-balance-+-Casco-aprendizaje-Equilibrio-Rosado/147516079",
-  "knasta": "https://knasta.cl/detail/falabella/147516078/x",
-  "foto": "https://media.falabella.com/falabellaCL/147516079_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
-  "colecciones": [
-   "Regalos para niños"
   ]
  },
  {
@@ -3583,8 +3424,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/4246708/secador-de-pelo-siegen-sg-3049-1800-w/4246708",
   "knasta": "https://knasta.cl/detail/falabella/4246708/x",
   "foto": "https://media.falabella.com/falabellaCL/4246708_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3602,8 +3443,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147930904/zapatos-hedgehog-3-mid-wp-mujer-rosado/147930908",
   "knasta": "https://knasta.cl/detail/falabella/147930908/x",
   "foto": "https://media.falabella.com/falabellaCL/147930908_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3621,8 +3462,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/111819054",
   "knasta": "https://knasta.cl/detail/falabella/111819054/x",
   "foto": "https://media.falabella.com/falabellaCL/111819056_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3640,8 +3481,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/110448053",
   "knasta": "https://knasta.cl/detail/falabella/110448053/x",
   "foto": "https://media.falabella.com/falabellaCL/110448054_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "polera-deportiva-ciclismo-hombre-ixs-19990",
@@ -3656,8 +3497,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/116858828",
   "knasta": "https://knasta.cl/detail/falabella/116858828/x",
   "foto": "https://media.falabella.com/falabellaCL/116858829_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -3675,8 +3516,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/113127284",
   "knasta": "https://knasta.cl/detail/falabella/113127284/x",
   "foto": "https://media.falabella.com/falabellaCL/113127285_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3694,8 +3535,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/154827042/polera-manga-corta-urbano-zne-hombre/154827682",
   "knasta": "https://knasta.cl/detail/falabella/154827682/x",
   "foto": "https://media.falabella.com/falabellaCL/154827682_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -3713,8 +3554,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/152547015/zapatillas-tenis-barricade-mujer/152594651",
   "knasta": "https://knasta.cl/detail/falabella/152594651/x",
   "foto": "https://media.falabella.com/falabellaCL/152594651_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3732,8 +3573,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147723287",
   "knasta": "https://knasta.cl/detail/falabella/147723287/x",
   "foto": "https://media.falabella.com/falabellaCL/147723288_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-20T23:00:02Z",
-  "vence": "2026-12-22T23:00:02Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3751,8 +3592,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883211012/Sandalia-Mujer-Negras-Sybilla/883211017",
   "knasta": "https://knasta.cl/detail/falabella/883211017/x",
   "foto": "https://media.falabella.com/falabellaCL/883211017_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella",
    "Para el calor"
@@ -3771,8 +3612,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/142339357",
   "knasta": "https://knasta.cl/detail/falabella/142339357/x",
   "foto": "https://media.falabella.com/falabellaCL/142339358_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3790,8 +3631,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/133317355",
   "knasta": "https://knasta.cl/detail/falabella/133317355/x",
   "foto": "https://media.falabella.com/falabellaCL/133317356_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3809,8 +3650,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/145508819",
   "knasta": "https://knasta.cl/detail/falabella/145508819/x",
   "foto": "https://media.falabella.com/falabellaCL/145509745_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3828,8 +3669,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/151588267/sandalia-tipo-chala-casual-eva-confort-mujer-weide-mj01/151588274",
   "knasta": "https://knasta.cl/detail/falabella/151588274/x",
   "foto": "https://media.falabella.com/falabellaCL/151588274_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella",
    "Para el calor"
@@ -3848,8 +3689,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/144934182",
   "knasta": "https://knasta.cl/detail/falabella/144934182/x",
   "foto": "https://media.falabella.com/falabellaCL/144934183_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -3867,8 +3708,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17466086/Sandalia-Mujer-Aldo/17466087",
   "knasta": "https://knasta.cl/detail/falabella/17466087/x",
   "foto": "https://media.falabella.com/falabellaCL/17466087_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella",
    "Para el calor"
@@ -3906,8 +3747,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/113146951",
   "knasta": "https://knasta.cl/detail/falabella/113146951/x",
   "foto": "https://media.falabella.com/falabellaCL/113146952_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3925,8 +3766,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/150698456",
   "knasta": "https://knasta.cl/detail/falabella/150698456/x",
   "foto": "https://media.falabella.com/falabellaCL/150698457_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -3944,8 +3785,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/126544471",
   "knasta": "https://knasta.cl/detail/falabella/126544471/x",
   "foto": "https://media.falabella.com/falabellaCL/126544472_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -3963,8 +3804,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/5667191",
   "knasta": "https://knasta.cl/detail/falabella/5667191/x",
   "foto": "https://media.falabella.com/falabellaCL/5667191_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -3973,17 +3814,17 @@
   "id": "hervidor-ut-hoch18w-ursus-trotter-29990",
   "nombre": "Hervidor Ut-Hoch18W Ursus Trotter",
   "categoria": "Hogar y cocina",
-  "precio": 28990,
+  "precio": 29990,
   "minimo": 27990,
   "habitual": 36990,
   "veredicto": "buen-precio",
-  "porque": "Bajó a $28.990: 22% bajo su precio habitual de $36.990.",
+  "porque": "19% bajo su precio habitual de $36.990 (revisado hoy).",
   "link": "https://creators.falabella.com/-6kUX",
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/5744347",
   "knasta": "https://knasta.cl/detail/falabella/5744347/x",
   "foto": "https://media.falabella.com/falabellaCL/5744347_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -4001,8 +3842,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/15491724",
   "knasta": "https://knasta.cl/detail/falabella/15491724/x",
   "foto": "https://media.falabella.com/falabellaCL/15491724_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -4020,8 +3861,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/129653213",
   "knasta": "https://knasta.cl/detail/falabella/129653213/x",
   "foto": "https://media.falabella.com/falabellaCL/129653214_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -4039,8 +3880,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/113138784",
   "knasta": "https://knasta.cl/detail/falabella/113138784/x",
   "foto": "https://media.falabella.com/falabellaCL/113138785_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "labial-vice-lipstick-hollyweird-urban-de-18990",
@@ -4055,8 +3896,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/15491700",
   "knasta": "https://knasta.cl/detail/falabella/15491700/x",
   "foto": "https://media.falabella.com/falabellaCL/15491700_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -4074,8 +3915,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/50010375",
   "knasta": "https://knasta.cl/detail/falabella/50010375/x",
   "foto": "https://media.falabella.com/falabellaCL/50010375_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -4093,8 +3934,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/146359085/Zapatilla-Nino-Loa-Verde-HUSH-PUPPIES/146359431",
   "knasta": "https://knasta.cl/detail/falabella/146359431/x",
   "foto": "https://media.falabella.com/falabellaCL/146359431_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-20T23:00:02Z",
-  "vence": "2026-12-27T23:00:02Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "tren-navideno-decorativo-para-arbol-de-n-29990",
@@ -4109,8 +3950,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/148052644",
   "knasta": "https://knasta.cl/detail/falabella/148052644/x",
   "foto": "https://media.falabella.com/falabellaCL/148052645_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "extra": {
    "precio": 27990,
    "texto": "con tarjeta CMR"
@@ -4139,8 +3980,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153005490",
   "knasta": "https://knasta.cl/detail/falabella/153005490/x",
   "foto": "https://media.falabella.com/falabellaCL/153005491_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "poleron-training-essentials-deportivo-ho-29990",
@@ -4155,8 +3996,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/155220255/polerones-training-essentials-hombre/155220257",
   "knasta": "https://knasta.cl/detail/falabella/155220257/x",
   "foto": "https://media.falabella.com/falabellaCL/155220257_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para él"
   ]
@@ -4190,8 +4031,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/137472673",
   "knasta": "https://knasta.cl/detail/falabella/137472673/x",
   "foto": "https://media.falabella.com/falabellaCL/137472674_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-20T23:00:02Z",
-  "vence": "2026-12-27T23:00:02Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -4209,8 +4050,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/138351649",
   "knasta": "https://knasta.cl/detail/falabella/138351649/x",
   "foto": "https://media.falabella.com/falabellaCL/138351651_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños",
    "Para el calor"
@@ -4229,8 +4070,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/149426762",
   "knasta": "https://knasta.cl/detail/falabella/149426762/x",
   "foto": "https://media.falabella.com/falabellaCL/149426764_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para la casa"
   ]
@@ -4248,8 +4089,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153560761",
   "knasta": "https://knasta.cl/detail/falabella/153560761/x",
   "foto": "https://media.falabella.com/falabellaCL/153560762_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para adolescentes"
   ]
@@ -4267,8 +4108,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153963737",
   "knasta": "https://knasta.cl/detail/falabella/153963737/x",
   "foto": "https://media.falabella.com/falabellaCL/153963739_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para adolescentes"
   ]
@@ -4286,8 +4127,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/135792646",
   "knasta": "https://knasta.cl/detail/falabella/135792646/x",
   "foto": "https://media.falabella.com/falabellaCL/135792647_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4305,8 +4146,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/139624908",
   "knasta": "https://knasta.cl/detail/falabella/139624908/x",
   "foto": "https://media.falabella.com/falabellaCL/139624909_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4324,8 +4165,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17525132",
   "knasta": "https://knasta.cl/detail/falabella/17525132/x",
   "foto": "https://media.falabella.com/falabellaCL/17525132_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4343,8 +4184,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/153552156",
   "knasta": "https://knasta.cl/detail/falabella/153552156/x",
   "foto": "https://media.falabella.com/falabellaCL/153552157_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-20T23:00:02Z",
-  "vence": "2026-12-22T23:00:02Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "soft-cooler-25l-azul-discovery-9990",
@@ -4359,8 +4200,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/120047229",
   "knasta": "https://knasta.cl/detail/falabella/120047229/x",
   "foto": "https://media.falabella.com/falabellaCL/120047231_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -4378,8 +4219,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17525140",
   "knasta": "https://knasta.cl/detail/falabella/17525140/x",
   "foto": "https://media.falabella.com/falabellaCL/17525140_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4397,8 +4238,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/149894843",
   "knasta": "https://knasta.cl/detail/falabella/149894843/x",
   "foto": "https://media.falabella.com/falabellaCL/149894844_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4416,8 +4257,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/123530545",
   "knasta": "https://knasta.cl/detail/falabella/123530545/x",
   "foto": "https://media.falabella.com/falabellaCL/123530546_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4435,8 +4276,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17296464",
   "knasta": "https://knasta.cl/detail/falabella/17296464/x",
   "foto": "https://media.falabella.com/falabellaCL/17296464_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4454,8 +4295,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17525138",
   "knasta": "https://knasta.cl/detail/falabella/17525138/x",
   "foto": "https://media.falabella.com/falabellaCL/17525138_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4473,8 +4314,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/138793273",
   "knasta": "https://knasta.cl/detail/falabella/138793273/x",
   "foto": "https://media.falabella.com/falabellaCL/138793275_04/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4492,8 +4333,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143288514",
   "knasta": "https://knasta.cl/detail/falabella/143288514/x",
   "foto": "https://media.falabella.com/falabellaCL/143288515_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4511,8 +4352,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80727181",
   "knasta": "https://knasta.cl/detail/falabella/80727181/x",
   "foto": "https://media.falabella.com/falabellaCL/80727181_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4530,8 +4371,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80615140",
   "knasta": "https://knasta.cl/detail/falabella/80615140/x",
   "foto": "https://media.falabella.com/falabellaCL/80615140_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4549,8 +4390,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/883574561",
   "knasta": "https://knasta.cl/detail/falabella/883574561/x",
   "foto": "https://media.falabella.com/falabellaCL/883574561_001/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4568,8 +4409,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80698330",
   "knasta": "https://knasta.cl/detail/falabella/80698330/x",
   "foto": "https://media.falabella.com/falabellaCL/80698330_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4587,8 +4428,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/145842817",
   "knasta": "https://knasta.cl/detail/falabella/145842817/x",
   "foto": "https://media.falabella.com/falabellaCL/145842818_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -4606,8 +4447,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/140395790",
   "knasta": "https://knasta.cl/detail/falabella/140395790/x",
   "foto": "https://media.falabella.com/falabellaCL/140395791_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4625,8 +4466,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/132063721",
   "knasta": "https://knasta.cl/detail/falabella/132063721/x",
   "foto": "https://media.falabella.com/falabellaCL/132063722_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ],
@@ -4655,8 +4496,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/122869943",
   "knasta": "https://knasta.cl/detail/falabella/122869943/x",
   "foto": "https://media.falabella.com/falabellaCL/122869944_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4674,8 +4515,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143812293/Zapatillas-Gazelle-Indoor/143890260",
   "knasta": "https://knasta.cl/detail/falabella/143890260/x",
   "foto": "https://media.falabella.com/falabellaCL/143890260_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "mochila-mujer-xtrem-16990",
@@ -4690,8 +4531,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/147086796",
   "knasta": "https://knasta.cl/detail/falabella/147086796/x",
   "foto": "https://media.falabella.com/falabellaCL/147086797_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -4709,8 +4550,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/150422361",
   "knasta": "https://knasta.cl/detail/falabella/150422361/x",
   "foto": "https://media.falabella.com/falabellaCL/150422362_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -4728,8 +4569,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80615153",
   "knasta": "https://knasta.cl/detail/falabella/80615153/x",
   "foto": "https://media.falabella.com/falabellaCL/80615153_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4747,8 +4588,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/143885911/Zapatillas-Dropset-Base/144699003",
   "knasta": "https://knasta.cl/detail/falabella/144699003/x",
   "foto": "https://media.falabella.com/falabellaCL/144699003_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z"
  },
  {
   "id": "lentes-de-sol-unisex-adulto-york-35990",
@@ -4763,8 +4604,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/136098177",
   "knasta": "https://knasta.cl/detail/falabella/136098177/x",
   "foto": "https://media.falabella.com/falabellaCL/136098178_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Para el calor"
   ]
@@ -4782,8 +4623,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/80644009/Familia-De-Thestr-Lego/80644009",
   "knasta": "https://knasta.cl/detail/falabella/80644009/x",
   "foto": "https://media.falabella.com/falabellaCL/80644009_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4801,8 +4642,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/17526205/Alisador-De-Peloelegance-3D-Blue-Gama-Generador-De%20-ones/17526205",
   "knasta": "https://knasta.cl/detail/falabella/17526205/x",
   "foto": "https://media.falabella.com/falabellaCL/17526205_1/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "colecciones": [
    "Regalos para ella"
   ]
@@ -4820,8 +4661,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/127092343",
   "knasta": "https://knasta.cl/detail/falabella/127092343/x",
   "foto": "https://media.falabella.com/falabellaCL/127092344_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z"
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z"
  },
  {
   "id": "casa-gaby-sonidos-125990",
@@ -4836,8 +4677,8 @@
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/146053671",
   "knasta": "https://knasta.cl/detail/falabella/146053671/x",
   "foto": "https://media.falabella.com/falabellaCL/146053672_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "colecciones": [
    "Regalos para niños"
   ]
@@ -4853,8 +4694,8 @@
   "porque": "20% bajo su precio habitual de 90 días.",
   "link": "https://creators.falabella.com/-6egC",
   "foto": "https://media.falabella.com/falabellaCL/144332424_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pedidos": 0,
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/144332423/patines-hook-rock-45/144332424"
  },
@@ -4869,8 +4710,8 @@
   "porque": "Más barato que su mínimo de 90 días: 13% bajo su precio habitual.",
   "link": "https://creators.falabella.com/-6egE",
   "foto": "https://media.falabella.com/falabellaCL/113953764_01/w=400,h=400,fit=pad",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pedidos": 0,
   "tiendaUrl": "https://www.falabella.com/falabella-cl/product/113953763/pesa-bascula-balanza-digital-electronica-medidor-peso-y-grasa-corporal/113953764",
   "colecciones": [
@@ -4890,8 +4731,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-inalambricos-ewtto-bluetooth-53-subwoofer/up/MLCU3664133927",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLCU3664133927/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_676002-MLC100464756402_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -4916,8 +4757,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-inalambricos-con-noise-cancelling-wh-ch720n/p/MLC23986875",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC23986875/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_967642-MLA100038057913_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -4942,8 +4783,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/monitor-lg-ultragear-con-pantalla-de-27-y-resolucion-full-hd-negro/p/MLC57505506",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC57505506/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_699146-MLA92801585468_092025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -4965,39 +4806,13 @@
   "tiendaUrl": "https://www.mercadolibre.cl/edifier-x1-lite-white-audifonos-bluetooth/p/MLC66575856",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC66575856/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_761714-MLA108654247463_032026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
     "precio": 14650
-   }
-  ],
-  "colecciones": [
-   "Regalos para adolescentes"
-  ]
- },
- {
-  "id": "parlante-portable-inalambrico-go5-jbl-5v-36990",
-  "nombre": "Parlante Portable Inalámbrico Go5 Jbl 5V",
-  "categoria": "Tecnología y gamer",
-  "precio": 39990,
-  "minimo": 35990,
-  "habitual": 48980,
-  "veredicto": "buen-precio",
-  "porque": "18% bajo su precio habitual de $48.980 (revisado hoy).",
-  "link": "https://meli.la/12mMFrE",
-  "tiendaUrl": "https://www.mercadolibre.cl/parlante-portable-inalambrico-go5-jbl-5v/p/MLC67717618",
-  "knasta": "https://knasta.cl/detail/mercadolibre/MLC67717618/x",
-  "foto": "https://http2.mlstatic.com/D_NQ_NP_776515-MLA110216590067_042026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
-  "pagos": [
-   {
-    "medio": "Mercado Pago",
-    "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 37990
    }
   ],
   "colecciones": [
@@ -5017,8 +4832,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-bluetooth-jbl-endurance-pace-violeta/p/MLC62860393",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC62860393/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_964664-MLA100427679483_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -5043,8 +4858,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/maquina-chispa-fria-800w-profesional-aluminio-efecto-wow/up/MLCU4387194934",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLCU4387194934/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_925506-MLC121269034227_112026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -5066,8 +4881,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-bluetooth-shokz-opendots-one-color-negro/p/MLC54178821",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC54178821/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_946204-MLA99966062499_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -5083,7 +4898,7 @@
   "id": "perfume-hombre-liquid-brun-french-avenue-29540",
   "nombre": "Perfume Hombre Liquid Brun French Avenue EDP 100ml",
   "categoria": "Belleza y perfumes",
-  "precio": 26990,
+  "precio": 28653,
   "minimo": 18703,
   "habitual": 30890,
   "veredicto": "espera",
@@ -5092,8 +4907,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/perfume-hombre-liquid-brun-french-avenue-edp-100ml/p/MLC42450215",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC42450215/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_939567-MLA102457967438_122025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 19590,
   "colecciones": [
    "Regalos para él"
@@ -5102,7 +4917,7 @@
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 24990
+    "precio": 26653
    }
   ]
  },
@@ -5110,7 +4925,7 @@
   "id": "juego-de-mesa-monopoly-super-banco-elect-21693",
   "nombre": "Juego De Mesa Monopoly Super Banco Electrónico",
   "categoria": "Niños y juguetes",
-  "precio": 31900,
+  "precio": 49686,
   "minimo": 18323,
   "habitual": 22599,
   "veredicto": "espera",
@@ -5119,8 +4934,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/juego-de-mesa-monopoly-super-banco-electronico/p/MLC16255045",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC16255045/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_816878-MLA84558566496_052025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 19190,
   "colecciones": [
    "Regalos para niños"
@@ -5129,7 +4944,7 @@
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 29900
+    "precio": 47686
    }
   ]
  },
@@ -5137,7 +4952,7 @@
   "id": "audifonos-gamer-quantum-350-over-ear-wir-79990",
   "nombre": "Audifonos Gamer Quantum 350 Over Ear Wireless Negro JBL",
   "categoria": "Tecnología y gamer",
-  "precio": 69990,
+  "precio": 79990,
   "minimo": 61062,
   "habitual": 79990,
   "veredicto": "espera",
@@ -5146,8 +4961,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-gamer-quantum-350-over-ear-wireless-negro-jbl/p/MLC21140474",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC21140474/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_819129-MLA96312256294_102025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 63990,
   "colecciones": [
    "Regalos para adolescentes"
@@ -5166,8 +4981,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/juego-de-mesa-monopoly-edicion-pokemon/p/MLC63945342",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC63945342/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_763582-MLA113216198580_072026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 18690,
   "colecciones": [
    "Regalos para niños"
@@ -5184,22 +4999,22 @@
   "id": "audifonos-motorola-motobuds-250-in-ear-b-19990",
   "nombre": "Audifonos Motorola Motobuds 250 In Ear Bluetooth Tws Negro",
   "categoria": "Tecnología y gamer",
-  "precio": 19390,
+  "precio": 19990,
   "minimo": 21990,
   "habitual": 29990,
   "veredicto": "compra",
-  "porque": "Bajó a $19.390: 35% bajo su precio habitual de $29.990.",
+  "porque": "33% bajo su precio habitual de $29.990 (revisado hoy).",
   "link": "https://meli.la/2SAVPmm",
   "tiendaUrl": "https://www.mercadolibre.cl/audifonos-motorola-motobuds-250-in-ear-bluetooth-tws-negro/p/MLC19824651",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC19824651/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_874723-MLA96146251345_102025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-23T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-24T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 17390
+    "precio": 17990
    }
   ],
   "colecciones": [
@@ -5219,8 +5034,8 @@
   "tiendaUrl": "https://www.mercadolibre.cl/french-avenue-vulcan-feu-extrait-eau-de-parfum-100ml/p/MLC51869713",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC51869713/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_776285-MLA103847324969_012026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
@@ -5233,22 +5048,22 @@
   "id": "jbl-jbl-tune-780-nc-black-negro-76848",
   "nombre": "Jbl Jbl Tune 780 Nc - Black Negro",
   "categoria": "Tecnología y gamer",
-  "precio": 76790,
+  "precio": 83006,
   "minimo": 67190,
   "habitual": 105990,
   "veredicto": "buen-precio",
-  "porque": "Bajó a $76.790: 28% bajo su precio habitual de $105.990.",
+  "porque": "22% bajo su precio habitual de $105.990 (revisado hoy).",
   "link": "https://meli.la/1Dkxz8R",
   "tiendaUrl": "https://www.mercadolibre.cl/jbl-jbl-tune-780-nc-black-negro/p/MLC69390701",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC69390701/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_992338-MLA111457851579_052026-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 74790
+    "precio": 81006
    }
   ]
  },
@@ -5265,14 +5080,14 @@
   "tiendaUrl": "https://www.mercadolibre.cl/anran-n30w1548-camara-de-seguridad-wifi-ip-exterior-impermeable-5g-24g-alarma-ptz-vision-nocturna-3mp-blanco/p/MLC27421222",
   "knasta": "https://knasta.cl/detail/mercadolibre/MLC27421222/x",
   "foto": "https://http2.mlstatic.com/D_NQ_NP_684912-MLA99477555778_112025-O.webp",
-  "verificado": "2026-12-21T23:00:04Z",
-  "vence": "2026-12-28T23:00:04Z",
+  "verificado": "2026-12-22T23:00:03Z",
+  "vence": "2026-12-29T23:00:03Z",
   "objetivo": 26990,
   "pagos": [
    {
     "medio": "Mercado Pago",
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
-    "precio": 24948
+    "precio": 25031
    }
   ]
  }
