@@ -1784,7 +1784,9 @@ def buscar_nuevas(quedan, tendencias=(), sin_falabella=False):
     if sin_falabella:  # sesión de Creators F cerrada: todo el análisis para Mercado Libre
         cand = [c for c in cand if c.get("retail") == "mercadolibre"][:tope]
     else:
-        meli = [c for c in cand if c.get("retail") == "mercadolibre"][:int(tope * 0.7)]  # Meli se lleva hasta el 70% del análisis
+        # 22 dic: las de las páginas de ofertas de Meli casi nunca tienen historial en Knasta (350 de 350 sin historial);
+        # primero van las de Meli que salieron de la búsqueda en Knasta (esas sí traen historial)
+        meli = sorted([c for c in cand if c.get("retail") == "mercadolibre"], key=lambda c: 0 if c.get("_q") else 1)[:int(tope * 0.7)]  # Meli se lleva hasta el 70% del análisis
         cand = meli + [c for c in cand if c.get("retail") != "mercadolibre"][:tope - len(meli)]
     print(f"{len(cand)} candidatas a analizar ({sum(1 for c in cand if c.get('retail') == 'mercadolibre')} de Mercado Libre)"
           + (" · solo Mercado Libre porque la sesión de Creators F está cerrada" if sin_falabella else "") + "...")
