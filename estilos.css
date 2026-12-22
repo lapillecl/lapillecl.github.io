@@ -285,3 +285,44 @@ details a{color:var(--muted)}
 .chip-pago[aria-pressed="true"]{background:#141B2D;color:#fff;border-color:#141B2D}
 .pagos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pago{font-size:12px;font-weight:700;background:#EEF2FB;color:#1E3A78;border-radius:999px;padding:4px 10px;line-height:1.3}
+
+/* Segmentos «¿Para quién es?» (21 dic 2026) */
+.seg-sub{margin:4px 0 0;font-size:14px}
+.segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.seg{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:20px;border:1.5px solid transparent;text-decoration:none;color:var(--ink);min-height:150px;box-sizing:border-box;transition:transform .15s ease,border-color .15s ease}
+.seg:hover{transform:translateY(-2px);color:inherit}
+.seg[aria-pressed="true"]{border-color:var(--ink)}
+.seg-ic{width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.75);flex:none;display:flex;align-items:center;justify-content:center}
+.seg-txt{display:flex;flex-direction:column;gap:4px;min-width:0;align-self:stretch}
+.seg-name{font-family:var(--head);font-weight:800;font-size:19px;line-height:1.15;letter-spacing:-.01em}
+.seg-desc{font-size:14px;line-height:1.4;color:var(--ink-2);flex:1}
+.seg-n{font-size:14px;font-weight:700}
+.s-ella{background:#FFE8EF;color:#8A0F3B}.s-el{background:#E8EEFA;color:#1E3A78}.s-ninos{background:#FFF4E4;color:#7A3D00}
+.s-teen{background:#F0EAFE;color:#4B2A8A}.s-abuelos{background:#EAF6EF;color:#0B5A2E}.s-casa{background:#F4EEE5;color:#5A3E1B}
+.s-precio{background:#fff;border-color:var(--line);color:var(--ink)}.s-calor{background:#E4F6F7;color:#0B5560}.s-clases{background:#FFF7D6;color:#6B4A00}
+.seg .seg-name,.seg .seg-n{color:inherit}
+.atajos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.atajos .lbl{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}
+.seg-hero{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:20px}
+.seg-hero .seg-ic{width:72px;height:72px;background:#fff}
+.seg-hero h3{margin:0;font-family:var(--head);font-weight:900;font-size:26px;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.seg-hero p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.seg-hero .kick{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.seg-hero .acc{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:14px;font-weight:700}
+.seg-hero .acc button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:32px}
+@media (max-width:1000px){.segs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .segs{gap:10px}
+  .seg{flex-direction:column;gap:10px;padding:14px;min-height:0;border-radius:18px}
+  .seg-ic{width:48px;height:48px;border-radius:14px}
+  .seg-ic svg{width:28px;height:28px}
+  .seg-name{font-size:17px}
+  .seg-desc{font-size:12.5px;line-height:1.35}
+  .seg-n{font-size:13px}
+  .atajos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .atajos .chip{flex:none}
+  .seg-hero{padding:16px;gap:12px}
+  .seg-hero .seg-ic{width:60px;height:60px}
+  .seg-hero h3{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.seg{transition:none}.seg:hover{transform:none}}

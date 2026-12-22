@@ -1,5 +1,5 @@
 {
- "nota": "Guías permanentes: se llenan solas con las ofertas vigentes que cumplen el filtro (scripts/guias.py). El texto es fijo; las ofertas cambian cada día. Para agregar una guía, sumar un objeto a 'guias'.",
+ "nota": "Guías permanentes: se llenan solas con las ofertas vigentes que cumplen el filtro (scripts/guias.py). El texto es fijo; las ofertas cambian cada día. Para agregar una guía, sumar un objeto a 'guias'. Una guía puede traer 'navidad' con textos que se usan solo entre el 15 de noviembre y el 25 de diciembre.",
  "guias": [
   {
    "slug": "regalos-amigo-secreto",
@@ -46,10 +46,10 @@
   },
   {
    "slug": "regalos-navidad-bajo-20000",
-   "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado",
-   "h1": "Regalos de Navidad bajo $20.000",
-   "descripcion": "Regalos de Navidad baratos en Chile, bajo $20.000, con su historial de precios revisado: solo descuentos reales, sin precios inflados.",
-   "intro": "El regalo promedio en Chile ronda los $18.000, así que esta es la franja donde más se compra en diciembre. Aquí juntamos los regalos bajo $20.000 que revisamos con su historial de precios de los últimos 90 días: si el descuento es real, aparece; si el «precio de antes» está inflado, no.",
+   "titulo": "Regalos bajo $20.000 con descuento real",
+   "h1": "Regalos bajo $20.000",
+   "descripcion": "Regalos baratos en Chile bajo $20.000 para cumpleaños, amigo secreto o un detalle, con su historial de precios revisado: solo descuentos reales.",
+   "intro": "Un buen regalo no tiene que ser caro, pero sí tiene que valer lo que cuesta. Aquí juntamos los regalos bajo $20.000 que revisamos con su historial de precios de los últimos 90 días: si el descuento es real, aparece; si no, no.",
    "filtro": {
     "precioMax": 19999
    },
@@ -65,25 +65,45 @@
    ],
    "faq": [
     {
-     "p": "¿Cuándo conviene comprar los regalos de Navidad?",
-     "r": "Mientras antes, mejor: las ofertas que pasan nuestra revisión se agotan rápido y los despachos se alargan en diciembre. Revisa nuestro <a href=\"https://lapille.cl/calendario-de-ofertas.html\">calendario de ofertas</a> para planificar el próximo año."
+     "p": "¿Qué regalar con $20.000?",
+     "r": "Belleza y cuidado personal, juegos de mesa, accesorios de tecnología y cosas para la casa son las categorías que mejor rinden en este rango."
     },
     {
-     "p": "¿Los precios suben antes de Navidad?",
-     "r": "En muchos productos sí, sobre todo juguetes. Por eso comparamos cada precio con su historial de 90 días y no con el «precio antes» de la tienda."
+     "p": "¿Cuándo conviene comprar un regalo?",
+     "r": "Con unos días de anticipación: así alcanzas a elegir con calma y el despacho llega a tiempo. Revisa nuestro <a href=\"https://lapille.cl/calendario-de-ofertas.html\">calendario de ofertas</a> para las fechas grandes del año."
     },
     {
      "p": "¿Qué pasa si una oferta ya no está?",
      "r": "Las ofertas cambian todos los días. Esta guía se actualiza sola: si una oferta termina, desaparece de la lista."
     }
-   ]
+   ],
+   "navidad": {
+    "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado",
+    "h1": "Regalos de Navidad bajo $20.000",
+    "descripcion": "Regalos de Navidad baratos en Chile, bajo $20.000, con su historial de precios revisado: solo descuentos reales, sin precios inflados.",
+    "intro": "El regalo promedio en Chile ronda los $18.000, así que esta es la franja donde más se compra en diciembre. Aquí juntamos los regalos bajo $20.000 que revisamos con su historial de precios de los últimos 90 días: si el descuento es real, aparece; si el «precio de antes» está inflado, no.",
+    "faq": [
+     {
+      "p": "¿Cuándo conviene comprar los regalos de Navidad?",
+      "r": "Mientras antes, mejor: las ofertas que pasan nuestra revisión se agotan rápido y los despachos se alargan en diciembre. Revisa nuestro <a href=\"https://lapille.cl/calendario-de-ofertas.html\">calendario de ofertas</a> para planificar el próximo año."
+     },
+     {
+      "p": "¿Los precios suben antes de Navidad?",
+      "r": "En muchos productos sí, sobre todo juguetes. Por eso comparamos cada precio con su historial de 90 días y no con el «precio antes» de la tienda."
+     },
+     {
+      "p": "¿Qué pasa si una oferta ya no está?",
+      "r": "Las ofertas cambian todos los días. Esta guía se actualiza sola: si una oferta termina, desaparece de la lista."
+     }
+    ]
+   }
   },
   {
    "slug": "regalos-para-ninos",
    "titulo": "Regalos para niños en oferta real: juguetes revisados",
    "h1": "Regalos para niños",
    "descripcion": "Juguetes y regalos para niños en oferta, con su historial de precios revisado. Te decimos si es buen momento para comprar o conviene esperar.",
-   "intro": "Juguetes, juegos de mesa y regalos para niños que revisamos uno por uno con su historial de precios. En Navidad los juguetes suben de precio y muchos «descuentos» parten de un precio inflado: aquí solo aparecen los que de verdad están más baratos que de costumbre.",
+   "intro": "Juguetes, juegos de mesa, ropa y zapatos para niños que revisamos uno por uno con su historial de precios. Para cumpleaños, el Día del Niño o porque sí: solo aparecen los que de verdad están más baratos que de costumbre.",
    "filtro": {
     "colecciones": [
      "Regalos para niños"
@@ -111,11 +131,14 @@
      "p": "¿Qué juguetes regalar si no sé qué le gusta?",
      "r": "Los juegos de mesa familiares, los sets de bloques y los de arte o manualidades funcionan para casi todas las edades."
     }
-   ]
+   ],
+   "navidad": {
+    "intro": "Juguetes, juegos de mesa y regalos para niños que revisamos uno por uno con su historial de precios. En Navidad los juguetes suben de precio y muchos «descuentos» parten de un precio inflado: aquí solo aparecen los que de verdad están más baratos que de costumbre."
+   }
   },
   {
    "slug": "regalos-para-el",
-   "titulo": "Regalos para él en oferta real (Navidad y cumpleaños)",
+   "titulo": "Regalos para él en oferta real (cumpleaños, Día del Padre y más)",
    "h1": "Regalos para él",
    "descripcion": "Ideas de regalo para hombre con descuento real: zapatillas, tecnología, gamer y más, con su historial de precios revisado.",
    "intro": "Ideas de regalo para papá, pareja, hermano o amigo, todas con el precio revisado contra lo que costaron los últimos 90 días. Zapatillas, tecnología, gamer y accesorios: si está a buen precio, te lo decimos; si conviene esperar, también.",
@@ -143,11 +166,14 @@
      "p": "¿Sirve esta guía para el Día del Padre?",
      "r": "Sí. Se actualiza todos los días con las ofertas vigentes que pasan nuestra revisión."
     }
-   ]
+   ],
+   "navidad": {
+    "titulo": "Regalos para él en oferta real (Navidad y cumpleaños)"
+   }
   },
   {
    "slug": "regalos-para-ella",
-   "titulo": "Regalos para ella en oferta real (Navidad y cumpleaños)",
+   "titulo": "Regalos para ella en oferta real (cumpleaños, Día de la Madre y más)",
    "h1": "Regalos para ella",
    "descripcion": "Ideas de regalo para mujer con descuento real: belleza, zapatillas, moda y más, con su historial de precios revisado.",
    "intro": "Ideas de regalo para mamá, pareja, hermana o amiga, con el precio revisado contra su historial de 90 días. Belleza, zapatillas, moda y hogar: solo descuentos que de verdad lo son.",
@@ -174,6 +200,143 @@
     {
      "p": "¿Sirve esta guía para el Día de la Madre?",
      "r": "Sí. Se actualiza todos los días con las ofertas vigentes que pasan nuestra revisión."
+    }
+   ],
+   "navidad": {
+    "titulo": "Regalos para ella en oferta real (Navidad y cumpleaños)"
+   }
+  },
+  {
+   "slug": "regalos-para-adolescentes",
+   "titulo": "Regalos para adolescentes en oferta real: tecnología, gamer y más",
+   "h1": "Regalos para adolescentes",
+   "descripcion": "Ideas de regalo para adolescentes en Chile: audífonos, parlantes, gamer, deporte urbano y más, con su historial de precios revisado.",
+   "intro": "A los 13, 15 o 17 el gusto es muy específico y equivocarse es fácil. Aquí juntamos regalos que suelen funcionar a esa edad, todos revisados contra lo que costaron los últimos 90 días: si el descuento es real, aparece; si no, no.",
+   "filtro": {
+    "colecciones": [
+     "Regalos para adolescentes"
+    ]
+   },
+   "secciones": [
+    {
+     "h2": "Ideas según lo que le gusta",
+     "p": [
+      "<strong>Si vive con música:</strong> audífonos inalámbricos o un parlante portátil.",
+      "<strong>Si es gamer:</strong> accesorios como mouse, teclado o audífonos gamer, o un juego que esté esperando.",
+      "<strong>Para su pieza:</strong> luces LED, un organizador o algo para su escritorio.",
+      "<strong>Si se mueve:</strong> skate, zapatillas o ropa deportiva, si tienes clara la talla.",
+      "¿No estás seguro? Pídele su <a href=\"https://lapille.cl/lista.html\">lista de deseos</a>: la arma en un minuto y te la manda por WhatsApp."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Qué regalarle a un adolescente de 15 años?",
+     "r": "Algo ligado a lo que más hace: música, juegos, deporte o su pieza. Si dudas, mejor un accesorio sin talla, como audífonos o un parlante."
+    },
+    {
+     "p": "¿Cuánto gastar en un regalo para adolescente?",
+     "r": "Hay buenas opciones en todos los rangos. En la portada puedes filtrar por precio y ver solo lo que tiene descuento real."
+    }
+   ]
+  },
+  {
+   "slug": "regalos-para-abuelos",
+   "titulo": "Regalos para abuelos con descuento real: cómodos y útiles",
+   "h1": "Regalos para los abuelos",
+   "descripcion": "Ideas de regalo para abuela y abuelo en Chile: mantas, pantuflas, masajeadores, jardín y más, con su historial de precios revisado.",
+   "intro": "A los abuelos casi siempre les gusta lo que se usa todos los días: algo que abrigue, que acompañe o que haga más cómodo un rato. Aquí juntamos ideas así, todas revisadas contra lo que costaron los últimos 90 días: si el descuento es real, aparece; si no, no.",
+   "filtro": {
+    "colecciones": [
+     "Regalos para los abuelos"
+    ]
+   },
+   "secciones": [
+    {
+     "h2": "Qué regalarle a tu abuela o abuelo",
+     "p": [
+      "<strong>Comodidad:</strong> una manta, pantuflas abrigadas o una bata.",
+      "<strong>Para relajarse:</strong> un masajeador de cuello o de pies.",
+      "<strong>Para sus ratos:</strong> algo para el jardín, un rompecabezas grande o una radio.",
+      "Si viven lejos, revisa que el despacho llegue a su dirección y que el cambio sea fácil.",
+      "¿Lo regalan entre varios? Armen una <a href=\"https://lapille.cl/lista.html\">lista de deseos</a> y compártanla por WhatsApp para no repetir."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Qué le regalo a mi abuela que tiene de todo?",
+     "r": "Algo que se renueve o que la haga sentir cómoda: una manta suave, pantuflas nuevas o un masajeador. También funciona un panorama juntos."
+    },
+    {
+     "p": "¿Qué regalar a un abuelo que no usa tecnología?",
+     "r": "Cosas simples y útiles: abrigo, algo para el jardín, una radio o un rompecabezas. Evita lo que necesite configuración."
+    }
+   ]
+  },
+  {
+   "slug": "regalos-para-la-casa",
+   "titulo": "Regalos para la casa con descuento real: cocina, deco y orden",
+   "h1": "Para la casa",
+   "descripcion": "Regalos para la casa en oferta real: cocina, decoración, orden y electro pequeño, con su historial de precios revisado. Ideal para casa nueva o matrimonio.",
+   "intro": "Para una casa nueva, un matrimonio o cuando no sabes los gustos de la persona, algo para la casa casi nunca falla. Aquí juntamos cocina, decoración y orden revisados contra su historial de 90 días: si el descuento es real, aparece; si no, no.",
+   "filtro": {
+    "colecciones": [
+     "Para la casa"
+    ]
+   },
+   "secciones": [
+    {
+     "h2": "Ideas que se usan todos los días",
+     "p": [
+      "<strong>Cocina:</strong> cafetera, freidora de aire, hervidor o un buen set de sartenes.",
+      "<strong>Orden:</strong> organizadores, repisas o algo para el clóset.",
+      "<strong>Deco:</strong> lámparas, cojines o algo para el living.",
+      "En electro, fíjate en la garantía y en que el modelo sea el mismo que comparas."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Qué regalar para una casa nueva?",
+     "r": "Algo útil y neutro: un electro pequeño de cocina, un set de toallas o algo de orden. Si puedes, pregunta qué les falta."
+    },
+    {
+     "p": "¿Sirve para regalos de matrimonio?",
+     "r": "Sí. Se actualiza todos los días con las ofertas vigentes que pasan nuestra revisión."
+    }
+   ]
+  },
+  {
+   "slug": "vuelta-a-clases",
+   "titulo": "Vuelta a clases: mochilas, zapatos y útiles en oferta real",
+   "h1": "Vuelta a clases",
+   "descripcion": "Vuelta a clases en Chile: mochilas, loncheras, zapatos escolares y útiles con descuento real, revisados con su historial de precios.",
+   "intro": "La lista del colegio llega casi siempre en enero, y en la última semana de febrero todos compran a la vez. Aquí juntamos mochilas, loncheras, zapatos y útiles revisados contra lo que costaron los últimos 90 días, para que compres con calma y sin pagar de más. Se llena desde mediados de enero.",
+   "filtro": {
+    "colecciones": [
+     "Vuelta a clases"
+    ]
+   },
+   "secciones": [
+    {
+     "h2": "Cómo comprar sin correr",
+     "p": [
+      "Anota lo que falta antes de salir a buscar: zapatos, uniforme, mochila y útiles, con las tallas a mano.",
+      "Prioriza lo que se agota primero: zapatos y uniformes en tallas intermedias.",
+      "Arma una <a href=\"https://lapille.cl/lista.html\">lista de deseos</a> y compártela con quien te ayuda (abuelos, padrinos).",
+      "Si algo sale «Espérate», todavía hay tiempo: te decimos a qué precio conviene comprarlo."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "p": "¿Cuándo conviene comprar las cosas del colegio?",
+     "r": "Con tiempo: a fines de febrero se agotan tallas y los despachos se demoran. Revisa esta guía desde enero."
+    },
+    {
+     "p": "¿Qué conviene comprar primero?",
+     "r": "Zapatos y uniforme, porque dependen de la talla y son lo primero que se agota."
     }
    ]
   },

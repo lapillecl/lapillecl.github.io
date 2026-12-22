@@ -183,28 +183,79 @@
     el.hidden = false;
   }
 
+  // Segmentos «¿Para quién es?» (21 dic 2026). Las ofertas traen el segmento en "colecciones" (lo pone
+  // scripts/categorias.py según herramientas/segmentos.json). La tarjeta se esconde si hay menos de SEG_MIN.
+  var SEG_MIN = 6;
+  var IC = {
+    ella: ["M12 14v7M9 18c1.5 0 3 1 3 3M15 17c-1.5 0-3 1.5-3 4", "M12 4a2.5 2.5 0 0 1 2.5 2.5A2.5 2.5 0 0 1 17 9a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 12 14a2.5 2.5 0 0 1-2.5-2.5A2.5 2.5 0 0 1 7 9a2.5 2.5 0 0 1 2.5-2.5A2.5 2.5 0 0 1 12 4z", "M12 8.2a.8.8 0 1 0 0 1.6a.8.8 0 1 0 0-1.6z"],
+    el: ["M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z", "M16 11h1.5a2 2 0 0 1 0 4H16", "M8 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3"],
+    ninos: ["M12 7a6 6 0 1 0 0 12a6 6 0 1 0 0-12z", "M7.6 9.2a2.3 2.3 0 1 1 2.3-3.6M16.4 9.2a2.3 2.3 0 1 0-2.3-3.6", "M10 12h.01M14 12h.01M10.5 15.2c.9.7 2.1.7 3 0"],
+    teen: ["M4 15v-3a8 8 0 0 1 16 0v3", "M4 15a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2z", "M20 15a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"],
+    abuelos: ["M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3", "M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z", "M7 18v2M17 18v2"],
+    casa: ["M4 11l8-6l8 6", "M6 10v9h12v-9", "M10 19v-5h4v5"],
+    precio: ["M3 12V5a2 2 0 0 1 2-2h7l9 9l-9 9z", "M8 7.5h.01", "M10.5 14.5l4-4"],
+    calor: ["M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z", "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"],
+    clases: ["M7 8V6a5 5 0 0 1 10 0v2", "M5 8h14a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a1 1 0 0 1 1-1z", "M9 13h6"]
+  };
+  function icono(k, tam) {
+    return '<svg aria-hidden="true" width="' + tam + '" height="' + tam + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+      (IC[k] || []).map(function (d) { return '<path d="' + d + '"/>'; }).join("") + "</svg>";
+  }
+  // [colección, nombre en la tarjeta, qué incluye, icono/color, guía, orden, inicio de temporada (MM-DD) o null]
+  var SEGS = [
+    ["Regalos para ella", "Para ella", "Belleza, moda y accesorios", "ella", "regalos-para-ella", 1],
+    ["Regalos para él", "Para él", "Deporte, tecnología y moda", "el", "regalos-para-el", 2],
+    ["Regalos para niños", "Para niños", "Juguetes, ropa y zapatos", "ninos", "regalos-para-ninos", 3],
+    ["Regalos para adolescentes", "Para adolescentes", "Audífonos, gamer y más", "teen", "regalos-para-adolescentes", 4],
+    ["Regalos para los abuelos", "Para los abuelos", "Comodidad y cosas útiles", "abuelos", "regalos-para-abuelos", 5],
+    ["Para la casa", "Para la casa", "Cocina, deco y orden", "casa", "regalos-para-la-casa", 6],
+    ["Para el calor", "Para el calor", "Temporada: verano y piscina", "calor", "para-el-calor", 8, "11-15"],
+    ["Vuelta a clases", "Vuelta a clases", "Mochilas, zapatos y útiles", "clases", "vuelta-a-clases", 8, "01-15"]
+  ];
+  function diasDesde(md) { // días desde el último MM-DD (sirve para elegir la temporada más reciente)
+    var h = new Date(), p = md.split("-"), d = new Date(h.getFullYear(), +p[0] - 1, +p[1]);
+    if (d > h) d = new Date(h.getFullYear() - 1, +p[0] - 1, +p[1]);
+    return (h - d) / 864e5;
+  }
   function collections() {
-    var list = [];
     var custom = {};
     deals.forEach(function (o) { o.colecciones.forEach(function (c) { custom[c] = (custom[c] || 0) + 1; }); });
-    // Colecciones por intención (las arma la mantención según el producto): nombre corto, etiqueta y color propios
-    var ESTILO = {
-      "Regalos para ella": ["Regalos", "Para ella", "coll-ella", 1], "Regalos para él": ["Regalos", "Para él", "coll-el", 2],
-      "Regalos para niños": ["Regalos", "Para niños", "coll-ninos", 3], "Para el calor": ["Verano", "Para el calor", "coll-calor", 4]
-    };
-    Object.keys(custom).forEach(function (c) {
-      var e = ESTILO[c] || ["Colección", c, "coll-white", 9];
-      list.push({ id: "c:" + c, kicker: e[0], name: e[1], cls: e[2], orden: e[3], n: custom[c], test: function (o) { return o.colecciones.indexOf(c) >= 0; } });
+    var list = [], temporada = null;
+    SEGS.forEach(function (g) {
+      var n = custom[g[0]] || 0;
+      if (n < SEG_MIN) return;
+      var c = { id: "c:" + g[0], seg: true, name: g[1], desc: g[2], ic: g[3], guia: g[4], orden: g[5], n: n,
+        test: function (o) { return o.colecciones.indexOf(g[0]) >= 0; } };
+      if (g[6]) { if (!temporada || diasDesde(g[6]) < diasDesde(temporada.ini)) { c.ini = g[6]; temporada = c; } }
+      else list.push(c);
     });
-    var defs = [
-      { id: "regalos", kicker: "Presupuesto", name: "Bajo $20.000", cls: "coll-white", orden: 5, test: function (o) { return o.precio < 20000; } },
-      { id: "cupones", kicker: "Ahorro extra", name: "Con cupón o tarjeta", cls: "coll-cupon", orden: 4.5, test: function (o) { return !!o.extra; } },
-      { id: "minimos", kicker: "Récord", name: "Mínimos de 90 días", cls: "coll-green", orden: 7, test: function (o) { return o.veredicto === "compra" && o.precio <= o.minimo; } },
-      { id: "pedidos", kicker: "Comunidad", name: "Lo pidieron", cls: "coll-blue", orden: 8, test: function (o) { return o.pedidos > 1; } }
-    ];
-    defs.forEach(function (d) { d.n = deals.filter(d.test).length; if (d.n > 0) list.push(d); });
+    var bajo = { id: "regalos", seg: true, name: "Bajo $20.000", desc: "Detalles que quedan bien", ic: "precio", guia: "regalos-navidad-bajo-20000", orden: 7,
+      test: function (o) { return o.precio < 20000; } };
+    bajo.n = deals.filter(bajo.test).length;
+    if (bajo.n >= SEG_MIN) list.push(bajo);
+    if (temporada) list.push(temporada);
+    // Atajos que no son «para quién»: van como chips bajo las tarjetas
+    [{ id: "minimos", name: "Mínimos de 90 días", orden: 20, test: function (o) { return o.veredicto === "compra" && o.precio <= o.minimo; } },
+     { id: "cupones", name: "Con cupón o tarjeta", orden: 21, test: function (o) { return !!o.extra; } },
+     { id: "pedidos", name: "Lo pidieron", orden: 22, test: function (o) { return o.pedidos > 1; } }
+    ].forEach(function (d) { d.n = deals.filter(d.test).length; if (d.n > 0) list.push(d); });
     list.sort(function (a, b) { return a.orden - b.orden; });
     return list;
+  }
+  function segHero() {
+    var el = $("seg-hero"), c = COLLS.filter(function (x) { return x.id === state.coleccion; })[0];
+    if (!el) return;
+    if (!c || !c.seg) { el.hidden = true; el.innerHTML = ""; return; }
+    el.className = "seg-hero s-" + c.ic;
+    el.innerHTML = '<span class="seg-ic">' + icono(c.ic, 40) + '</span><div><span class="kick">¿Para quién es?</span><h3>' + esc(c.name) + '</h3>' +
+      '<p>' + esc(c.desc) + ' · ' + c.n + (c.n === 1 ? " oferta" : " ofertas") + ' con descuento revisado.</p>' +
+      '<div class="acc"><a href="guias/' + esc(c.guia) + '.html">Ver la guía completa →</a><button type="button" data-coll="' + esc(c.id) + '">Ver todas las ofertas</button></div></div>';
+    el.hidden = false;
+  }
+  function hashSeg() { // #para-ella, #para-los-abuelos, #bajo-20-000… para compartir un segmento
+    var h = decodeURIComponent(location.hash || "");
+    var c = h && COLLS.filter(function (x) { return x.seg && "#" + slug(x.name) === h; })[0];
+    if (c) { state.coleccion = c.id; renderControls(); renderGrid(); $("ofertas").scrollIntoView(); }
   }
   var COLLS = [];
 
@@ -229,9 +280,15 @@
     COLLS = collections();
     navidad();
     $("colecciones-wrap").hidden = COLLS.length === 0;
-    $("colecciones").innerHTML = COLLS.map(function (c) {
-      return '<button type="button" class="coll ' + c.cls + '" data-coll="' + esc(c.id) + '" aria-pressed="' + (state.coleccion === c.id) + '"><span class="coll-kicker">' + esc(c.kicker || "") + '</span><span class="coll-name">' + esc(c.name) + '</span><span class="coll-count">' + c.n + (c.n === 1 ? " oferta" : " ofertas") + "</span></button>";
-    }).join("") + '<a class="coll coll-dark" href="tendencias.html"><span class="coll-kicker">Esta semana</span><span class="coll-name">Lo más buscado</span><span class="coll-count">Con su veredicto</span></a>';
+    $("colecciones").innerHTML = COLLS.filter(function (c) { return c.seg; }).map(function (c) {
+      return '<a class="seg s-' + c.ic + '" href="guias/' + esc(c.guia) + '.html" data-coll="' + esc(c.id) + '" aria-pressed="' + (state.coleccion === c.id) + '">' +
+        '<span class="seg-ic">' + icono(c.ic, 34) + '</span><span class="seg-txt"><span class="seg-name">' + esc(c.name) + '</span>' +
+        '<span class="seg-desc">' + esc(c.desc) + '</span><span class="seg-n">' + c.n + (c.n === 1 ? " oferta" : " ofertas") + ' →</span></span></a>';
+    }).join("");
+    $("atajos").innerHTML = '<span class="lbl">Atajos:</span>' + COLLS.filter(function (c) { return !c.seg; }).map(function (c) {
+      return '<button type="button" class="chip" data-coll="' + esc(c.id) + '" aria-pressed="' + (state.coleccion === c.id) + '">' + esc(c.name) + ' <small>' + c.n + '</small></button>';
+    }).join("") + '<a class="chip" href="tendencias.html">Lo más buscado esta semana</a>';
+    segHero();
   }
 
   function visible() {
@@ -313,7 +370,13 @@
       else if (b.hasAttribute("data-solo")) state.solo = !state.solo;
       else if (b.hasAttribute("data-cat")) state.cat = b.getAttribute("data-cat");
       else if (b.hasAttribute("data-precio")) state.precio = state.precio === b.getAttribute("data-precio") ? "" : b.getAttribute("data-precio");
-      else if (b.hasAttribute("data-coll")) { state.coleccion = state.coleccion === b.getAttribute("data-coll") ? "" : b.getAttribute("data-coll"); if (state.coleccion) $("ofertas").scrollIntoView(); }
+      else if (b.hasAttribute("data-coll")) {
+        if (b.tagName === "A") e.preventDefault();
+        state.coleccion = state.coleccion === b.getAttribute("data-coll") ? "" : b.getAttribute("data-coll");
+        var sc = COLLS.filter(function (x) { return x.id === state.coleccion; })[0];
+        try { history.replaceState(null, "", sc && sc.seg ? "#" + slug(sc.name) : location.pathname + location.search); } catch (er) {}
+        if (sc) { medir("/segmento/" + slug(sc.name), "Segmento " + sc.name); $("ofertas").scrollIntoView(); }
+      }
       renderControls(); renderGrid();
     });
     $("orden").addEventListener("change", function (e) { state.orden = e.target.value; renderGrid(); });
@@ -351,6 +414,7 @@
     traps = all.filter(function (o) { return o.veredicto === "espera"; });
     renderControls(); renderGrid(); renderTraps(); pillLista();
     if ($("hero-n") && deals.length) $("hero-n").textContent = deals.length + " ofertas verificadas hoy";
+    hashSeg();
     if (location.hash.indexOf("#o-") === 0) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   }
 

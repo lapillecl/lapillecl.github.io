@@ -6,7 +6,7 @@ y saca lo que no aporta valor (repuestos, piezas, juegos de hace años).
 
 Lo corre la Mantención del sitio en cada cambio de ofertas.json. Decidido con Lucas el 13 dic 2026.
 """
-import json, re, sys, unicodedata
+import json, os, re, sys, unicodedata
 
 CATEGORIAS = ["Moda y accesorios", "Calzado", "Deporte y aire libre", "Belleza y perfumes",
               "Hogar y cocina", "Tecnología y gamer", "Niños y juguetes"]
@@ -44,16 +44,42 @@ REGLAS = [
 EXCLUIR = r"\b(repuestos?|rodamientos?|bateria (para |de )?(notebook|laptop)|cartuchos?|toner|recambios?|adaptador|cable|funda|carcasa|mica|toallas humedas|panales)\b"
 JUEGO_VIEJO = r"\b(?:nba 2k|2k|fifa|fc|madden|pes)\s?(\d{2})\b"
 
-# Colecciones por intención (se suman a las que ya traiga la oferta).
-COLECCIONES = [
-    ("Regalos para niños", lambda n, c: c == "Niños y juguetes"),
-    ("Regalos para ella", lambda n, c: re.search(r"\b(mujer|dama|femenin[oa]|ella)\b", n) and not re.search(r"\bhombre\b", n)
-        or (c == "Belleza y perfumes" and re.search(r"\b(alisador|secador|rizador|depiladora|maquillaje|labial)\b", n))),
-    ("Regalos para él", lambda n, c: re.search(r"\b(hombre|varon|masculin[oa])\b", n) and not re.search(r"\bmujer\b", n)
-        or re.search(r"\b(afeitadora|barba)\b", n)),
-    ("Para el calor", lambda n, c: re.search(r"\b(piscinas?|cooler|ventilador|quitasol|traje de bano|bikini|protector solar|bloqueador|"
-                                            r"sandalias?|chalas?|lentes de sol|inflable|playa|aire acondicionado|climatizador|botella)\b", n)),
-]
+# Colecciones por intención = segmentos «¿Para quién es?» (herramientas/segmentos.json, 21 dic 2026).
+# Se suman a las que ya traiga la oferta. Las de temporada solo se asignan dentro de sus fechas (hora de Chile).
+def _cargar_segmentos(ruta=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "herramientas", "segmentos.json")):
+    try:
+        return json.load(open(ruta, encoding="utf-8")).get("segmentos", [])
+    except (OSError, ValueError):
+        return []
+
+
+def en_temporada(seg, hoy=None):
+    t = seg.get("temporada")
+    if not t:
+        return True
+    from datetime import datetime, timedelta, timezone
+    md = (hoy or (datetime.now(timezone.utc) - timedelta(hours=3))).strftime("%m-%d")
+    d, h = t.get("desde", "01-01"), t.get("hasta", "12-31")
+    return d <= md <= h if d <= h else (md >= d or md <= h)
+
+
+def _regla(r, seg_excluye):
+    def f(n, c):
+        if r.get("categorias") and c not in r["categorias"]:
+            return False
+        if r.get("incluye") and not re.search(r["incluye"], n):
+            return False
+        if r.get("excluye") and re.search(r["excluye"], n):
+            return False
+        return not (seg_excluye and re.search(seg_excluye, n))
+    return f
+
+
+SEGMENTOS = _cargar_segmentos()
+COLECCIONES = [(s["nombre"], (lambda fs: lambda n, c: any(f(n, c) for f in fs))([_regla(r, s.get("excluye")) for r in s.get("reglas", [])]))
+               for s in SEGMENTOS if en_temporada(s)]
+# Todas (también fuera de temporada): se limpian de las ofertas para que no queden pegadas.
+TODAS_COLECCIONES = {s["nombre"] for s in SEGMENTOS}
 
 
 def plano(s):
@@ -89,7 +115,7 @@ def normalizar(ofertas):
         if nueva != o.get("categoria"):
             cambios.append(f"{o.get('categoria')} -> {nueva}: {o.get('nombre', '')[:50]}")
             o["categoria"] = nueva
-        cols = [c for c in o.get("colecciones", []) if c not in {x for x, _ in COLECCIONES}]
+        cols = [c for c in o.get("colecciones", []) if c not in TODAS_COLECCIONES]
         cols += [x for x, f in COLECCIONES if f(n, nueva)]
         if cols != o.get("colecciones", []):
             if cols:

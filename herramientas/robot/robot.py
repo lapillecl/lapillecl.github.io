@@ -1639,6 +1639,33 @@ def elegir_busquedas(quedan, maximo=18, tendencias=()):
     for q in list(tendencias)[:8]:  # lo que más se busca en Mercado Libre esta semana
         if q.lower() not in {x.lower() for x, _ in qs}:
             qs.append((q, None))
+    # Segmentos «¿Para quién es?» (herramientas/segmentos.json, 21 dic): si uno tiene menos de su meta de ofertas
+    # vigentes, sus búsquedas van primero (hasta 6 por corrida), para que las tarjetas de la portada no queden vacías.
+    md = (AHORA - timedelta(hours=3)).strftime("%m-%d")
+    def en_temporada(sg):
+        t = sg.get("temporada") or {}
+        d, h = t.get("desde", "01-01"), t.get("hasta", "12-31")
+        return d <= md <= h if d <= h else (md >= d or md <= h)
+    segs = [sg for sg in (gh_json("herramientas/segmentos.json") or {}).get("segmentos", []) if en_temporada(sg)]
+    falta_seg = {sg["nombre"]: sg.get("meta", 12) - sum(1 for o in vig if sg["nombre"] in (o.get("colecciones") or []) and o.get("veredicto") != "espera")
+                 for sg in segs}
+    cola, n_seg = [], 0
+    for sg in sorted(segs, key=lambda sg: -falta_seg[sg["nombre"]]):
+        if falta_seg[sg["nombre"]] > 0:
+            bs = list(sg.get("busquedas") or [])
+            random.shuffle(bs)
+            cola.append(bs[:3 if falta_seg[sg["nombre"]] >= 6 else 2])
+    while cola and n_seg < 6:
+        for bs in list(cola):
+            if not bs:
+                cola.remove(bs)
+            elif n_seg < 6:
+                b = bs.pop(0)
+                if b["q"].lower() not in {x.lower() for x, _ in qs}:
+                    qs.append((b["q"], b.get("categoria")))
+                    n_seg += 1
+    if any(v > 0 for v in falta_seg.values()):
+        print("Segmentos bajo su meta: " + ", ".join(f"{k} ({v})" for k, v in falta_seg.items() if v > 0))
     busq = [b for b in dem.get("busquedas", []) if b.get("prioridad") in ("A", "B")]
     busq += (gh_json("herramientas/busquedas-robot.json") or {}).get("busquedas", [])
     # Reparto por turnos entre las categorías que faltan, proporcional a lo que le falta a cada una;

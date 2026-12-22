@@ -170,6 +170,14 @@ def contenido_guia(g):
     return "\n".join(partes), ld
 
 
+def temporada(g):
+    """Entre el 15 de noviembre y el 25 de diciembre usa los textos de Navidad de la guía (si los trae)."""
+    md = HOY_CL.strftime("%m-%d")
+    if g.get("navidad") and "11-15" <= md <= "12-25":
+        return {**g, **g["navidad"]}
+    return g
+
+
 def otras_guias(cfg, actual):
     links = [f'<a class="chip" href="{SITIO}/guias/{g["slug"]}.html">{e(g["h1"])}</a>' for g in cfg["guias"] if g["slug"] != actual]
     return '<h2 class="h2" style="margin-top:12px">Otras guías</h2><div class="chips">' + "".join(links) + "</div>"
@@ -185,6 +193,7 @@ def main():
     rutas = []
     resumen = []
     for g in cfg["guias"]:
+        g = temporada(g)
         lista = orden([o for o in ofertas if coincide(o, g["filtro"])])
         ruta = f"guias/{g['slug']}.html"
         with open(ruta, "w", encoding="utf-8") as f:
