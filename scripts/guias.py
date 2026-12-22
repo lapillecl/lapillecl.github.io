@@ -50,6 +50,44 @@ def analitica():
         return ""
 
 
+IC = {
+    "ella": ["M12 14v7M9 18c1.5 0 3 1 3 3M15 17c-1.5 0-3 1.5-3 4", "M12 4a2.5 2.5 0 0 1 2.5 2.5A2.5 2.5 0 0 1 17 9a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 12 14a2.5 2.5 0 0 1-2.5-2.5A2.5 2.5 0 0 1 7 9a2.5 2.5 0 0 1 2.5-2.5A2.5 2.5 0 0 1 12 4z", "M12 8.2a.8.8 0 1 0 0 1.6a.8.8 0 1 0 0-1.6z"],
+    "el": ["M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z", "M16 11h1.5a2 2 0 0 1 0 4H16", "M8 3c-.8 1 .8 2 0 3M12 3c-.8 1 .8 2 0 3"],
+    "ninos": ["M12 7a6 6 0 1 0 0 12a6 6 0 1 0 0-12z", "M7.6 9.2a2.3 2.3 0 1 1 2.3-3.6M16.4 9.2a2.3 2.3 0 1 0-2.3-3.6", "M10 12h.01M14 12h.01M10.5 15.2c.9.7 2.1.7 3 0"],
+    "teen": ["M4 15v-3a8 8 0 0 1 16 0v3", "M4 15a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2z", "M20 15a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"],
+    "abuelos": ["M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3", "M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z", "M7 18v2M17 18v2"],
+    "casa": ["M4 11l8-6l8 6", "M6 10v9h12v-9", "M10 19v-5h4v5"],
+    "precio": ["M3 12V5a2 2 0 0 1 2-2h7l9 9l-9 9z", "M8 7.5h.01", "M10.5 14.5l4-4"],
+    "calor": ["M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z", "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"],
+    "clases": ["M7 8V6a5 5 0 0 1 10 0v2", "M5 8h14a1 1 0 0 1 1 1v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a1 1 0 0 1 1-1z", "M9 13h6"],
+    "regalo": ["M4 11h16v9H4z", "M3 7h18v4H3z", "M12 7v13M12 7c-1.5-2.5-5-3-5-.8S10 7 12 7c2 0 5 .2 5-.8S13.5 4.5 12 7"],
+    "zapas": ["M3 17h18v2H3z", "M3 17V9l4 1 2 2 4 1 6 1a2 2 0 0 1 2 2v1", "M9 12l1-2M12 13l1-2"],
+}
+
+
+def icono(k, tam):
+    return (f'<svg aria-hidden="true" width="{tam}" height="{tam}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round">' + "".join(f'<path d="{d}"/>' for d in IC.get(k, [])) + "</svg>")
+
+
+RANGOS = [("p1", "Bajo $20 mil", 0, 19999), ("p2", "$20 – 50 mil", 20000, 50000), ("p3", "$50 – 100 mil", 50001, 100000), ("p4", "Más de $100 mil", 100001, 10 ** 12)]
+CORAZON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.3 3.2 5 6.5 5c2 0 3.3 1.1 4.1 2.3h2.8C14.2 6.1 15.5 5 17.5 5c3.3 0 5.2 3.3 3.7 6.4C19 15.6 12 20 12 20z"/></svg>'
+# Filtro por presupuesto, «ver más» y corazón de la lista de deseos (misma lista que la portada: localStorage lapille_lista)
+SCRIPT_LANDING = """<script>(function(){var K="lapille_lista",P=24,rg="",lim=P;function L(){try{var v=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function S(v){try{localStorage.setItem(K,JSON.stringify(v.slice(0,40)))}catch(e){}}
+var cs=[].slice.call(document.querySelectorAll("#guia-grid .card")),mas=document.getElementById("guia-mas");
+function pinta(){var n=0,t=0;cs.forEach(function(c){var ok=!rg||c.getAttribute("data-rango")===rg;if(ok)t++;var ver=ok&&n<lim;if(ver)n++;c.hidden=!ver});if(mas){mas.hidden=t<=n;mas.textContent="Ver más ("+(t-n)+")"}}
+document.querySelectorAll("[data-rango-btn]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-rango-btn");rg=rg===v?"":v;lim=P;document.querySelectorAll("[data-rango-btn]").forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rango-btn")===rg))});pinta()})});
+if(mas)mas.addEventListener("click",function(){lim+=P;pinta()});
+var l=L();document.querySelectorAll("[data-wish]").forEach(function(w){w.setAttribute("aria-pressed",String(l.indexOf(w.getAttribute("data-wish"))>=0));w.addEventListener("click",function(){var v=L(),id=w.getAttribute("data-wish"),i=v.indexOf(id);if(i>=0)v.splice(i,1);else v.push(id);S(v);w.setAttribute("aria-pressed",String(i<0));var n=document.getElementById("guia-lista-n");if(n)n.textContent=v.length})});
+var n=document.getElementById("guia-lista-n");if(n)n.textContent=l.length;pinta()})();</script>"""
+
+
+def rango(o):
+    p = float(o.get("precio", 0))
+    return next((k for k, _, a, b in RANGOS if a <= p <= b), "p4")
+
+
 def coincide(o, f):
     if ver(o) not in f.get("veredictos", ["compra", "buen-precio"]):
         return False
@@ -78,8 +116,9 @@ def tarjeta(o, origen):
     img = (f'<img src="{e(foto)}" alt="{e(o.get("nombre", ""))}" loading="lazy" referrerpolicy="no-referrer" width="400" height="300" onerror="this.remove()">'
            if foto.startswith("https://") else f'<span class="ph">{e(o.get("categoria", ""))}</span>')
     boton = "btn-accent" if v == "compra" else ("btn-ink" if v == "buen-precio" else "btn-line")
-    return f"""<article class="card" id="o-{e(o['id'])}">
-<div class="card-img">{img}<span class="tag {etiqueta[1]}">{e(etiqueta[0])}</span></div>
+    wid = re.sub(r"[^\w-]", "", str(o["id"]))
+    return f"""<article class="card" id="o-{e(o['id'])}" data-rango="{rango(o)}">
+<div class="card-img">{img}<span class="tag {etiqueta[1]}">{e(etiqueta[0])}</span><button type="button" class="wish" data-wish="{e(wid)}" aria-pressed="false" aria-label="Agregar a mi lista de deseos">{CORAZON}</button></div>
 <div class="card-body">
 <div class="head"><div class="meta"><b>{e(o.get('categoria', ''))}</b></div>
 <h3 class="name">{e(o.get('nombre', ''))}</h3>
@@ -94,7 +133,14 @@ def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra="", g=No
     fecha = f"{HOY_CL.day} de {MESES[HOY_CL.month - 1]} de {HOY_CL.year}"
     gc = analitica()
     script_gc = f'<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if gc else ""
-    if ofertas:
+    ui = (g or {}).get("ui")
+    if ofertas and ui:
+        chips = "".join(f'<button type="button" class="chip chip-sq" data-rango-btn="{k}" aria-pressed="false">{e(t)} <small>{n}</small></button>'
+                        for k, t, n in ((k, t, sum(1 for o in ofertas if rango(o) == k)) for k, t, _, _ in RANGOS) if n)
+        cuerpo = (f'<div class="guia-filtro"><span class="pagos-label">¿Cuánto quieres gastar?</span><div class="chips">{chips}</div></div>\n'
+                  f'<div class="grid" id="guia-grid">\n' + "\n".join(tarjeta(o, origen) for o in ofertas) +
+                  '\n</div>\n<div class="mas-wrap"><button type="button" class="btn btn-line" id="guia-mas" hidden>Ver más</button></div>')
+    elif ofertas:
         cuerpo = f'<p class="muted">{len(ofertas)} {"oferta vigente" if len(ofertas) == 1 else "ofertas vigentes"} · actualizado el {fecha}</p>\n<div class="grid">\n' + "\n".join(tarjeta(o, origen) for o in ofertas) + "\n</div>"
     else:
         cuerpo = f'<div class="empty"><strong>Hoy no hay ofertas que pasen nuestra revisión en esta guía.</strong>La actualizamos todos los días. Mientras, mira <a href="{SITIO}/">todas las ofertas vigentes</a> o únete al <a href="https://t.me/lapillecl">canal de Telegram</a>.</div>'
@@ -118,7 +164,7 @@ def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra="", g=No
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141B2D'/%3E%3Cpath d='M14 40h36' stroke='%239FD6B3' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='40' r='7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="{SITIO}/estilos.css?v=20261221b">
+<link rel="stylesheet" href="{SITIO}/estilos.css?v=20261221c">
 <script type="application/ld+json">{json.dumps(lista_ld, ensure_ascii=False)}</script>{faq_ld}
 {script_gc}
 </head>
@@ -127,16 +173,16 @@ def pagina(titulo, h1, descripcion, intro, ofertas, ruta, origen, extra="", g=No
 <main>
 <section class="wrap block">
 <nav class="muted" aria-label="Ruta"><a href="{SITIO}/">Inicio</a> › {('<a href="' + SITIO + '/guias.html">Guías</a> › ' + e(h1)) if ruta != "guias.html" else "Guías"}</nav>
-<h1 class="h2 h2-lg">{e(h1)}</h1>
-<p style="max-width:70ch;color:var(--ink-2);font-size:17px;margin:0">{e(intro)}</p>
-<p class="muted" style="margin:0">Cómo lo hacemos: comparamos el precio de hoy con su historial de 90 días. <strong>Pillé</strong> = el mejor momento para comprar; <strong>Buen precio</strong> = conviene si lo necesitas. <a href="{SITIO}/como-verificamos.html">Cómo verificamos</a>.</p>
+{cabecera(h1, intro, ofertas, fecha, ui)}
 {cuerpo}
 {contenido}
+{lista_cta() if ui else ""}
 {extra}
 <p style="margin-top:8px"><a class="btn btn-line" href="{SITIO}/">Ver todas las ofertas</a></p>
 </section>
 </main>
 {FOOTER}
+{SCRIPT_LANDING if ui else ""}
 <script>document.addEventListener("click",function(ev){{var a=ev.target.closest("a[data-clic]");if(a&&window.goatcounter&&window.goatcounter.count){{window.goatcounter.count({{path:"clic/"+a.getAttribute("data-clic"),title:a.closest("article").querySelector(".name").textContent,event:true}});}}}});</script>
 </body>
 </html>
@@ -178,6 +224,35 @@ def temporada(g):
     return g
 
 
+def cabecera(h1, intro, ofertas, fecha, ui):
+    if not ui:
+        return (f'<h1 class="h2 h2-lg">{e(h1)}</h1>\n<p style="max-width:70ch;color:var(--ink-2);font-size:17px;margin:0">{e(intro)}</p>\n'
+                f'<p class="muted" style="margin:0">Cómo lo hacemos: comparamos el precio de hoy con su historial de 90 días. <strong>Pillé</strong> = el mejor momento para comprar; <strong>Buen precio</strong> = conviene si lo necesitas. <a href="{SITIO}/como-verificamos.html">Cómo verificamos</a>.</p>')
+    n = len(ofertas)
+    cuenta = f'{n} {"oferta" if n == 1 else "ofertas"} con descuento revisado · actualizado el {fecha}' if n else f"Actualizado el {fecha}"
+    return f"""<header class="landing s-{e(ui['ic'])}">
+<div class="landing-txt"><span class="kick">¿Para quién es?</span><h1>{e(h1)}</h1><p class="landing-intro">{e(intro)}</p>
+<p class="landing-n">{cuenta}</p>
+<p class="landing-leyenda"><span class="tag tag-pille">🔥 Pillé</span> el mejor momento para comprar <span class="tag tag-ok">Buen precio</span> conviene si lo necesitas · <a href="{SITIO}/como-verificamos.html">Cómo verificamos</a></p></div>
+<span class="landing-ic">{icono(ui['ic'], 64)}</span>
+</header>"""
+
+
+def lista_cta():
+    return f"""<div class="landing-cta"><div><strong>¿Te ayudan a elegir? Arma una lista y compártela</strong>
+<p>Toca el corazón en lo que te guste y mándala por WhatsApp a quien te va a regalar o a quienes regalan contigo.</p></div>
+<a class="btn" href="{SITIO}/lista.html"><span>Ver mi lista (<span id="guia-lista-n">0</span>)</span></a></div>"""
+
+
+def otras_landing(cfg, actual, cuentas):
+    t = "".join(
+        f'<a class="seg s-{e(g["ui"]["ic"])}" href="{SITIO}/guias/{g["slug"]}.html"><span class="seg-ic">{icono(g["ui"]["ic"], 34)}</span>'
+        f'<span class="seg-txt"><span class="seg-name">{e(g["ui"]["corto"])}</span><span class="seg-desc">{e(g["ui"]["desc"])}</span>'
+        f'<span class="seg-n">{cuentas.get(g["slug"], 0)} ofertas →</span></span></a>'
+        for g in cfg["guias"] if g["slug"] != actual and g.get("ui") and cuentas.get(g["slug"], 0) >= 6)
+    return f'<h2 class="h2" style="margin-top:20px">¿Para quién más?</h2><div class="segs">{t}</div>' if t else ""
+
+
 def otras_guias(cfg, actual):
     links = [f'<a class="chip" href="{SITIO}/guias/{g["slug"]}.html">{e(g["h1"])}</a>' for g in cfg["guias"] if g["slug"] != actual]
     return '<h2 class="h2" style="margin-top:12px">Otras guías</h2><div class="chips">' + "".join(links) + "</div>"
@@ -192,12 +267,15 @@ def main():
         os.makedirs(d)
     rutas = []
     resumen = []
+    listas = {g["slug"]: orden([o for o in ofertas if coincide(o, g["filtro"])]) for g in cfg["guias"]}
+    cuentas = {k: len(v) for k, v in listas.items()}
     for g in cfg["guias"]:
         g = temporada(g)
-        lista = orden([o for o in ofertas if coincide(o, g["filtro"])])
+        lista = listas[g["slug"]]
         ruta = f"guias/{g['slug']}.html"
+        otras = otras_landing(cfg, g["slug"], cuentas) if g.get("ui") else otras_guias(cfg, g["slug"])
         with open(ruta, "w", encoding="utf-8") as f:
-            f.write(pagina(g["titulo"], g["h1"], g["descripcion"], g["intro"], lista, ruta, "guia/" + g["slug"], otras_guias(cfg, g["slug"]), g))
+            f.write(pagina(g["titulo"], g["h1"], g["descripcion"], g["intro"], lista, ruta, "guia/" + g["slug"], otras, g))
         rutas.append(ruta)
         resumen.append((g["h1"], ruta, len(lista)))
     cats = []

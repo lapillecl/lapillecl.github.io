@@ -326,3 +326,35 @@ details a{color:var(--muted)}
   .seg-hero h3{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){.seg{transition:none}.seg:hover{transform:none}}
+.mas-wrap{display:flex;justify-content:center;margin-top:6px}
+.mas-wrap .btn{min-width:240px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 560px}
+@media (max-width:640px){.card{contain-intrinsic-size:auto 300px}}
+/* Landing de cada guía (21 dic 2026) */
+.landing{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:24px}
+.landing-txt{display:flex;flex-direction:column;gap:8px;max-width:70ch}
+.landing .kick{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.landing h1{margin:0;font-family:var(--head);font-weight:900;font-size:clamp(30px,4.4vw,46px);line-height:1.04;letter-spacing:-.03em;color:var(--ink)}
+.landing-intro{margin:0;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.landing-n{margin:2px 0 0;font-size:15px;font-weight:800}
+.landing-leyenda{margin:0;font-size:13px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.landing-leyenda .tag{position:static;font-size:12px;padding:3px 8px}
+.landing-leyenda a{color:inherit;font-weight:700}
+.landing-ic{width:132px;height:132px;border-radius:36px;background:#fff;flex:none;display:flex;align-items:center;justify-content:center}
+.guia-filtro{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.landing-cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px;margin-top:20px}
+.landing-cta strong{font-family:var(--head);font-size:19px;font-weight:800}
+.landing-cta p{margin:4px 0 0;color:#C9CFDB;font-size:14px;max-width:60ch}
+.landing-cta .btn{background:var(--mint);color:var(--ink);font-weight:800}
+.landing-cta .btn:hover{color:var(--ink);background:#A6DCB8}
+.s-regalo{background:#FDECEA;color:#8C2A1C}.s-zapas{background:#EEF1F5;color:#2B3445}
+.card[hidden]{display:none!important}
+@media (max-width:640px){
+  .landing{flex-direction:column-reverse;align-items:flex-start;padding:20px 18px;gap:14px;border-radius:20px}
+  .landing-ic{width:56px;height:56px;border-radius:16px}
+  .landing-ic svg{width:34px;height:34px}
+  .landing-intro{font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .landing-n{font-size:14px}
+  .landing-leyenda{display:none}
+  .guia-filtro .chips{width:100%}
+}

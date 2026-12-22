@@ -42,7 +42,12 @@
      "p": "¿Cómo sé si el descuento de un regalo es real?",
      "r": "Compara el precio de hoy con lo que costó los últimos 90 días, no con el «precio antes» de la tienda. En esta guía ya lo revisamos por ti. Más detalles en <a href=\"https://lapille.cl/como-saber-si-un-descuento-es-real.html\">cómo saber si un descuento es real</a>."
     }
-   ]
+   ],
+   "ui": {
+    "ic": "regalo",
+    "corto": "Amigo secreto",
+    "desc": "Bajo $15.000 y que quede bien"
+   }
   },
   {
    "slug": "regalos-navidad-bajo-20000",
@@ -96,6 +101,11 @@
       "r": "Las ofertas cambian todos los días. Esta guía se actualiza sola: si una oferta termina, desaparece de la lista."
      }
     ]
+   },
+   "ui": {
+    "ic": "precio",
+    "corto": "Bajo $20.000",
+    "desc": "Detalles que quedan bien"
    }
   },
   {
@@ -134,6 +144,11 @@
    ],
    "navidad": {
     "intro": "Juguetes, juegos de mesa y regalos para niños que revisamos uno por uno con su historial de precios. En Navidad los juguetes suben de precio y muchos «descuentos» parten de un precio inflado: aquí solo aparecen los que de verdad están más baratos que de costumbre."
+   },
+   "ui": {
+    "ic": "ninos",
+    "corto": "Para niños",
+    "desc": "Juguetes, ropa y zapatos"
    }
   },
   {
@@ -169,6 +184,11 @@
    ],
    "navidad": {
     "titulo": "Regalos para él en oferta real (Navidad y cumpleaños)"
+   },
+   "ui": {
+    "ic": "el",
+    "corto": "Para él",
+    "desc": "Deporte, tecnología y moda"
    }
   },
   {
@@ -204,6 +224,11 @@
    ],
    "navidad": {
     "titulo": "Regalos para ella en oferta real (Navidad y cumpleaños)"
+   },
+   "ui": {
+    "ic": "ella",
+    "corto": "Para ella",
+    "desc": "Belleza, moda y accesorios"
    }
   },
   {
@@ -238,7 +263,12 @@
      "p": "¿Cuánto gastar en un regalo para adolescente?",
      "r": "Hay buenas opciones en todos los rangos. En la portada puedes filtrar por precio y ver solo lo que tiene descuento real."
     }
-   ]
+   ],
+   "ui": {
+    "ic": "teen",
+    "corto": "Para adolescentes",
+    "desc": "Audífonos, gamer y más"
+   }
   },
   {
    "slug": "regalos-para-abuelos",
@@ -272,7 +302,12 @@
      "p": "¿Qué regalar a un abuelo que no usa tecnología?",
      "r": "Cosas simples y útiles: abrigo, algo para el jardín, una radio o un rompecabezas. Evita lo que necesite configuración."
     }
-   ]
+   ],
+   "ui": {
+    "ic": "abuelos",
+    "corto": "Para los abuelos",
+    "desc": "Comodidad y cosas útiles"
+   }
   },
   {
    "slug": "regalos-para-la-casa",
@@ -305,7 +340,12 @@
      "p": "¿Sirve para regalos de matrimonio?",
      "r": "Sí. Se actualiza todos los días con las ofertas vigentes que pasan nuestra revisión."
     }
-   ]
+   ],
+   "ui": {
+    "ic": "casa",
+    "corto": "Para la casa",
+    "desc": "Cocina, deco y orden"
+   }
   },
   {
    "slug": "vuelta-a-clases",
@@ -338,7 +378,12 @@
      "p": "¿Qué conviene comprar primero?",
      "r": "Zapatos y uniforme, porque dependen de la talla y son lo primero que se agota."
     }
-   ]
+   ],
+   "ui": {
+    "ic": "clases",
+    "corto": "Vuelta a clases",
+    "desc": "Mochilas, zapatos y útiles"
+   }
   },
   {
    "slug": "zapatillas-en-oferta",
@@ -373,7 +418,12 @@
      "p": "¿Por qué hay tantos descuentos inflados en zapatillas?",
      "r": "Porque el «precio antes» suele ser el precio de lista del modelo, que muchas veces casi no se cobra. Por eso comparamos con lo que costaron de verdad los últimos 90 días."
     }
-   ]
+   ],
+   "ui": {
+    "ic": "zapas",
+    "corto": "Zapatillas",
+    "desc": "Urbanas y deportivas"
+   }
   },
   {
    "slug": "para-el-calor",
@@ -409,7 +459,12 @@
      "p": "¿Cuándo conviene comprar un ventilador?",
      "r": "Antes del verano o al final de la temporada, en liquidaciones. En pleno calor la demanda sube y los descuentos son menores."
     }
-   ]
+   ],
+   "ui": {
+    "ic": "calor",
+    "corto": "Para el calor",
+    "desc": "Verano y piscina"
+   }
   }
  ],
  "categorias": {

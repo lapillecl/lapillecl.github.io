@@ -281,7 +281,7 @@
     navidad();
     $("colecciones-wrap").hidden = COLLS.length === 0;
     $("colecciones").innerHTML = COLLS.filter(function (c) { return c.seg; }).map(function (c) {
-      return '<a class="seg s-' + c.ic + '" href="guias/' + esc(c.guia) + '.html" data-coll="' + esc(c.id) + '" aria-pressed="' + (state.coleccion === c.id) + '">' +
+      return '<a class="seg s-' + c.ic + '" href="guias/' + esc(c.guia) + '.html" data-seg="' + esc(slug(c.name)) + '">' +
         '<span class="seg-ic">' + icono(c.ic, 34) + '</span><span class="seg-txt"><span class="seg-name">' + esc(c.name) + '</span>' +
         '<span class="seg-desc">' + esc(c.desc) + '</span><span class="seg-n">' + c.n + (c.n === 1 ? " oferta" : " ofertas") + ' →</span></span></a>';
     }).join("");
@@ -313,9 +313,35 @@
     return list.sort(by);
   }
 
+  // Se dibujan de a POR_PAGINA (con 250 ofertas de una vez la página se ponía lenta en el celular).
+  var POR_PAGINA = 24, LISTA = [], MOSTRADAS = 0;
+  function fotosRespaldo(root) {
+    root.querySelectorAll("img:not([data-ok])").forEach(function (im) {
+      im.setAttribute("data-ok", "1");
+      im.addEventListener("error", function () { var s = document.createElement("span"); s.className = "ph"; s.textContent = im.getAttribute("data-ph"); im.replaceWith(s); }, { once: true });
+    });
+  }
+  function masOfertas(hasta) {
+    var fin = Math.min(LISTA.length, hasta || MOSTRADAS + POR_PAGINA);
+    if (fin <= MOSTRADAS) return;
+    $("grid").insertAdjacentHTML("beforeend", LISTA.slice(MOSTRADAS, fin).map(card).join(""));
+    MOSTRADAS = fin;
+    fotosRespaldo($("grid"));
+    var b = $("mas"), r = LISTA.length - MOSTRADAS;
+    b.hidden = r <= 0;
+    b.textContent = "Ver más ofertas (" + r + ")";
+  }
   function renderGrid() {
     var list = visible();
-    $("grid").innerHTML = list.map(card).join("");
+    LISTA = list; MOSTRADAS = 0;
+    $("grid").innerHTML = "";
+    var hasta = POR_PAGINA;
+    if (location.hash.indexOf("#o-") === 0) {
+      var ix = list.map(function (o) { return "#o-" + o.id; }).indexOf(location.hash);
+      if (ix >= hasta) hasta = ix + 1;
+    }
+    masOfertas(hasta);
+    if (!list.length) $("mas").hidden = true;
     $("conteo").textContent = deals.length ? (list.length === deals.length ? deals.length + " ofertas vigentes" : list.length + " de " + deals.length + " ofertas") : "";
     var vacio = $("vacio");
     if (!deals.length) {
@@ -336,14 +362,12 @@
       vacio.innerHTML = '<strong>No hay ofertas con estos filtros.</strong><button type="button" class="btn btn-line" id="limpiar" style="margin-top:10px">Ver todas</button>';
       vacio.hidden = false;
     } else vacio.hidden = true;
-    document.querySelectorAll("#grid img, #trampas img").forEach(function (im) {
-      im.addEventListener("error", function () { var s = document.createElement("span"); s.className = "ph"; s.textContent = im.getAttribute("data-ph"); im.replaceWith(s); }, { once: true });
-    });
   }
 
   function renderTraps() {
     $("nocaigas").hidden = traps.length === 0;
     $("trampas").innerHTML = traps.map(trap).join("");
+    fotosRespaldo($("trampas"));
   }
 
   function bind() {
@@ -355,6 +379,8 @@
         if (o) medir("clic/" + slug(o.categoria) + "/" + o.veredicto + "/" + o.id, o.nombre);
         return;
       }
+      var sg = e.target.closest("a[data-seg]");
+      if (sg) { medir("/segmento/" + sg.getAttribute("data-seg"), "Segmento"); return; }
       var w = e.target.closest("[data-wish]");
       if (w) {
         var wid = w.getAttribute("data-wish"), l = getLista(), i = l.indexOf(wid);
@@ -379,6 +405,10 @@
       }
       renderControls(); renderGrid();
     });
+    $("mas").addEventListener("click", function () { masOfertas(); });
+    if ("IntersectionObserver" in window) {  // carga sola al acercarse al final
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting && !$("mas").hidden) masOfertas(); }, { rootMargin: "600px 0px" }).observe($("mas"));
+    }
     $("orden").addEventListener("change", function (e) { state.orden = e.target.value; renderGrid(); });
     var t, tm; $("q").addEventListener("input", function (e) {
       clearTimeout(t); clearTimeout(tm);
