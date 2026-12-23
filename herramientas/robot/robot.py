@@ -1676,13 +1676,27 @@ def elegir_busquedas(quedan, maximo=18, tendencias=()):
         if falta.get(c, 0) > 0 and x["q"].lower() not in vistas:
             vistas.add(x["q"].lower())
             grupos.setdefault(c, []).append(x["q"])
+    # 22 dic: rotación con memoria. Las búsquedas usadas en las últimas corridas quedan al final de la fila
+    # (Knasta devuelve casi lo mismo si se repite la búsqueda al día siguiente: muchos "repetido").
+    usadas_antes = leer_json_local("busquedas-usadas.json", {})
     for g in grupos.values():
         random.shuffle(g)
+        g.sort(key=lambda q: usadas_antes.get(q.lower(), ""), reverse=True)  # .pop() saca primero las nunca usadas / más antiguas
     usadas = {c: 0 for c in grupos}
     while len(qs) < maximo and any(grupos.values()):
         c = max((c for c in grupos if grupos[c]), key=lambda c: falta[c] / (usadas[c] + 1))
         qs.append((grupos[c].pop(), c))
         usadas[c] += 1
+    try:
+        hoy = AHORA.strftime("%Y-%m-%d")
+        for q, _ in qs:
+            usadas_antes[q.lower()] = hoy
+        limite = (AHORA - timedelta(days=30)).strftime("%Y-%m-%d")
+        usadas_antes = {k: v for k, v in usadas_antes.items() if v >= limite}
+        with open(os.path.join(CARPETA, "busquedas-usadas.json"), "w", encoding="utf-8") as f:
+            json.dump(usadas_antes, f, ensure_ascii=False, indent=0)
+    except Exception:
+        pass
     return qs, falta
 
 

@@ -6,8 +6,16 @@
    "guia": "regalos-para-ella",
    "meta": 30,
    "reglas": [
-    {"incluye": "\\b(mujer|dama|femenin[oa]|ella)\\b", "excluye": "\\bhombre\\b"},
-    {"categorias": ["Belleza y perfumes"], "incluye": "\\b(alisador|secador|rizador|depiladora|maquillaje|labial)\\b"}
+    {
+     "incluye": "\\b(mujer|dama|femenin[oa]|ella)\\b",
+     "excluye": "\\bhombre\\b"
+    },
+    {
+     "categorias": [
+      "Belleza y perfumes"
+     ],
+     "incluye": "\\b(alisador|secador|rizador|depiladora|maquillaje|labial)\\b"
+    }
    ],
    "busquedas": []
   },
@@ -16,16 +24,67 @@
    "guia": "regalos-para-el",
    "meta": 25,
    "reglas": [
-    {"incluye": "\\b(hombre|varon|masculin[oa])\\b", "excluye": "\\bmujer\\b"},
-    {"incluye": "\\b(afeitadora|barba|recortadora)\\b"}
+    {
+     "incluye": "\\b(hombre|varon|masculin[oa])\\b",
+     "excluye": "\\bmujer\\b"
+    },
+    {
+     "incluye": "\\b(afeitadora|barba|recortadora)\\b"
+    }
    ],
    "busquedas": [
-    {"q": "zapatillas hombre", "categoria": "Calzado"},
-    {"q": "perfume hombre", "categoria": "Belleza y perfumes"},
-    {"q": "chaqueta hombre", "categoria": "Moda y accesorios"},
-    {"q": "reloj hombre", "categoria": "Moda y accesorios"},
-    {"q": "afeitadora", "categoria": "Belleza y perfumes"},
-    {"q": "set parrilla", "categoria": "Hogar y cocina"}
+    {
+     "q": "zapatillas hombre",
+     "categoria": "Calzado"
+    },
+    {
+     "q": "perfume hombre",
+     "categoria": "Belleza y perfumes"
+    },
+    {
+     "q": "chaqueta hombre",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "reloj hombre",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "afeitadora",
+     "categoria": "Belleza y perfumes"
+    },
+    {
+     "q": "set parrilla",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "billetera hombre",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "set de asado",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "parrilla",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "cortapelo",
+     "categoria": "Belleza y perfumes"
+    },
+    {
+     "q": "polera lino hombre",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "zapatillas urbanas hombre",
+     "categoria": "Calzado"
+    },
+    {
+     "q": "mochila hombre",
+     "categoria": "Moda y accesorios"
+    }
    ]
   },
   {
@@ -33,7 +92,11 @@
    "guia": "regalos-para-ninos",
    "meta": 30,
    "reglas": [
-    {"categorias": ["Niños y juguetes"]}
+    {
+     "categorias": [
+      "Niños y juguetes"
+     ]
+    }
    ],
    "busquedas": []
   },
@@ -42,17 +105,42 @@
    "guia": "regalos-para-adolescentes",
    "meta": 12,
    "reglas": [
-    {"categorias": ["Tecnología y gamer"], "incluye": "\\b(audifonos?|parlantes?|gamer|consola|nintendo|switch|ps5|ps4|playstation|xbox|joystick|smartwatch|reloj inteligente|instax|camara instantanea)\\b"},
-    {"incluye": "\\b(juvenil|teen|adolescentes?|skate|patineta|oversize|luces led|tira led|ring light|instax)\\b"}
+    {
+     "categorias": [
+      "Tecnología y gamer"
+     ],
+     "incluye": "\\b(audifonos?|parlantes?|gamer|consola|nintendo|switch|ps5|ps4|playstation|xbox|joystick|smartwatch|reloj inteligente|instax|camara instantanea)\\b"
+    },
+    {
+     "incluye": "\\b(juvenil|teen|adolescentes?|skate|patineta|oversize|luces led|tira led|ring light|instax)\\b"
+    }
    ],
    "excluye": "\\b(bebes?|baby|infantil)\\b",
    "busquedas": [
-    {"q": "audifonos inalambricos", "categoria": "Tecnología y gamer"},
-    {"q": "mouse gamer", "categoria": "Tecnología y gamer"},
-    {"q": "parlante bluetooth", "categoria": "Tecnología y gamer"},
-    {"q": "skate", "categoria": "Deporte y aire libre"},
-    {"q": "poleron oversize", "categoria": "Moda y accesorios"},
-    {"q": "luces led pieza", "categoria": "Hogar y cocina"}
+    {
+     "q": "audifonos inalambricos",
+     "categoria": "Tecnología y gamer"
+    },
+    {
+     "q": "mouse gamer",
+     "categoria": "Tecnología y gamer"
+    },
+    {
+     "q": "parlante bluetooth",
+     "categoria": "Tecnología y gamer"
+    },
+    {
+     "q": "skate",
+     "categoria": "Deporte y aire libre"
+    },
+    {
+     "q": "poleron oversize",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "luces led pieza",
+     "categoria": "Hogar y cocina"
+    }
    ]
   },
   {
@@ -60,16 +148,84 @@
    "guia": "regalos-para-abuelos",
    "meta": 12,
    "reglas": [
-    {"incluye": "\\b(mantas?|frazadas?|cobertor|plaid|pantuflas?|batas?|masajeador(es)?|masajes?|almohada cervical|guatero|calientapies|reloj de pared|radio|lupa|tetera|juego de te|jardin|jardineria|maceteros?|maceta|regadera|lentes de lectura|pastillero|sillon reclinable|bastón|baston|1000 piezas)\\b"}
+    {
+     "incluye": "\\b(mantas?|frazadas?|cobertor|plaid|pantuflas?|batas?|masajeador(es)?|masajes?|almohada cervical|guatero|calientapies|reloj de pared|radio|lupa|tetera|juego de te|jardin|jardineria|maceteros?|maceta|regadera|lentes de lectura|pastillero|sillon reclinable|bastón|baston|1000 piezas)\\b"
+    }
    ],
    "excluye": "\\b(bebes?|baby|infantil|ninos?|ninas?|kids|control remoto|gamer)\\b",
    "busquedas": [
-    {"q": "manta polar", "categoria": "Hogar y cocina"},
-    {"q": "pantuflas", "categoria": "Calzado"},
-    {"q": "masajeador", "categoria": "Belleza y perfumes"},
-    {"q": "bata de levantarse", "categoria": "Moda y accesorios"},
-    {"q": "set jardineria", "categoria": "Hogar y cocina"},
-    {"q": "rompecabezas 1000 piezas", "categoria": "Niños y juguetes"}
+    {
+     "q": "manta polar",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "pantuflas",
+     "categoria": "Calzado"
+    },
+    {
+     "q": "masajeador",
+     "categoria": "Belleza y perfumes"
+    },
+    {
+     "q": "bata de levantarse",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "set jardineria",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "rompecabezas 1000 piezas",
+     "categoria": "Niños y juguetes"
+    },
+    {
+     "q": "pantuflas mujer",
+     "categoria": "Calzado"
+    },
+    {
+     "q": "pantuflas hombre",
+     "categoria": "Calzado"
+    },
+    {
+     "q": "masajeador cervical",
+     "categoria": "Belleza y perfumes"
+    },
+    {
+     "q": "masajeador de pies",
+     "categoria": "Belleza y perfumes"
+    },
+    {
+     "q": "juego de té",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "tetera",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "maceteros",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "radio portátil",
+     "categoria": "Tecnología y gamer"
+    },
+    {
+     "q": "reloj de pared",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "almohada cervical",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "lentes de lectura",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "pastillero semanal",
+     "categoria": "Hogar y cocina"
+    }
    ]
   },
   {
@@ -77,7 +233,11 @@
    "guia": "regalos-para-la-casa",
    "meta": 25,
    "reglas": [
-    {"categorias": ["Hogar y cocina"]}
+    {
+     "categorias": [
+      "Hogar y cocina"
+     ]
+    }
    ],
    "busquedas": []
   },
@@ -85,9 +245,14 @@
    "nombre": "Para el calor",
    "guia": "para-el-calor",
    "meta": 15,
-   "temporada": {"desde": "11-15", "hasta": "02-28"},
+   "temporada": {
+    "desde": "11-15",
+    "hasta": "02-28"
+   },
    "reglas": [
-    {"incluye": "\\b(piscinas?|cooler|ventilador|quitasol|traje de bano|bikini|protector solar|bloqueador|sandalias?|chalas?|lentes de sol|inflable|playa|aire acondicionado|climatizador|botella)\\b"}
+    {
+     "incluye": "\\b(piscinas?|cooler|ventilador|quitasol|traje de bano|bikini|protector solar|bloqueador|sandalias?|chalas?|lentes de sol|inflable|playa|aire acondicionado|climatizador|botella)\\b"
+    }
    ],
    "busquedas": []
   },
@@ -95,17 +260,41 @@
    "nombre": "Vuelta a clases",
    "guia": "vuelta-a-clases",
    "meta": 15,
-   "temporada": {"desde": "01-15", "hasta": "03-20"},
+   "temporada": {
+    "desde": "01-15",
+    "hasta": "03-20"
+   },
    "reglas": [
-    {"incluye": "\\b(mochilas?|loncheras?|estuches?|utiles|escolar(es)?|cuadernos?|calculadora|zapatos? escolar(es)?|uniforme|delantal|cotona|lapices|plumones)\\b", "excluye": "\\b(camping|trekking|notebook gamer)\\b"}
+    {
+     "incluye": "\\b(mochilas?|loncheras?|estuches?|utiles|escolar(es)?|cuadernos?|calculadora|zapatos? escolar(es)?|uniforme|delantal|cotona|lapices|plumones)\\b",
+     "excluye": "\\b(camping|trekking|notebook gamer)\\b"
+    }
    ],
    "busquedas": [
-    {"q": "mochila escolar", "categoria": "Moda y accesorios"},
-    {"q": "zapatos escolares", "categoria": "Calzado"},
-    {"q": "lonchera", "categoria": "Hogar y cocina"},
-    {"q": "estuche escolar", "categoria": "Niños y juguetes"},
-    {"q": "zapatillas niño", "categoria": "Calzado"},
-    {"q": "calculadora cientifica", "categoria": "Tecnología y gamer"}
+    {
+     "q": "mochila escolar",
+     "categoria": "Moda y accesorios"
+    },
+    {
+     "q": "zapatos escolares",
+     "categoria": "Calzado"
+    },
+    {
+     "q": "lonchera",
+     "categoria": "Hogar y cocina"
+    },
+    {
+     "q": "estuche escolar",
+     "categoria": "Niños y juguetes"
+    },
+    {
+     "q": "zapatillas niño",
+     "categoria": "Calzado"
+    },
+    {
+     "q": "calculadora cientifica",
+     "categoria": "Tecnología y gamer"
+    }
    ]
   }
  ]

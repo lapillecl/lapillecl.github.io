@@ -1,5 +1,5 @@
 {
- "nota": "Búsquedas extra para que el robot reponga hasta la meta (se suman a las A/B de demanda.json). Editar libremente.",
+ "nota": "Búsquedas extra para que el robot reponga hasta la meta (se suman a las A/B de demanda.json). Editar libremente. 22 dic: +77 (verano, para él, abuelos, moda y calzado); el robot rota y deja para el final las usadas en las últimas corridas.",
  "busquedas": [
   {
    "q": "polera hombre",
@@ -808,6 +808,314 @@
   {
    "q": "mesa plegable",
    "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "polera oversize",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "polera lino hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "camisa lino",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "short lino mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "vestido largo",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "falda mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "bermuda hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "bikini",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "short de baño hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "sombrero playa",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "lentes de sol mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "lentes de sol hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "bolso playa",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "mochila mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "cartera cuero",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "collar plata",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "aros plata",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "pijama mujer verano",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "pijama hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "polerón hombre",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "chaqueta liviana mujer",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "cinturón cuero",
+   "categoria": "Moda y accesorios"
+  },
+  {
+   "q": "zapatillas running mujer",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "zapatillas running hombre",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "zapatillas urbanas hombre",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "zapatillas blancas mujer",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "sandalias plataforma",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "chalas mujer",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "alpargatas",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "mocasines",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "zapatillas niña",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "hawaianas",
+   "categoria": "Calzado"
+  },
+  {
+   "q": "after sun",
+   "categoria": "Belleza y perfumes"
+  },
+  {
+   "q": "crema hidratante",
+   "categoria": "Belleza y perfumes"
+  },
+  {
+   "q": "sérum vitamina c",
+   "categoria": "Belleza y perfumes"
+  },
+  {
+   "q": "plancha de pelo",
+   "categoria": "Belleza y perfumes"
+  },
+  {
+   "q": "cortapelo",
+   "categoria": "Belleza y perfumes"
+  },
+  {
+   "q": "maquillaje set",
+   "categoria": "Belleza y perfumes"
+  },
+  {
+   "q": "juego de sartenes",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "botella térmica",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "ventilador de pie",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "ventilador de torre",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "toallas de playa",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "sábanas",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "plumón verano",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "lámpara de escritorio",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "manta polar",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "bata de levantarse",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "pantuflas mujer",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "pantuflas hombre",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "masajeador cervical",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "masajeador de pies",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "juego de té",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "maceteros",
+   "categoria": "Hogar y cocina"
+  },
+  {
+   "q": "banda elástica ejercicio",
+   "categoria": "Deporte y aire libre"
+  },
+  {
+   "q": "mat de yoga",
+   "categoria": "Deporte y aire libre"
+  },
+  {
+   "q": "scooter",
+   "categoria": "Deporte y aire libre"
+  },
+  {
+   "q": "carpa",
+   "categoria": "Deporte y aire libre"
+  },
+  {
+   "q": "balón de fútbol",
+   "categoria": "Deporte y aire libre"
+  },
+  {
+   "q": "paleta de playa",
+   "categoria": "Deporte y aire libre"
+  },
+  {
+   "q": "kayak inflable",
+   "categoria": "Deporte y aire libre"
+  },
+  {
+   "q": "autos de juguete",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "juego de mesa familiar",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "rompecabezas 1000 piezas",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "plasticina",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "pistola de agua",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "flotador",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "tablet niños",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "patineta",
+   "categoria": "Niños y juguetes"
+  },
+  {
+   "q": "audífonos inalámbricos",
+   "categoria": "Tecnología y gamer"
+  },
+  {
+   "q": "reloj inteligente",
+   "categoria": "Tecnología y gamer"
+  },
+  {
+   "q": "power bank",
+   "categoria": "Tecnología y gamer"
+  },
+  {
+   "q": "cargador inalámbrico",
+   "categoria": "Tecnología y gamer"
+  },
+  {
+   "q": "teclado mecánico",
+   "categoria": "Tecnología y gamer"
+  },
+  {
+   "q": "juego nintendo switch",
+   "categoria": "Tecnología y gamer"
+  },
+  {
+   "q": "cámara instantánea",
+   "categoria": "Tecnología y gamer"
+  },
+  {
+   "q": "disco ssd",
+   "categoria": "Tecnología y gamer"
   }
  ]
 }
