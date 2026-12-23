@@ -1,19 +1,13 @@
 {
- "desde": "2026-12-15T10:00:00Z",
- "hasta": "2026-12-22T10:00:00Z",
- "visitas": 71,
+ "desde": "2026-12-16T10:00:00Z",
+ "hasta": "2026-12-23T10:00:00Z",
+ "visitas": 59,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 47
-  },
-  {
-   "ruta": "/guias/regalos-amigo-secreto.html",
-   "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real · La Pillé",
-   "evento": false,
-   "conteo": 5
+   "conteo": 41
   },
   {
    "ruta": "/guias/regalos-navidad-bajo-20000.html",
@@ -22,8 +16,8 @@
    "conteo": 2
   },
   {
-   "ruta": "/guias/regalos-para-ella.html",
-   "titulo": "Regalos para ella en oferta real (Navidad y cumpleaños) · La Pillé",
+   "ruta": "/guias/regalos-amigo-secreto.html",
+   "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real · La Pillé",
    "evento": false,
    "conteo": 2
   },
@@ -34,25 +28,40 @@
    "conteo": 2
   },
   {
+   "ruta": "/guias/regalos-para-el.html",
+   "titulo": "Regalos para él en oferta real (Navidad y cumpleaños) · La Pillé",
+   "evento": false,
+   "conteo": 1
+  },
+  {
    "ruta": "/tendencias.html",
    "titulo": "Lo más buscado en Chile esta semana, y si conviene comprarlo · La Pillé",
    "evento": false,
    "conteo": 1
   }
  ],
- "clicsTotal": 10,
+ "clicsTotal": 6,
  "clicsPorCategoria": {
-  "guia": 6,
-  "deporte-y-aire-libre": 2,
-  "belleza-y-perfumes": 1,
-  "calzado": 1
+  "guia": 3,
+  "tecnologia-y-gamer": 2,
+  "deporte-y-aire-libre": 1
  },
  "clicsPorVeredicto": {
-  "regalos-amigo-secreto": 4,
-  "regalos-navidad-bajo-20000": 2,
-  "compra": 4
+  "compra": 3,
+  "regalos-amigo-secreto": 2,
+  "regalos-navidad-bajo-20000": 1
  },
  "ofertasConMasClics": [
+  {
+   "oferta": "audifonos-motorola-motobuds-150-in-ear-b-18107",
+   "nombre": "Audifonos Motorola Motobuds 150 In Ear Bluetooth Tws Blanco",
+   "clics": 1
+  },
+  {
+   "oferta": "audifonos-bluetooth-32hrs-w64-hoco-19990",
+   "nombre": "Audifonos Bluetooth 32Hrs W64 Hoco",
+   "clics": 1
+  },
   {
    "oferta": "parlante-bluetooth-boom-mini-negro-sleve-8990",
    "nombre": "Parlante Bluetooth Boom Mini Negro Sleve",
@@ -72,66 +81,22 @@
    "oferta": "casco-bicicleta-hud-y-negro-talla-m-54-5-56292",
    "nombre": "Casco Bicicleta Hud-Y Negro Talla M 54-58cm Abus",
    "clics": 1
-  },
-  {
-   "oferta": "sello-tela-ventana-de-aire-acondicionado-19990",
-   "nombre": "Sello Tela Ventana de Aire Acondicionado Portátil Kuangye",
-   "clics": 1
-  },
-  {
-   "oferta": "almohada-microfibra-soft-support-50x70-m-5290",
-   "nombre": "Almohada microfibra soft support 50x70 Masel",
-   "clics": 1
-  },
-  {
-   "oferta": "piscina-inflable-blue-bliss-splash-147x3-11745",
-   "nombre": "Piscina Inflable Blue Bliss Splash 147x33 Cm Intex",
-   "clics": 1
-  },
-  {
-   "oferta": "balsamo-labial-vaseline-6090",
-   "nombre": "Bálsamo Labial Vaseline",
-   "clics": 1
-  },
-  {
-   "oferta": "piscina-centro-de-juegos-inflable-57444--54990",
-   "nombre": "Piscina Centro de Juegos Inflable 57444 Dinosaurio Intex",
-   "clics": 1
-  },
-  {
-   "oferta": "zapatilla-urbana-unisex-upland-blanco-va-44990",
-   "nombre": "Zapatilla Urbana Unisex Upland Blanco Vans",
-   "clics": 1
   }
  ],
- "busquedas": [
-  {
-   "termino": "Perfume",
-   "veces": 1
-  }
- ],
- "busquedasSinResultado": [
-  {
-   "termino": "Perfume cloud",
-   "veces": 1
-  }
- ],
+ "busquedas": [],
+ "busquedasSinResultado": [],
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 34
+   "conteo": 31
   },
   {
    "origen": "l.instagram.com",
-   "conteo": 7
+   "conteo": 8
   },
   {
    "origen": "ig",
-   "conteo": 6
-  },
-  {
-   "origen": "Google",
-   "conteo": 1
+   "conteo": 5
   },
   {
    "origen": "www.facebook.com",
