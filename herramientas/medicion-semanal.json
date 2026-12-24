@@ -1,35 +1,35 @@
 {
- "desde": "2026-12-16T10:00:00Z",
- "hasta": "2026-12-23T10:00:00Z",
- "visitas": 59,
+ "desde": "2026-12-17T11:00:00Z",
+ "hasta": "2026-12-24T11:00:00Z",
+ "visitas": 42,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 41
+   "conteo": 31
   },
   {
    "ruta": "/guias/regalos-navidad-bajo-20000.html",
    "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado · La Pillé",
    "evento": false,
-   "conteo": 2
+   "conteo": 1
   },
   {
    "ruta": "/guias/regalos-amigo-secreto.html",
    "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real · La Pillé",
    "evento": false,
-   "conteo": 2
-  },
-  {
-   "ruta": "/lista.html",
-   "titulo": "Lista de deseos · La Pillé",
-   "evento": false,
-   "conteo": 2
+   "conteo": 1
   },
   {
    "ruta": "/guias/regalos-para-el.html",
    "titulo": "Regalos para él en oferta real (Navidad y cumpleaños) · La Pillé",
+   "evento": false,
+   "conteo": 1
+  },
+  {
+   "ruta": "/lista.html",
+   "titulo": "Lista de deseos · La Pillé",
    "evento": false,
    "conteo": 1
   },
@@ -40,16 +40,12 @@
    "conteo": 1
   }
  ],
- "clicsTotal": 6,
+ "clicsTotal": 2,
  "clicsPorCategoria": {
-  "guia": 3,
-  "tecnologia-y-gamer": 2,
-  "deporte-y-aire-libre": 1
+  "tecnologia-y-gamer": 2
  },
  "clicsPorVeredicto": {
-  "compra": 3,
-  "regalos-amigo-secreto": 2,
-  "regalos-navidad-bajo-20000": 1
+  "compra": 2
  },
  "ofertasConMasClics": [
   {
@@ -61,26 +57,6 @@
    "oferta": "audifonos-bluetooth-32hrs-w64-hoco-19990",
    "nombre": "Audifonos Bluetooth 32Hrs W64 Hoco",
    "clics": 1
-  },
-  {
-   "oferta": "parlante-bluetooth-boom-mini-negro-sleve-8990",
-   "nombre": "Parlante Bluetooth Boom Mini Negro Sleve",
-   "clics": 1
-  },
-  {
-   "oferta": "mochila-mujer-xtrem-13990",
-   "nombre": "Mochila Mujer Xtrem",
-   "clics": 1
-  },
-  {
-   "oferta": "polera-deportiva-ciclismo-hombre-ixs-19990",
-   "nombre": "Polera Deportiva Ciclismo Hombre Ixs",
-   "clics": 1
-  },
-  {
-   "oferta": "casco-bicicleta-hud-y-negro-talla-m-54-5-56292",
-   "nombre": "Casco Bicicleta Hud-Y Negro Talla M 54-58cm Abus",
-   "clics": 1
   }
  ],
  "busquedas": [],
@@ -88,15 +64,15 @@
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 31
-  },
-  {
-   "origen": "l.instagram.com",
-   "conteo": 8
+   "conteo": 23
   },
   {
    "origen": "ig",
    "conteo": 5
+  },
+  {
+   "origen": "l.instagram.com",
+   "conteo": 3
   },
   {
    "origen": "www.facebook.com",
