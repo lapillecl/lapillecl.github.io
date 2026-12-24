@@ -454,10 +454,11 @@
   "nombre": "Set de mancuernas Sportime 30 kg con unión",
   "precio": 32990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-10T01:37:23Z",
   "message_id": 52,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "oso-peluche-opaline-7490": {
   "nombre": "Oso de peluche Opaline",
@@ -473,28 +474,31 @@
   "nombre": "Casa de muñecas de Gaby con sonidos",
   "precio": 125990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-10T01:37:32Z",
   "message_id": 54,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "botella-termica-1000ml-zola-verde-menta--16990": {
   "nombre": "Botella Termica 1000ml Zola Verde Menta Zola Outdoors",
   "precio": 16990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-13T16:26:00Z",
   "message_id": 56,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "bicicleta-equilibrio-sin-pedales-de-apre-19900": {
   "nombre": "Bicicleta Equilibrio Sin Pedales De Aprendizaje Negro",
   "precio": 19900,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-13T16:26:04Z",
   "message_id": 57,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "zapatilla-mujer-zapatillas-handball-spez-59990": {
   "nombre": "Zapatilla Mujer Zapatillas Handball Spezial Amarillo Adidas",
@@ -510,10 +514,11 @@
   "nombre": "Zapatillas Gazelle Indoor Adidas",
   "precio": 69990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-13T16:26:16Z",
   "message_id": 59,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "bicicleta-infantil-barbie-16-blanco-bian-99900": {
   "nombre": "Bicicleta Infantil Barbie 16 Blanco Bianchi",
@@ -529,19 +534,21 @@
   "nombre": "Mochila Mujer Xtrem",
   "precio": 16990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-13T16:26:25Z",
   "message_id": 61,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "organizador-de-juguetes-apilable-babymin-19990": {
   "nombre": "Organizador De Juguetes Apilable Babymine",
   "precio": 19990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-13T17:05:00Z",
   "message_id": 62,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "gama-pack-secador-bora-alisador-elegance-14990": {
   "nombre": "Gama Pack Secador Bora + Alisador Elegance Avocado Ga Ma Italy",
@@ -617,10 +624,11 @@
   "nombre": "Cafetera Italiana 9 tazas",
   "precio": 12990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-14T23:37:36Z",
   "message_id": 70,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "audifonos-motorola-motobuds-250-in-ear-b-19990": {
   "nombre": "Audifonos Motorola Motobuds 250 In Ear Bluetooth Tws Negro",
@@ -676,19 +684,21 @@
   "nombre": "Zapatilla Urbana Unisex Upland Blanco Vans",
   "precio": 44990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:40:58Z",
   "message_id": 76,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "botella-termica-1000ml-zola-blanco-zola--16990": {
   "nombre": "Botella Termica 1000ml Zola Blanco Zola Outdoors",
   "precio": 16990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:41:04Z",
   "message_id": 77,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "piscina-centro-de-juegos-inflable-57444--54990": {
   "nombre": "Piscina Centro de Juegos Inflable 57444 Dinosaurio Intex",
@@ -704,19 +714,21 @@
   "nombre": "Botella Térmica Niños Barbie 450ml Acero Inox Uma",
   "precio": 8990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:41:20Z",
   "message_id": 79,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "juego-de-mesa-tablero-chino-toyng-6990": {
   "nombre": "Juego de Mesa Tablero Chino Toyng",
   "precio": 6990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:41:25Z",
   "message_id": 80,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "set-de-coche-de-munecas-3-en-infanti-46990": {
   "nombre": "Set De Coche De Muñecas 3 En Infanti",
@@ -732,46 +744,51 @@
   "nombre": "Patines Lineales Rosado Ajustables",
   "precio": 22990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:41:35Z",
   "message_id": 82,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "audifonos-bluetooth-32hrs-w64-hoco-19990": {
   "nombre": "Audifonos Bluetooth 32Hrs W64 Hoco",
   "precio": 19990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:41:40Z",
   "message_id": 83,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "licuadora-mischung-albin-trotter-49990": {
   "nombre": "Licuadora Mischung Albin Trotter",
   "precio": 49990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:41:44Z",
   "message_id": 84,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "licuadora-individual-ina-blast-black-nin-59990": {
   "nombre": "Licuadora Individual Ina Blast Black Ninja",
   "precio": 59990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-15T22:41:49Z",
   "message_id": 85,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "sombrilla-quitasol-para-coches-protector-9990": {
   "nombre": "Sombrilla Quitasol Para Coches Protector Uv Sombrilla",
   "precio": 9990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:47:32Z",
   "message_id": 86,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "polera-deportiva-hombre-the-north-face-27990": {
   "nombre": "Polera Deportiva Hombre The North Face",
@@ -787,28 +804,31 @@
   "nombre": "Polerones Urbano Hombre Adidas",
   "precio": 69990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:47:41Z",
   "message_id": 88,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "casco-bicicleta-airbreaker-negro-rojo-ta-96526": {
   "nombre": "Casco Bicicleta Airbreaker Negro Rojo Talla S 51-55cm Abus",
   "precio": 96526,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:47:46Z",
   "message_id": 89,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "casco-bicicleta-hud-y-negro-talla-m-54-5-56292": {
   "nombre": "Casco Bicicleta Hud-Y Negro Talla M 54-58cm Abus",
   "precio": 56292,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:47:50Z",
   "message_id": 90,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "casco-bicicleta-hud-y-blanco-brillante-t-56292": {
   "nombre": "Casco Bicicleta Hud-Y Blanco Brillante Talla L 57-61cm Abus",
@@ -925,10 +945,11 @@
   "nombre": "Audífonos Sleve Pulse ANC Over-Ear Inalámbricos con Cancelación Activa de Ruido",
   "precio": 19990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-18T16:52:47Z",
   "message_id": 104,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "auriculares-in-ear-inalambricos-aiwa-awt-14990": {
   "nombre": "Auriculares In-ear Inalámbricos Aiwa Awtwsg50ancw Noise Cancelling Blanco",
@@ -954,10 +975,11 @@
   "nombre": "Casco Bicicleta Montrailer Naranja Talla M 55-58cm Abus",
   "precio": 53496,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-20T16:58:31Z",
   "message_id": 107,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "bolso-de-viaje-active-grande-color-verde-13790": {
   "nombre": "Bolso De Viaje Active Grande Color Verde Totto",
@@ -1023,10 +1045,11 @@
   "nombre": "Cortez Zapatilla Urbana Mujer Cuero Blanco Nike",
   "precio": 78990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-20T16:59:02Z",
   "message_id": 114,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "polera-hombre-azul-doo-australia-9990": {
   "nombre": "Polera Hombre Azul Doo Australia",
@@ -1042,10 +1065,11 @@
   "nombre": "Zueco Plataforma Unisex Crush Clog Beige Crocs",
   "precio": 48990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-20T16:59:11Z",
   "message_id": 116,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "audifonos-inalambricos-jbl-wave-buds-2-c-28890": {
   "nombre": "Audífonos Inalámbricos JBL Wave Buds 2 con Bluetooth 5.3 y Cancelación de Ruido en Azul",
@@ -1071,28 +1095,31 @@
   "nombre": "Extractor de Leche Verona + Aspirador Nasal Infanti",
   "precio": 34000,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T00:10:38Z",
   "message_id": 119,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "mochila-urbana-roma-22-litros-gris-disco-9990": {
   "nombre": "Mochila urbana roma 22 litros gris Discovery",
   "precio": 9990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T00:10:42Z",
   "message_id": 120,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "mochila-zoo-skip-hop-13990": {
   "nombre": "Mochila Zoo Skip Hop",
   "precio": 13990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T00:10:47Z",
   "message_id": 121,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "jbl-go-5-bt-speaker-white-blanco-33590": {
   "nombre": "Jbl Go 5 Bt Speaker-white Blanco",
@@ -1108,10 +1135,11 @@
   "nombre": "TERMO MATERO AQUA CON BOMBILLA 450ML Thermos",
   "precio": 6590,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T00:10:55Z",
   "message_id": 123,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "parlante-bluetooth-jbl-grip-bt-violeta-h-43190": {
   "nombre": "Parlante Bluetooth JBL Grip BT Violeta Harman",
@@ -1137,99 +1165,110 @@
   "nombre": "Afeitadora Corporal Hydro Shave SG-8300 Siegen",
   "precio": 19990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T00:11:08Z",
   "message_id": 126,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "zapatillas-gazelle-mujer-blanco-adidas-59990": {
   "nombre": "Zapatillas Gazelle Mujer Blanco Adidas",
   "precio": 59990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:02Z",
   "message_id": 127,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "zapatilla-mujer-zapatillas-campus-00s-ca-59990": {
   "nombre": "Zapatilla Mujer ZAPATILLAS CAMPUS 00s Café Café Adidas",
   "precio": 59990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:06Z",
   "message_id": 128,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "zapatillas-sambae-mujer-adidas-59990": {
   "nombre": "Zapatillas Sambae Mujer Adidas",
   "precio": 59990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:10Z",
   "message_id": 129,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "sandalia-mujer-hydro-moc-drift-gris-merr-24990": {
   "nombre": "Sandalia Mujer Hydro Moc Drift Gris Merrell",
   "precio": 24990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:14Z",
   "message_id": 130,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "zapatilla-ventura-hombre-azul-10-5-us-ca-44990": {
   "nombre": "Zapatilla Ventura Hombre Azul 10.5 US Caterpillar",
   "precio": 44990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:19Z",
   "message_id": 131,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "set-2-cuchillos-santoku-ring-wayu-20990": {
   "nombre": "Set 2 Cuchillos Santoku Ring Wayu",
   "precio": 20990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:22Z",
   "message_id": 132,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "poleron-hombre-negro-adidas-59990": {
   "nombre": "Polerón Hombre Negro Adidas",
   "precio": 59990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:27Z",
   "message_id": 133,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "termo-mate-400-ml-amarillo-thermos-6590": {
   "nombre": "TERMO MATE 400 ML AMARILLO Thermos",
   "precio": 6590,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:31Z",
   "message_id": 134,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "set-skincare-edicion-especial-2un-banila-20985": {
   "nombre": "Set Skincare Edición Especial - 2un Banila Co",
   "precio": 20985,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:35Z",
   "message_id": 135,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  },
  "agenda-snoopy-cuaderno-planner-organizad-12990": {
   "nombre": "Agenda Snoopy Cuaderno Planner Organizador A5 Anillada",
   "precio": 12990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-22T23:48:40Z",
   "message_id": 136,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-24T23:41:42Z"
  }
 }
