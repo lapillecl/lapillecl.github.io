@@ -834,37 +834,41 @@
   "nombre": "Casco Bicicleta Hud-Y Blanco Brillante Talla L 57-61cm Abus",
   "precio": 56292,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:47:54Z",
   "message_id": 91,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "auriculares-jbl-gaming-quantum-120-jblqt-39990": {
   "nombre": "Auriculares JBL Gaming Quantum 120 JBLQTUM120BLKAM negro",
   "precio": 39990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:47:58Z",
   "message_id": 92,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "rack-mancuernas-3-niveles-drb-86-sdfit-109990": {
   "nombre": "Rack Mancuernas 3 Niveles DRB-86 Sdfit",
   "precio": 109990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:48:02Z",
   "message_id": 93,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "audifonos-deportivos-bluetooth-jbl-endur-96490": {
   "nombre": "Audifonos Deportivos Bluetooth JBL Endurance Zone Negro",
   "precio": 96490,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-16T23:48:07Z",
   "message_id": 94,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "anker-soundcore-audifonos-space-one-inal-63028": {
   "nombre": "Anker Soundcore Audífonos Space One, Inalámbricos, Bluetooth, Cancelación de Ruido Activa,",
@@ -890,46 +894,51 @@
   "nombre": "ZAPATILLA BOX MACHOMAI 3 10.5 US Nike",
   "precio": 79990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-18T16:52:13Z",
   "message_id": 98,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "botella-termica-710-ml-freesip-sunny-daz-20990": {
   "nombre": "Botella Térmica 710 ml Freesip Sunny Daze Owala",
   "precio": 20990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-18T16:52:17Z",
   "message_id": 99,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "audifonos-sleve-pulse-anc-over-ear-con-c-19990": {
   "nombre": "Audífonos Sleve Pulse ANC Over-Ear con Cancelación de Ruido Activa y 45 Horas de Batería",
   "precio": 19990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-18T16:52:22Z",
   "message_id": 100,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "sandalia-hombre-hydro-moc-verde-merrell-24990": {
   "nombre": "Sandalia Hombre Hydro Moc Verde Merrell",
   "precio": 24990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-18T16:52:27Z",
   "message_id": 101,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "zapatilla-savaleos-halterofilia-10-5-us--99990": {
   "nombre": "ZAPATILLA SAVALEOS HALTEROFILIA 10.5 US Nike",
   "precio": 99990,
   "vence": "2026-12-24T23:00:03Z",
-  "estado": "activa",
+  "estado": "vencida",
   "publicada": "2026-12-18T16:52:34Z",
   "message_id": 102,
-  "foto": true
+  "foto": true,
+  "baja": "2026-12-25T01:03:51Z"
  },
  "auriculares-inalambricos-motorola-xt800--28990": {
   "nombre": "Auriculares Inalámbricos Motorola Xt800 Negro",
