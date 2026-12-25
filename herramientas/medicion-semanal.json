@@ -1,13 +1,13 @@
 {
- "desde": "2026-12-17T11:00:00Z",
- "hasta": "2026-12-24T11:00:00Z",
- "visitas": 42,
+ "desde": "2026-12-18T10:00:00Z",
+ "hasta": "2026-12-25T10:00:00Z",
+ "visitas": 37,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 31
+   "conteo": 26
   },
   {
    "ruta": "/guias/regalos-navidad-bajo-20000.html",
@@ -64,11 +64,11 @@
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 23
+   "conteo": 19
   },
   {
    "origen": "ig",
-   "conteo": 5
+   "conteo": 4
   },
   {
    "origen": "l.instagram.com",
