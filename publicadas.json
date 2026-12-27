@@ -1279,5 +1279,95 @@
   "message_id": 136,
   "foto": true,
   "baja": "2026-12-24T23:41:42Z"
+ },
+ "sandalia-mujer-plateado-gacel-34990": {
+  "nombre": "Sandalia Mujer Plateado Gacel",
+  "precio": 34990,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:20:19Z",
+  "message_id": 137,
+  "foto": true
+ },
+ "peluche-mario-bros-con-cabeza-plastica-n-23990": {
+  "nombre": "Peluche Mario Bros Con Cabeza Plastica Nintendo",
+  "precio": 23990,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:20:25Z",
+  "message_id": 138,
+  "foto": true
+ },
+ "short-hombre-relaxed-levis-25790": {
+  "nombre": "Short Hombre Relaxed Levis",
+  "precio": 25790,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:20:36Z",
+  "message_id": 139,
+  "foto": true
+ },
+ "pocket-potters-harry-potter-antartica-li-10890": {
+  "nombre": "Pocket Potters Harry Potter Antartica Libros",
+  "precio": 10890,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:20:42Z",
+  "message_id": 140,
+  "foto": true
+ },
+ "tripode-para-microfono-escritorio-newo-9990": {
+  "nombre": "Trípode Para Micrófono Escritorio Newo",
+  "precio": 9990,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:20:49Z",
+  "message_id": 141,
+  "foto": true
+ },
+ "gama-pack-secador-bora-alisador-elegance-14890": {
+  "nombre": "Gama Pack Secador Bora + Alisador Elegance Avocado Ga Ma Italy",
+  "precio": 14890,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:20:55Z",
+  "message_id": 142,
+  "foto": true
+ },
+ "crema-facial-antiarrugas-200-gr-teatrica-5390": {
+  "nombre": "Crema Facial Antiarrugas 200 GR Teatrical",
+  "precio": 5390,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:20:59Z",
+  "message_id": 143,
+  "foto": true
+ },
+ "porcelana-crema-gel-facial-50gr-cicatric-11540": {
+  "nombre": "Porcelana Crema Gel Facial 50Gr Cicatricure",
+  "precio": 11540,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:21:07Z",
+  "message_id": 144,
+  "foto": true
+ },
+ "crema-facial-aclaradora-200-gr-teatrical-5390": {
+  "nombre": "Crema Facial Aclaradora 200 GR Teatrical",
+  "precio": 5390,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:21:13Z",
+  "message_id": 145,
+  "foto": true
+ },
+ "grejsimojs-peluche-100-oso-beige-ikea-29990": {
+  "nombre": "GREJSIMOJS peluche 100 oso/beige Ikea",
+  "precio": 29990,
+  "vence": "2026-12-29T18:18:55Z",
+  "estado": "activa",
+  "publicada": "2026-12-27T19:21:24Z",
+  "message_id": 146,
+  "foto": true
  }
 }
