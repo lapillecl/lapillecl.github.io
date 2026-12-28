@@ -810,7 +810,8 @@ def generar_historias(ofertas, cfg, enviar=True):
 # lunes: lo más buscado · miércoles: bajo $20 mil · viernes: las 5 Pillé de la semana · domingo: lista de espera
 # =====================================================================
 # 20 dic (Lucas): carrusel TODOS los días; en TikTok rinde mucho más el carrusel de fotos con sonido en tendencia.
-CARRUSEL_DIA = {0: "tendencias", 1: "minimos", 2: "bajo20", 3: "categoria", 4: "semana", 5: "extra", 6: "espera"}
+# 27 dic (Lucas): martes "Para niños" y sábado "Liquidación de verano" (ropa y calzado) en vez de mínimos y extra.
+CARRUSEL_DIA = {0: "tendencias", 1: "ninos", 2: "bajo20", 3: "categoria", 4: "semana", 5: "liquidacion", 6: "espera"}
 CATS_ROTACION = ["Moda y accesorios", "Calzado", "Niños y juguetes", "Belleza y perfumes", "Deporte y aire libre", "Hogar y cocina"]
 HASH_TT = "#ofertas #ofertaschile #descuentos #chile #regalos #compras"
 FORMATOS = {"tiktok": (1920, 220, 400, 170), "instagram": (1350, 110, 100, 90)}  # alto, margen arriba, abajo, derecha
@@ -984,6 +985,27 @@ def armar_carrusel(tipo, ofertas):
         slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
         texto = (f"🛍️ {cat}: las mejores ofertas reales de esta semana, revisadas con 90 días de historial.\n"
                  "Guárdalo y compártelo con quien lo necesita 📌\nMás ofertas: link en el perfil (lapille.cl)")
+    elif tipo in ("ninos", "liquidacion"):
+        if tipo == "ninos":
+            cats = ("Niños y juguetes",)
+            titulo = "Para niños: ofertas reales"
+            portada = ('<div class="kick" style="background:#141B2D">Para niños</div><h1>Regalos y cosas para los niños con descuento <em style="color:#141B2D">real</em></h1>'
+                       '<div class="sub">Juguetes, ropa y lo que necesitan, revisado con 90 días de historial.</div>')
+            texto = ("🧸 Para niños: juguetes, ropa y lo que necesitan, con descuento real. Revisamos 90 días de historial de cada uno.\n"
+                     "Guárdalo y compártelo con quien tiene niños 📌\nMás ofertas: link en el perfil (lapille.cl)")
+        else:
+            cats = ("Moda y accesorios", "Calzado")
+            titulo = "Liquidación de verano"
+            portada = ('<div class="kick" style="background:#141B2D">Liquidación de verano</div><h1>Ropa y zapatos que bajaron <em style="color:#141B2D">de verdad</em></h1>'
+                       '<div class="sub">No todo lo rebajado conviene. Estos sí: revisados con su historial de precios.</div>')
+            texto = ("☀️ Liquidación de verano: ropa y zapatos que bajaron de verdad, revisados con 90 días de historial.\n"
+                     "¿Cuál te llevarías? 👇\nMás ofertas: link en el perfil (lapille.cl)")
+        prods = _una_tienda(sorted([o for o in vig if o.get("categoria") in cats], key=lambda o: (o.get("veredicto") != "compra", ahorro(o))), 5,
+                            tienda=tienda_del_dia(tipo), por_cat=5)
+        if len(prods) < 3:
+            return None
+        slides.append(("pink", portada + '<div class="desl" style="margin-top:60px;background:#fff">Desliza →</div>'))
+        slides += [("mint" if i % 2 == 0 else "cream", _c_producto(o, "")) for i, o in enumerate(prods)]
     elif tipo == "extra":
         con_extra = [o for o in vig if o.get("extra") or any(p.get("precio") for p in o.get("pagos", []))]
         def final(o):
@@ -1169,7 +1191,7 @@ def bf_canales(cfg):
     red = {}
     for c in canales:
         s = str(c.get("service", "")).lower()
-        for k in ("instagram", "tiktok", "youtube"):
+        for k in ("instagram", "tiktok", "youtube", "facebook"):
             if k in s and k not in red:
                 red[k] = c
     return org, red
@@ -1255,6 +1277,15 @@ def bf_programar(cfg, titulo, texto, texto_yt, imagenes_ig, video, borrador=Fals
             res["instagram"] = "ok"
         except Exception as e:
             res["instagram"] = f"error: {e}"
+    # Facebook (27 dic, página facebook.com/lapillecl): el mismo carrusel 4:5 que Instagram
+    if "facebook" in red and imagenes_ig:
+        try:
+            ids_fb = [bf_subir(cfg, org, r) for r in imagenes_ig[:10]]
+            bf_publicar(cfg, base(red["facebook"], hoy, texto[:5000], [{"image": {"id": i}} for i in ids_fb],
+                                  {"facebook": {"type": "post"}}))
+            res["facebook"] = "ok"
+        except Exception as e:
+            res["facebook"] = f"error: {e}"
     # TikTok (Lucas, 16 dic): carrusel de fotos, no video. Buffer le manda un aviso al celular a la hora y Lucas lo
     # publica desde la app de TikTok eligiendo un sonido en tendencia (por API no se puede poner música).
     if "tiktok" in red and imagenes_tt:
@@ -1308,7 +1339,7 @@ def configurar_buffer():
     print("\nGuardada en robot.env. Probando...")
     try:
         _, red = bf_canales(leer_env())
-        for k in ("instagram", "tiktok", "youtube"):
+        for k in ("instagram", "tiktok", "facebook"):
             print(f"  {k:9}:", ("OK -> " + red[k].get("name", "")) if k in red else "NO está conectado en Buffer")
     except Exception as e:
         print("  Buffer: FALLA ->", e)
@@ -1368,7 +1399,7 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
                                             imagenes_tt=hechas.get("tiktok_jpg") or hechas["tiktok"])
         except Exception as e:
             res, hoy, manana = {"buffer": f"error: {e}"}, None, None
-        nombres = {"instagram": "Instagram (carrusel)", "tiktok": "TikTok (carrusel de fotos: te llega un aviso para ponerle sonido y publicar)", "youtube": "YouTube Shorts",
+        nombres = {"facebook": "Facebook (carrusel)", "instagram": "Instagram (carrusel)", "tiktok": "TikTok (carrusel de fotos: te llega un aviso para ponerle sonido y publicar)", "youtube": "YouTube Shorts",
                    "reel": "Instagram Reel", "buffer": "Buffer"}
         lineas = [f"📅 «{titulo}» {'guardado como BORRADOR' if borrador else 'programado'} en Buffer:"]
         for k, v in res.items():
@@ -1395,6 +1426,194 @@ def generar_carrusel(ofertas, cfg, tipo=None, enviar=True, borrador=False):
             tg_grupo(cfg, hechas["instagram"], "🖼️ Carrusel para el feed de Instagram (4:5), mismo texto")
         if video and "youtube" not in redes_ok:
             tg_avisar(cfg, "▶ Texto para YouTube Shorts (con links):\n\n" + texto_yt[:3500])
+
+
+# ---------- "Pillé del día" (27 dic): segundo TikTok, al día siguiente a las 13:00 ----------
+# Formato según el día en que sale: lunes "¿Adivina el precio?", miércoles "Antes vs. hoy", viernes "Este o este"
+# (solo Meli: Creators F no permite comparar ni veredictos negativos), el resto la Pillé normal. Solo TikTok (aviso
+# al celular para ponerle sonido en tendencia). No repite un producto en 14 días (pille-dia.json).
+PILLE_HORA = "13:00"
+PILLE_FORMATO = {0: "adivina", 2: "antes", 4: "esteoeste"}
+CATS_CAMI = ("Moda y accesorios", "Calzado", "Niños y juguetes", "Belleza y perfumes")
+
+
+def _pct_bajo(o):
+    hab = o.get("habitual") or 0
+    return round((hab - o["precio"]) * 100 / hab) if hab > o["precio"] else 0
+
+
+def _frase_veredicto(o):
+    minimo = o.get("minimo") or 0
+    if minimo and o["precio"] <= minimo * 1.03:
+        return "Pillé", "Su precio más bajo en 90 días"
+    p = _pct_bajo(o)
+    if p:
+        return ("Pillé" if o.get("veredicto") == "compra" else "Buen precio"), f"{p}% bajo su precio habitual"
+    return ("Pillé" if o.get("veredicto") == "compra" else "Buen precio"), "Revisado con 90 días de historial"
+
+
+def _c_foto_grande(o, texto_abajo):
+    return ('<div class="card"><div class="foto"><img src="' + _h(o.get("foto")) + '"></div>'
+            '<div class="info"><div class="nombre">' + _h(o["nombre"][:90]) + "</div>" + texto_abajo + "</div></div>")
+
+
+def _c_veredicto(o, letra=""):
+    v, frase = _frase_veredicto(o)
+    return ((f'<div class="kick">{_h(letra)}</div>' if letra else '<div class="kick">Nuestro veredicto</div>')
+            + f'<h1>{"🔥 " if v == "Pillé" else ""}{_h(v)}</h1><div class="sub">{_h(frase)}.</div>'
+            + '<div class="sub" style="margin-top:40px">Hoy: <b>' + pesos(o["precio"]) + "</b>"
+            + (" · habitual " + pesos(o["habitual"]) if _pct_bajo(o) else "") + "</div>")
+
+
+def _c_cierre_pille():
+    return ('<h1 style="margin-top:auto">¿Compro o espero? <em>Te lo decimos.</em></h1>'
+            '<div class="cta" style="margin-top:60px"><div>Link en el perfil · lapille.cl</div><div>Síguenos: una Pillé nueva cada día</div></div>')
+
+
+def armar_pille_dia(ofertas, formato, usados):
+    """Devuelve (titulo, slides, texto, prods) o None."""
+    vig = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") in ("compra", "buen-precio")
+           and o.get("foto") and o.get("id") not in usados and o.get("precio")]
+    if not vig:
+        vig = [o for o in ofertas if (fecha(o.get("vence", "")) or AHORA) > AHORA and o.get("veredicto") != "espera"
+               and o.get("foto") and o.get("id") not in usados and o.get("precio")]
+    orden = lambda o: (o.get("categoria") not in CATS_CAMI, o.get("veredicto") != "compra", -_pct_bajo(o))
+    vig.sort(key=orden)
+    if formato == "esteoeste":
+        mel = [o for o in vig if not _es_fal(o) and _pct_bajo(o) >= 10]
+        par = None
+        for i, a in enumerate(mel):
+            for b in mel[i + 1:]:
+                if b.get("categoria") == a.get("categoria") and abs(_pct_bajo(a) - _pct_bajo(b)) >= 3:
+                    par = (a, b)
+                    break
+            if par:
+                break
+        if not par:
+            formato = "normal"
+        else:
+            a, b = par
+            gana = a if _pct_bajo(a) >= _pct_bajo(b) else b
+            letra = "A" if gana is a else "B"
+            slides = [("navy", '<div class="kick">Este o este</div><h1>¿Cuál <em>conviene</em> más?</h1>'
+                               '<div class="sub">Dos ofertas parecidas. Comenta cuál elegirías antes de ver la respuesta 👇</div>'
+                               '<div class="desl" style="margin-top:60px">Desliza →</div>'),
+                      ("mint", '<div class="kick" style="background:#141B2D">Opción A</div>' + _c_producto(a, "")),
+                      ("cream", '<div class="kick" style="background:#141B2D">Opción B</div>' + _c_producto(b, "")),
+                      ("navy", f'<div class="kick">Conviene más</div><h1>La opción <em>{letra}</em></h1>'
+                               f'<div class="sub">Está {_pct_bajo(gana)}% bajo su precio habitual; la otra, {_pct_bajo(b if gana is a else a)}%. '
+                               'Las dos son buenas ofertas, revisadas con 90 días de historial.</div>'),
+                      ("pink", _c_cierre_pille())]
+            texto = ("🤔 ¿Este o este? Dos ofertas parecidas, una conviene más. Comenta A o B antes de ver la respuesta 👇\n"
+                     "Ofertas revisadas cada día: link en el perfil (lapille.cl)\n\n" + HASH_TT)
+            return "¿Este o este?", slides, texto, [a, b]
+    if formato == "antes":
+        cand = [o for o in vig if _pct_bajo(o) >= 15]
+        if not cand:
+            formato = "normal"
+        else:
+            o = cand[0]
+            ahorro = o["habitual"] - o["precio"]
+            slides = [("navy", '<div class="kick">Antes vs. hoy</div><h1>¿Cuánto bajó <em>de verdad?</em></h1>'
+                               '<div class="sub">Comparamos con su precio habitual de los últimos 90 días, no con el "antes" de la etiqueta.</div>'
+                               '<div class="desl" style="margin-top:60px">Desliza →</div>'),
+                      ("cream", _c_foto_grande(o, '<div class="precios"><span class="hab">' + pesos(o["habitual"]) + "</span>"
+                                                  '<span class="precio">' + pesos(o["precio"]) + "</span></div>"
+                                                  '<div class="ahorro">Ahorras ' + pesos(ahorro) + " (" + str(_pct_bajo(o)) + "%)</div>"
+                                                  + ('<div class="hash">' + HASHTAGS_FAL + "</div>" if _es_fal(o) else ""))),
+                      ("mint", _c_veredicto(o)),
+                      ("pink", _c_cierre_pille())]
+            texto = (f"📉 Antes vs. hoy: su precio habitual era {pesos(o['habitual'])} y hoy está a {pesos(o['precio'])}. "
+                     "Lo comparamos con 90 días de historial, no con la etiqueta.\n"
+                     "¿Lo comprarías? 👇\nLink en el perfil (lapille.cl)\n\n" + HASH_TT + (" " + HASHTAGS_FAL if _es_fal(o) else ""))
+            return "Antes vs. hoy", slides, texto, [o]
+    if not vig:
+        return None
+    o = vig[0]
+    if formato == "adivina":
+        slides = [("navy", _c_foto_grande(o, '<div class="ahorro" style="font-size:44px">¿Cuánto crees que cuesta hoy?</div>'
+                                             '<div class="sub">Comenta tu apuesta y desliza 👇</div>')),
+                  ("mint", _c_producto(o, "")),
+                  ("cream", _c_veredicto(o)),
+                  ("pink", _c_cierre_pille())]
+        texto = ("🤔 ¿Adivina el precio? Comenta cuánto crees que cuesta hoy y desliza para ver si le achuntaste 👇\n"
+                 "Ofertas revisadas cada día: link en el perfil (lapille.cl)\n\n" + HASH_TT + (" " + HASHTAGS_FAL if _es_fal(o) else ""))
+        return "¿Adivina el precio?", slides, texto, [o]
+    slides = [("navy", '<div class="kick">La Pillé del día</div><h1>¿Este descuento es <em>real?</em></h1>'
+                       '<div class="sub">Lo revisamos con 90 días de historial de precios.</div><div class="desl" style="margin-top:60px">Desliza →</div>'),
+              ("mint", _c_producto(o, "")),
+              ("cream", _c_veredicto(o)),
+              ("pink", _c_cierre_pille())]
+    v, frase = _frase_veredicto(o)
+    texto = (f"🔥 La Pillé del día: {frase.lower()}. ¿Te lo llevarías? 👇\n"
+             "Ofertas revisadas cada día: link en el perfil (lapille.cl)\n\n" + HASH_TT + (" " + HASHTAGS_FAL if _es_fal(o) else ""))
+    return "La Pillé del día", slides, texto, [o]
+
+
+def generar_pille_dia(ofertas, cfg, formato=None, enviar=True):
+    """Arma la "Pillé del día" (TikTok 9:16) y la programa en Buffer para mañana a las 13:00 (aviso al celular)."""
+    if not NAV or not NAV.ctx:
+        return
+    manana = datetime.now() + timedelta(days=1)
+    formato = formato or PILLE_FORMATO.get(manana.weekday(), "normal")
+    reg_ruta = os.path.join(CARPETA, "pille-dia.json")
+    registro = leer_json_local("pille-dia.json", {})
+    limite = (datetime.now() - timedelta(days=14)).strftime("%Y-%m-%d")
+    usados = {k for k, v in registro.items() if v >= limite}
+    armado = armar_pille_dia(ofertas, formato, usados)
+    if not armado:
+        print("Pillé del día: no hay ofertas para armarla.")
+        return
+    titulo, slides, texto, prods = armado
+    carpeta = os.path.join(CARPETA, "carruseles", manana.strftime("%Y-%m-%d") + "-pille-dia")
+    marca = os.path.join(carpeta, "programado-en-buffer.txt")
+    if enviar and os.path.exists(marca):
+        print("Pillé del día: ya estaba programada para mañana; no la programo de nuevo.")
+        return
+    os.makedirs(carpeta, exist_ok=True)
+    alto = FORMATOS["tiktok"][0]
+    pg = NAV.ctx.new_page()
+    rutas = []
+    try:
+        pg.set_viewport_size({"width": 1080, "height": alto})
+        for i, (cls, cuerpo) in enumerate(slides, 1):
+            pg.set_content(_slide(cls, cuerpo, i, len(slides), "tiktok"), wait_until="networkidle", timeout=60000)
+            pg.wait_for_timeout(500)
+            jpg = os.path.join(carpeta, f"{i:02d}.jpg")
+            pg.screenshot(path=jpg, type="jpeg", quality=92, clip={"x": 0, "y": 0, "width": 1080, "height": alto})
+            rutas.append(jpg)
+    except Exception as e:
+        print("Pillé del día: no pude generar las imágenes:", e)
+        return
+    finally:
+        pg.close()
+    with open(os.path.join(carpeta, "TEXTO.txt"), "w", encoding="utf-8") as f:
+        f.write(texto)
+    print(f"Pillé del día «{titulo}»: {len(slides)} láminas en {carpeta}")
+    if not enviar or not cfg.get("BUFFER_TOKEN"):
+        return
+    try:
+        org, red = bf_canales(cfg)
+        if "tiktok" not in red:
+            raise RuntimeError("TikTok no está conectado en Buffer")
+        ids = [bf_subir(cfg, org, r) for r in rutas]
+        cuando = _hora(manana, PILLE_HORA)
+        bf_publicar(cfg, {"channelId": red["tiktok"]["id"], "text": texto[:2150], "assets": [{"image": {"id": i}} for i in ids],
+                          "schedulingType": "notification", "mode": "customScheduled",
+                          "dueAt": cuando.astimezone().isoformat(timespec="seconds"),
+                          "metadata": {"tiktok": {"title": titulo[:90]}}, "source": "robot-lapille"})
+        with open(marca, "w", encoding="utf-8") as f:
+            f.write("tiktok\n")
+        for o in prods:
+            registro[o["id"]] = datetime.now().strftime("%Y-%m-%d")
+        with open(reg_ruta, "w", encoding="utf-8") as f:
+            json.dump(registro, f)
+        aviso = f"📅 «{titulo}» programada en TikTok para mañana {cuando.strftime('%d-%m %H:%M')} (te llega un aviso para ponerle sonido y publicar)."
+    except Exception as e:
+        aviso = f"⚠ «{titulo}» no se pudo programar en Buffer ({str(e)[:150]}). Te mando las fotos para subirla a mano."
+        tg_grupo(cfg, rutas, f"🎞️ «{titulo}»: carrusel de fotos para TikTok, ponle un sonido en tendencia. Texto:\n\n" + texto)
+    print(aviso)
+    tg_avisar(cfg, aviso)
 
 
 # =====================================================================
@@ -2410,6 +2629,16 @@ def main():
         finally:
             NAV.cerrar()
         return
+    if "--pille-dia" in sys.argv:  # arma la Pillé del día ahora: --pille-dia [normal|adivina|antes|esteoeste] [--no-enviar]
+        i = sys.argv.index("--pille-dia")
+        formato = sys.argv[i + 1] if len(sys.argv) > i + 1 and not sys.argv[i + 1].startswith("--") else None
+        NAV = Navegador()
+        try:
+            ofertas, _ = gh_bajar(cfg.get("GITHUB_TOKEN"))
+            generar_pille_dia(ofertas, cfg, formato, enviar="--no-enviar" not in sys.argv)
+        finally:
+            NAV.cerrar()
+        return
     if "--carrusel" in sys.argv:  # arma un carrusel ahora: --carrusel semana|bajo20|tendencias (por defecto, el del día o semana)
         i = sys.argv.index("--carrusel")
         tipo = sys.argv[i + 1] if len(sys.argv) > i + 1 and not sys.argv[i + 1].startswith("--") else (CARRUSEL_DIA.get(datetime.now().weekday()) or "semana")
@@ -2683,6 +2912,10 @@ def revisar_todo(ofertas, sha, cfg, prueba):
             generar_carrusel(quedan, cfg)
         except Exception as e:
             print("Carrusel: falló", e)
+        try:
+            generar_pille_dia(quedan, cfg)
+        except Exception as e:
+            print("Pillé del día: falló", e)
 
 
 if __name__ == "__main__":
