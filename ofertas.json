@@ -2,7 +2,7 @@
  {
   "id": "smartwatch-deportivo-k10-ofertas-claras--9890",
   "nombre": "Smartwatch Deportivo K10 Ofertas Claras 250012 Color de la caja Negro",
-  "categoria": "Hogar y cocina",
+  "categoria": "Tecnología y gamer",
   "precio": 9890,
   "minimo": 19990,
   "habitual": 19990,
@@ -20,6 +20,9 @@
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
     "precio": 7890
    }
+  ],
+  "colecciones": [
+   "Regalos para adolescentes"
   ]
  },
  {
@@ -41,7 +44,7 @@
  {
   "id": "flotador-inflable-56253-corazon-donut-89-5990",
   "nombre": "Flotador Inflable 56253 Corazón Donut 89x25x94 cm Intex",
-  "categoria": "Niños y juguetes",
+  "categoria": "Deporte y aire libre",
   "precio": 5990,
   "minimo": 8290,
   "habitual": 9090,
@@ -54,7 +57,7 @@
   "verificado": "2026-12-27T23:00:06Z",
   "vence": "2026-12-29T23:00:06Z",
   "colecciones": [
-   "Regalos para niños"
+   "Para el calor"
   ]
  },
  {
@@ -109,7 +112,11 @@
   "knasta": "https://knasta.cl/detail/falabella/147218720/x",
   "foto": "https://media.falabella.com/falabellaCL/147218720_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-27T23:00:06Z",
-  "vence": "2026-12-29T23:00:06Z"
+  "vence": "2026-12-29T23:00:06Z",
+  "colecciones": [
+   "Regalos para él",
+   "Para el calor"
+  ]
  },
  {
   "id": "zueco-unisex-classic-clog-gris-crocs-34990",
@@ -240,7 +247,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80670575/x",
   "foto": "https://media.falabella.com/falabellaCL/80670575_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-27T23:00:06Z",
-  "vence": "2026-12-31T23:00:06Z"
+  "vence": "2026-12-31T23:00:06Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "polera-hombre-lacoste-34990",
@@ -256,7 +266,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80808944/x",
   "foto": "https://media.falabella.com/falabellaCL/80808944_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-27T23:00:06Z",
-  "vence": "2026-12-31T23:00:06Z"
+  "vence": "2026-12-31T23:00:06Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "polera-hombre-lacoste-34990-808954",
@@ -272,7 +285,10 @@
   "knasta": "https://knasta.cl/detail/falabella/80808954/x",
   "foto": "https://media.falabella.com/falabellaCL/80808954_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-27T23:00:06Z",
-  "vence": "2026-12-31T23:00:06Z"
+  "vence": "2026-12-31T23:00:06Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "peluche-squishmallows-20-cm-flotador-lil-8990",
@@ -365,7 +381,10 @@
   "foto": "https://http2.mlstatic.com/D_NQ_NP_798210-MLC123612739089_122026-O.webp",
   "verificado": "2026-12-27T23:00:06Z",
   "vence": "2027-01-03T23:00:06Z",
-  "objetivo": 6690
+  "objetivo": 6690,
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "soporte-brazo-de-microfono-ajustable-ple-11990",
@@ -382,12 +401,15 @@
   "foto": "https://http2.mlstatic.com/D_NQ_NP_846391-MLA100097024495_122025-O.webp",
   "verificado": "2026-12-27T23:00:06Z",
   "vence": "2027-01-03T23:00:06Z",
-  "objetivo": 9690
+  "objetivo": 9690,
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "camara-de-seguridad-solar-anran-3mp-exte-63857",
   "nombre": "Cámara de Seguridad Solar Anran 3MP Exterior Inalámbrica con WiFi y Visión Nocturna a Colo",
-  "categoria": "Hogar y cocina",
+  "categoria": "Tecnología y gamer",
   "precio": 63857,
   "minimo": 55236,
   "habitual": 60852,
@@ -416,7 +438,10 @@
   "foto": "https://http2.mlstatic.com/D_NQ_NP_849931-MLA95642075964_102025-O.webp",
   "verificado": "2026-12-27T23:00:06Z",
   "vence": "2027-01-03T23:00:06Z",
-  "objetivo": 49990
+  "objetivo": 49990,
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "peluche-mario-bros-con-cabeza-plastica-n-23990",
