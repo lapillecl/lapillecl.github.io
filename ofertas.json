@@ -13,12 +13,16 @@
   "knasta": "https://knasta.cl/detail/falabella/80743181/x",
   "foto": "https://media.falabella.com/falabellaCL/80743181_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para ella",
+   "Regalos para los abuelos"
+  ]
  },
  {
   "id": "puff-redonda-tumbona-cama-reposa-pies-so-11990",
   "nombre": "Puff redonda tumbona cama reposa pies Sofa Inflable Portatil",
-  "categoria": "Hogar y cocina",
+  "categoria": "Deporte y aire libre",
   "precio": 11990,
   "minimo": 18990,
   "habitual": 19990,
@@ -29,7 +33,10 @@
   "knasta": "https://knasta.cl/detail/falabella/153898957/x",
   "foto": "https://media.falabella.com/falabellaCL/153898958_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "audifonos-sleve-one-2gen-bluetooth-24h-i-11990",
@@ -52,6 +59,9 @@
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
     "precio": 9990
    }
+  ],
+  "colecciones": [
+   "Regalos para adolescentes"
   ]
  },
  {
@@ -68,7 +78,10 @@
   "knasta": "https://knasta.cl/detail/falabella/145734968/x",
   "foto": "https://media.falabella.com/falabellaCL/145734968_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "short-hombre-carrier-cargo-azul-levis-25790",
@@ -84,7 +97,10 @@
   "knasta": "https://knasta.cl/detail/falabella/156826434/x",
   "foto": "https://media.falabella.com/falabellaCL/156826434_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "polerones-training-essentials-hombre-adi-29990",
@@ -100,7 +116,10 @@
   "knasta": "https://knasta.cl/detail/falabella/155261548/x",
   "foto": "https://media.falabella.com/falabellaCL/155261548_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "zapatillas-padel-speed-mujer-adidas-47990",
@@ -116,7 +135,10 @@
   "knasta": "https://knasta.cl/detail/falabella/152597116/x",
   "foto": "https://media.falabella.com/falabellaCL/152597117_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "polera-hombre-classic-tee-blanco-levis-13790",
@@ -132,7 +154,10 @@
   "knasta": "https://knasta.cl/detail/falabella/145511332/x",
   "foto": "https://media.falabella.com/falabellaCL/145511332_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "shorts-hombre-405-standard-azul-levis-32890",
@@ -148,7 +173,10 @@
   "knasta": "https://knasta.cl/detail/falabella/145732673/x",
   "foto": "https://media.falabella.com/falabellaCL/145732673_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "puff-gris-lino-muebles-hvm-24990",
@@ -164,12 +192,15 @@
   "knasta": "https://knasta.cl/detail/falabella/126057045/x",
   "foto": "https://media.falabella.com/falabellaCL/126057046_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "almohada-tummy-time-ocean-explorers-baby-24990",
   "nombre": "Almohada Tummy Time Ocean Explorers Baby Einstein",
-  "categoria": "Hogar y cocina",
+  "categoria": "Niños y juguetes",
   "precio": 24990,
   "minimo": 24990,
   "habitual": 34990,
@@ -180,7 +211,10 @@
   "knasta": "https://knasta.cl/detail/falabella/141734032/x",
   "foto": "https://media.falabella.com/falabellaCL/141734041_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
  },
  {
   "id": "chaqueta-hombre-walnut-springs-trucker-a-39990",
@@ -196,7 +230,10 @@
   "knasta": "https://knasta.cl/detail/falabella/157185302/x",
   "foto": "https://media.falabella.com/falabellaCL/157185302_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "chaqueta-hombre-relaxed-fit-trucker-azul-39990",
@@ -212,7 +249,10 @@
   "knasta": "https://knasta.cl/detail/falabella/156506757/x",
   "foto": "https://media.falabella.com/falabellaCL/156506757_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "zapatillas-urbano-court-mujer-adidas-32990",
@@ -228,7 +268,10 @@
   "knasta": "https://knasta.cl/detail/falabella/154276145/x",
   "foto": "https://media.falabella.com/falabellaCL/154276145_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "perfume-haya-edp-100-ml-mujer-lattafa-25090",
@@ -244,7 +287,10 @@
   "knasta": "https://knasta.cl/detail/falabella/144064405/x",
   "foto": "https://media.falabella.com/falabellaCL/144064406_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "camiseta-futbol-mujer-azul-adidas-16990",
@@ -260,7 +306,10 @@
   "knasta": "https://knasta.cl/detail/falabella/152598658/x",
   "foto": "https://media.falabella.com/falabellaCL/152598658_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "audifonos-inalambricos-maxell-bluetooth--9690",
@@ -283,6 +332,9 @@
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
     "precio": 7690
    }
+  ],
+  "colecciones": [
+   "Regalos para adolescentes"
   ]
  },
  {
@@ -299,7 +351,10 @@
   "knasta": "https://knasta.cl/detail/falabella/128408062/x",
   "foto": "https://media.falabella.com/falabellaCL/128408063_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "audifonos-inalambricos-maxell-bluetooth--14499",
@@ -322,6 +377,9 @@
     "texto": "$2.000 menos pagando con Mercado Pago (con dinero en tu cuenta)",
     "precio": 12499
    }
+  ],
+  "colecciones": [
+   "Regalos para adolescentes"
   ]
  },
  {
@@ -338,7 +396,10 @@
   "knasta": "https://knasta.cl/detail/falabella/142201221/x",
   "foto": "https://media.falabella.com/falabellaCL/142201222_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "poleron-perro-hombre-mascotachic-13590",
@@ -354,7 +415,10 @@
   "knasta": "https://knasta.cl/detail/falabella/142201225/x",
   "foto": "https://media.falabella.com/falabellaCL/142201226_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "perfume-mujer-amor-amor-edt-100ml-cachar-39990",
@@ -370,7 +434,10 @@
   "knasta": "https://knasta.cl/detail/falabella/15722504/x",
   "foto": "https://media.falabella.com/falabellaCL/15722504_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Regalos para ella"
+  ]
  },
  {
   "id": "sofa-seccional-l-3-cuerpos-2-puff-marron-163400",
@@ -386,7 +453,10 @@
   "knasta": "https://knasta.cl/detail/falabella/155633077/x",
   "foto": "https://media.falabella.com/falabellaCL/155633078_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "cama-wave-2-plazas-almohadas-rosen-209990",
@@ -402,7 +472,10 @@
   "knasta": "https://knasta.cl/detail/falabella/16692693/x",
   "foto": "https://media.falabella.com/falabellaCL/16692693_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "cama-europea-1-5-plazas-wave-almohada-ro-169990",
@@ -418,7 +491,10 @@
   "knasta": "https://knasta.cl/detail/falabella/16692692/x",
   "foto": "https://media.falabella.com/falabellaCL/16692692_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2026-12-30T23:00:04Z"
+  "vence": "2026-12-30T23:00:04Z",
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "smart-tv-xiaomi-tv-a-32-pulgadas-hd-1366-148636",
@@ -469,7 +545,10 @@
   "knasta": "https://knasta.cl/detail/falabella/133943340/x",
   "foto": "https://media.falabella.com/falabellaCL/133943340_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2027-01-01T23:00:04Z"
+  "vence": "2027-01-01T23:00:04Z",
+  "colecciones": [
+   "Regalos para él"
+  ]
  },
  {
   "id": "lanzador-loadout-nerf-13990",
@@ -557,7 +636,7 @@
  {
   "id": "botella-termica-flip-600-ml-benetton-9990",
   "nombre": "Botella Térmica Flip 600 ml Benetton",
-  "categoria": "Hogar y cocina",
+  "categoria": "Deporte y aire libre",
   "precio": 9990,
   "minimo": 7990,
   "habitual": 11990,
@@ -568,7 +647,10 @@
   "knasta": "https://knasta.cl/detail/falabella/883824499/x",
   "foto": "https://media.falabella.com/falabellaCL/883824499_005/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2027-01-01T23:00:04Z"
+  "vence": "2027-01-01T23:00:04Z",
+  "colecciones": [
+   "Para el calor"
+  ]
  },
  {
   "id": "saco-de-dormir-glamp3000-glamping-ultra--49990",
@@ -589,7 +671,7 @@
  {
   "id": "bicicleta-balance-sin-pedales-casco-apre-49990",
   "nombre": "Bicicleta balance sin pedales + Casco aprendizaje Equilibrio Rosado Freebe",
-  "categoria": "Deporte y aire libre",
+  "categoria": "Niños y juguetes",
   "precio": 49990,
   "minimo": 59990,
   "habitual": 59990,
@@ -600,7 +682,10 @@
   "knasta": "https://knasta.cl/detail/falabella/147516064/x",
   "foto": "https://media.falabella.com/falabellaCL/147516065_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2027-01-01T23:00:04Z"
+  "vence": "2027-01-01T23:00:04Z",
+  "colecciones": [
+   "Regalos para niños"
+  ]
  },
  {
   "id": "almohada-cervical-espuma-acanalada-60x40-14490",
@@ -616,7 +701,11 @@
   "knasta": "https://knasta.cl/detail/falabella/119982644/x",
   "foto": "https://media.falabella.com/falabellaCL/119982645_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2027-01-01T23:00:04Z"
+  "vence": "2027-01-01T23:00:04Z",
+  "colecciones": [
+   "Regalos para los abuelos",
+   "Para la casa"
+  ]
  },
  {
   "id": "freidora-de-aire-ut-steamfryer-ursus-tro-119990",
@@ -632,7 +721,10 @@
   "knasta": "https://knasta.cl/detail/falabella/16912503/x",
   "foto": "https://media.falabella.com/falabellaCL/16912503_1/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2027-01-01T23:00:04Z"
+  "vence": "2027-01-01T23:00:04Z",
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "colchon-excellence-plus-1-5-plazas-x-2-0-129990",
@@ -659,6 +751,9 @@
     "texto": "con tarjeta CMR",
     "precio": 109990
    }
+  ],
+  "colecciones": [
+   "Para la casa"
   ]
  },
  {
@@ -686,6 +781,9 @@
     "texto": "con tarjeta CMR",
     "precio": 17990
    }
+  ],
+  "colecciones": [
+   "Para la casa"
   ]
  },
  {
@@ -734,12 +832,15 @@
   "knasta": "https://knasta.cl/detail/falabella/152808837/x",
   "foto": "https://media.falabella.com/falabellaCL/152808838_01/w=400,h=400,fit=pad",
   "verificado": "2026-12-28T23:00:04Z",
-  "vence": "2027-01-01T23:00:04Z"
+  "vence": "2027-01-01T23:00:04Z",
+  "colecciones": [
+   "Para la casa"
+  ]
  },
  {
   "id": "saco-de-dormir-momia-nino-quintay-bossca-44990",
   "nombre": "Saco de Dormir Momia Niño Quintay Bosscamp",
-  "categoria": "Deporte y aire libre",
+  "categoria": "Niños y juguetes",
   "precio": 44990,
   "minimo": 39990,
   "habitual": 49990,
@@ -761,12 +862,15 @@
     "texto": "con tarjeta CMR",
     "precio": 41990
    }
+  ],
+  "colecciones": [
+   "Regalos para niños"
   ]
  },
  {
   "id": "2nlf-2pcs-doble-lente-camara-de-segurida-48604",
   "nombre": "2nlf 2pcs Doble Lente Cámara De Seguridad Exterior Wifi Hd",
-  "categoria": "Hogar y cocina",
+  "categoria": "Tecnología y gamer",
   "precio": 48604,
   "minimo": 40506,
   "habitual": 49799,
@@ -795,7 +899,10 @@
   "foto": "https://http2.mlstatic.com/D_NQ_NP_861833-MLA89473016757_082025-O.webp",
   "verificado": "2026-12-28T23:00:04Z",
   "vence": "2027-01-04T23:00:04Z",
-  "objetivo": 65990
+  "objetivo": 65990,
+  "colecciones": [
+   "Regalos para adolescentes"
+  ]
  },
  {
   "id": "microfono-de-solapa-inalambrico-para-iph-7990",
@@ -829,7 +936,10 @@
   "foto": "https://http2.mlstatic.com/D_NQ_NP_790629-MLA99935523735_112025-O.webp",
   "verificado": "2026-12-28T23:00:04Z",
   "vence": "2027-01-04T23:00:04Z",
-  "objetivo": 17290
+  "objetivo": 17290,
+  "colecciones": [
+   "Regalos para adolescentes"
+  ]
  },
  {
   "id": "smartwatch-deportivo-k10-ofertas-claras--9890",
