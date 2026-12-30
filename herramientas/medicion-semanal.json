@@ -1,70 +1,25 @@
 {
- "desde": "2026-12-22T11:00:00Z",
- "hasta": "2026-12-29T11:00:00Z",
- "visitas": 34,
+ "desde": "2026-12-23T10:00:00Z",
+ "hasta": "2026-12-30T10:00:00Z",
+ "visitas": 21,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 23
-  },
-  {
-   "ruta": "/guias/regalos-navidad-bajo-20000.html",
-   "titulo": "Regalos de Navidad bajo $20.000, con el descuento revisado · La Pillé",
-   "evento": false,
-   "conteo": 1
-  },
-  {
-   "ruta": "/guias/regalos-amigo-secreto.html",
-   "titulo": "Regalos para amigo secreto bajo $15.000, con descuento real · La Pillé",
-   "evento": false,
-   "conteo": 1
-  },
-  {
-   "ruta": "/guias/regalos-para-el.html",
-   "titulo": "Regalos para él en oferta real (Navidad y cumpleaños) · La Pillé",
-   "evento": false,
-   "conteo": 1
-  },
-  {
-   "ruta": "/lista.html",
-   "titulo": "Lista de deseos · La Pillé",
-   "evento": false,
-   "conteo": 1
-  },
-  {
-   "ruta": "/tendencias.html",
-   "titulo": "Lo más buscado en Chile esta semana, y si conviene comprarlo · La Pillé",
-   "evento": false,
-   "conteo": 1
+   "conteo": 21
   }
  ],
- "clicsTotal": 2,
- "clicsPorCategoria": {
-  "tecnologia-y-gamer": 2
- },
- "clicsPorVeredicto": {
-  "compra": 2
- },
- "ofertasConMasClics": [
-  {
-   "oferta": "audifonos-motorola-motobuds-150-in-ear-b-18107",
-   "nombre": "Audifonos Motorola Motobuds 150 In Ear Bluetooth Tws Blanco",
-   "clics": 1
-  },
-  {
-   "oferta": "audifonos-bluetooth-32hrs-w64-hoco-19990",
-   "nombre": "Audifonos Bluetooth 32Hrs W64 Hoco",
-   "clics": 1
-  }
- ],
+ "clicsTotal": 0,
+ "clicsPorCategoria": {},
+ "clicsPorVeredicto": {},
+ "ofertasConMasClics": [],
  "busquedas": [],
  "busquedasSinResultado": [],
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 19
+   "conteo": 17
   },
   {
    "origen": "www.facebook.com",
@@ -72,10 +27,6 @@
   },
   {
    "origen": "ig",
-   "conteo": 1
-  },
-  {
-   "origen": "l.instagram.com",
    "conteo": 1
   }
  ]
