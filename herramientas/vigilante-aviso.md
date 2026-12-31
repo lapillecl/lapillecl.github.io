@@ -1,1 +1,2 @@
 - La pasada diaria no ha verificado ofertas desde 2026-12-28T23:00:04Z (más de 30 horas). ¿Estaba el PC apagado?
+- Quedan solo 146 ofertas vigentes (piso: 200, meta: 300).
