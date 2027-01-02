@@ -1,13 +1,13 @@
 {
- "desde": "2026-12-25T18:00:00Z",
- "hasta": "2027-01-01T18:00:00Z",
- "visitas": 16,
+ "desde": "2026-12-26T16:00:00Z",
+ "hasta": "2027-01-02T16:00:00Z",
+ "visitas": 15,
  "paginas": [
   {
    "ruta": "/",
    "titulo": "La Pillé · Ofertas y descuentos reales en Chile, con historial de precios",
    "evento": false,
-   "conteo": 16
+   "conteo": 15
   }
  ],
  "clicsTotal": 0,
@@ -19,7 +19,7 @@
  "origenes": [
   {
    "origen": "(directo)",
-   "conteo": 13
+   "conteo": 12
   },
   {
    "origen": "www.facebook.com",
